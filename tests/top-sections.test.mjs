@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { articleCalendar, highlightLine } from '../src/lib/outline.ts';
+import { articleCalendar, highlightLine, seriesAnchor } from '../src/lib/outline.ts';
 
 describe('About の要点の Markdown 版', () => {
   it('「- 小見出し：見出し。補足」の 1 行になり、補足が無ければ見出しで終わる', () => {
@@ -13,6 +13,13 @@ describe('About の要点の Markdown 版', () => {
       '- 何の人か：見出し。補足',
     );
     expect(highlightLine({ label: '何の人か', title: '見出し' })).toBe('- 何の人か：見出し');
+  });
+});
+
+describe('連載の見出しの id（トップの図の連載名から /writing へ飛ぶ先）', () => {
+  it('空白をハイフンにし、前後の空白を落とす。日本語はそのまま残す', () => {
+    expect(seriesAnchor('Spring Security と JWT 認証')).toBe('series-Spring-Security-と-JWT-認証');
+    expect(seriesAnchor('  マルチテナント ')).toBe('series-マルチテナント');
   });
 });
 

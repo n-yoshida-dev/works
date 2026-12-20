@@ -29,7 +29,7 @@ const groups = groupArticlesBySeries(articles);
           <li>
             <a href={a.data.url}>{a.data.title}</a>
             <span class="meta">
-              {/* 区切りの「—」は、日付を題名の下の行に置くスマホでは出さない（CSS の .meta-sep） */}
+              {/* 区切りの「—」は、日付を題名の下の行に置くので出さない（CSS の .meta-sep。HTML だけで読むときの区切り） */}
               <span class="meta-sep"> — </span>
               {a.data.publishedAt}
               {platformLabel[a.data.platform] ? ` · ${platformLabel[a.data.platform]}` : ''}

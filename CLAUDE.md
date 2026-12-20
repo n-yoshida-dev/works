@@ -37,6 +37,7 @@ Astro の静的サイトで、コンテンツは `public-profile/` の Markdown 
   固有名詞（会社名・製品名・案件名・家族・地名）はスキャンで拾えないので目視で確認する
 - **旧サイトの仕様と判断は `SPEC.md` と `logs/decisions.md` の要約を見る。旧サイトの文書は写さない**
 - **コンテンツの正本は `public-profile/`。** ページ側（`src/pages/`）に文章を直書きしない。見出し・説明文などの定型文だけを置く
+- **`public-profile/` と節の説明の文面を書く・直したら、`README.md`「文面の書き方」の点で読み直す**（2026-12-21 の外部のレビューで受けた指摘をまとめた物）
 - **HTML は人間向けに短く、Markdown 版・llms.txt は AI 向けに詳しく。** 長い本文は `highlights`（要点 3 行）を書いて HTML では畳み、Markdown 版は全文のまま
 - **frontmatter の項目を増やすときは `src/content.config.ts` と `README.md`「コンテンツの更新」を同時に直す**
 - **ライブラリを増やさない。** 素の CSS、JavaScript は Ask AI のコピーと目次のスクロール監視だけ。追加するなら `KNOWLEDGE.md` に理由を書く

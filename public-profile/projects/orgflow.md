@@ -4,15 +4,15 @@ tagline: 設計力・コーディング力・開発基盤や環境を作る力�
 summary: 設計力・コーディング力・開発基盤や環境を作る力を身につけるための学習用リポジトリ。題材は申請・承認フローの業務ワークフロー API（Java / Spring Boot）で、マルチテナント、JWT 認証、権限、監査ログ、状態遷移を扱い、バイブコーディングはせず AI と壁打ちしながら自力で実装している。
 repo: https://github.com/n-yoshida-dev/orgflow
 visibility: public
-status: active
+status: paused
 period: 2026-03 〜
-stack: [Java 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Flyway, OpenAPI, Testcontainers, Docker Compose, GitHub Actions]
+stack: [Java 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Flyway, OpenAPI, Testcontainers, Docker Compose, GitHub Actions, React]
 featured: true
 order: 1
 systems: [ai-assisted-development, learning-system]
 highlights:
-  - 設計判断を ADR 36 本で公開（データ分離の方式、HTTP ステータスの選び方など）
-  - 実装済みはログイン・JWT・tenant 選択・申請の下書きまで。承認の状態遷移・フロント・デプロイはこれから
+  - 設計判断を ADR 40 本で公開（データ分離の方式、HTTP ステータスの選び方など）
+  - 実装済みはログイン・JWT・tenant 選択・申請の下書きと、それを通す最小の画面 3 つまで。2026-10-18 の更新のあと休止中で、再開したら申請の提出（submit）から
   - 過程を Qiita に連載。ChatGPT に相談しながら自分で実装（2026-07 から Claude Code も併用）
 ---
 
@@ -27,22 +27,23 @@ highlights:
 - **承認ルートの固定**：申請時点で評価した承認ルートを申請に紐づけて保存し、後からルール設定が変わっても既存の申請に影響しない
 - **監査ログ**：誰が・いつ・何をしたかを、業務処理と同じトランザクションで記録
 
-## 現在の実装範囲（2026-09 時点）
+## 現在の実装範囲（2026-10-18 時点。そのあと休止中）
 
 | できていること | まだのもの |
 |---|---|
-| ログイン（DB の users と BCrypt で照合）→ JWT 発行 | 申請の submit / 承認 / 差し戻しの状態遷移 |
+| ログイン（DB の users と BCrypt で照合）→ JWT 発行 | 申請の submit / 承認 / 差し戻しの状態遷移（submit の実装前の判断は ADR-037〜040） |
 | JWT の検証（Spring Security の OAuth2 Resource Server、署名・issuer・期限）と保護 API | アプリ層での権限チェック（スキーマと設計は済み） |
-| tenant の選択（所属確認 → `current_tenant_id` claim 入りの JWT 再発行） | フロントエンド |
+| tenant の選択（所属確認 → `current_tenant_id` claim 入りの JWT 再発行） | 最小の画面より先のフロントエンド |
 | 所属 tenant 一覧、申請の下書き作成 API | デプロイ（AWS を想定） |
 | 例外ハンドラによる HTTP ステータスの一元管理、ログ出力 | |
 | 単体テスト（Mockito）、DB を伴うテスト（Testcontainers）、CI | |
+| ログイン → tenant 選択 → 下書き作成の最小の画面 3 つ（`web/`） | |
 
 正確な現状は [リポジトリ](https://github.com/n-yoshida-dev/orgflow) の README と `docs/` を見てください。
 
 ## 設計で判断したこと
 
-設計判断は ADR（Architecture Decision Record。「何を・なぜ決めたか」を 1 ファイル 1 決定で残す文書）として 36 本公開しています。
+設計判断は ADR（Architecture Decision Record。「何を・なぜ決めたか」を 1 ファイル 1 決定で残す文書）として 40 本公開しています。
 一部を挙げます。
 
 - **tenant と internal organization を分ける**：契約主体（データ分離の境界）と部門（申請の帰属先）は責務が違う

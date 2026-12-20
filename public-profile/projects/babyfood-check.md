@@ -9,7 +9,7 @@ period: 2026-08
 stack: [Go, React, TypeScript, PostgreSQL, Docker Compose]
 featured: false
 vibeCoding: true
-order: 21
+order: 81
 systems: [ai-assisted-development]
 ---
 

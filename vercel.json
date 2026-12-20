@@ -1,5 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects/life-plan-simulator",
+      "destination": "/projects/required-income",
+      "permanent": true
+    },
+    {
+      "source": "/projects/life-plan-simulator.md",
+      "destination": "/projects/required-income.md",
+      "permanent": true
+    },
+    { "source": "/projects/archived", "destination": "/projects", "permanent": true },
+    { "source": "/projects/archived.md", "destination": "/projects", "permanent": true }
+  ]
 }

@@ -64,6 +64,20 @@ a {
     text-decoration: underline;
   }
 }
+/*
+  文の中のリンクは、色だけでなく下線でも見分けられるようにする（リンクと周りの薄い文字は明るさの差が 1.2 倍ほどしかない。WCAG 1.4.1。
+  2026-12-21 の外部のレビュー）。題名・目次・ボタンのように、それ自体がリンクだと分かる置き方の物は今のまま
+*/
+.lead a,
+.llms-note a,
+.inline-list a,
+.prose p a,
+.prose li a,
+.prose td a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
 
 h1,
 h2,
@@ -375,7 +389,10 @@ main.container {
 .ix-go {
   display: none;
 }
-/* 表紙の下端の矢印。続きがあることだけを示す（読み上げない） */
+/*
+  表紙の下端の矢印。続きがあることを示し、押すと表紙の下（外部リンクと各節）へ移る。
+  キーボードと読み上げでも使えるリンクにする（2026-12-21 の外部のレビュー。前は読み上げから外していた）
+*/
 .cover-down {
   position: absolute;
   left: 50%;
@@ -580,17 +597,6 @@ main.container {
 .home-section {
   scroll-margin-top: 1rem;
 }
-.home-section.cover-about > h2 {
-  /* About は h1（名前）が見出しの役目をするので、節名は画面から隠して目次の対応だけ残す */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0;
-  border: 0;
-  padding: 0;
-}
 .home-section > h2 {
   margin-top: 2.5rem;
 }
@@ -739,6 +745,27 @@ main.container {
 }
 .series-list > li:last-child {
   border-bottom: 1px solid var(--line);
+}
+/*
+  Writing の記事の一覧。日付と掲載先はどの幅でも題名の下の行に置き、記事の間を少し空ける
+  （長い題名の直後に続けると、日付の途中で折れたり「Qiita」や題名の最後の 1 字だけが次の行に落ちたりするため。2026-12-21 の外部のレビュー）
+*/
+.article-list > li + li {
+  margin-top: 0.6rem;
+}
+.article-list .meta {
+  display: block;
+}
+.article-list .meta-sep {
+  display: none;
+}
+h2[id^='series-'] {
+  scroll-margin-top: 1rem;
+}
+@media (max-width: 40rem) {
+  .article-list > li + li {
+    margin-top: 0.9rem;
+  }
 }
 .s-name {
   align-self: center;
@@ -983,9 +1010,11 @@ h1 .badge {
 .more {
   margin: 1rem 0 0;
 }
+/* 「詳しく読む」はページ内の開閉で、別のページへのリンクではないので青にしない（青はリンク専用。DESIGN.md。2026-12-21 の外部のレビュー） */
 .more > summary {
   cursor: pointer;
-  color: var(--link);
+  color: var(--fg);
+  font-weight: 600;
   width: fit-content;
 }
 @media (hover: hover) {
@@ -1262,6 +1291,7 @@ h1 .badge {
   .meta a,
   .entry-links a,
   .inline-links a,
+  .s-name a,
   .more > summary {
     position: relative;
   }
@@ -1274,6 +1304,7 @@ h1 .badge {
   .meta a::after,
   .entry-links a::after,
   .inline-links a::after,
+  .s-name a::after,
   .more > summary::after {
     content: '';
     position: absolute;
@@ -1289,6 +1320,17 @@ h1 .badge {
   .entry-links,
   .inline-links {
     row-gap: 1.25rem;
+  }
+  /* 表紙の目次の行と下端の矢印も 44px にする（行は線で区切られていて隣と重ならないので、行そのものの高さで取る。2026-12-21） */
+  .ix a {
+    min-height: 44px;
+    align-content: center;
+  }
+  .cover-down {
+    width: 44px;
+    margin-left: -22px;
+    line-height: 44px;
+    bottom: 0.25rem;
   }
   /* 上部に横並びで畳んだ目次（64rem 未満）だけ、名前・目次・GitHub の行の間を広げる */
   @media (max-width: 63.99rem) {

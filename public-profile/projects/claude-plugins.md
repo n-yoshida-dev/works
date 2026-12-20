@@ -1,8 +1,8 @@
 ---
 title: claude-plugins
 kind: tool
-tagline: 自作アプリで使い回す Claude Code プラグインのマーケットプレイス
-summary: 自作アプリで使い回す Claude Code プラグインのマーケットプレイス。秘密情報のコミット阻止、編集直後の型チェック、進捗表、引き継ぎ、PR フロー、マージ前の受け入れレビュー役をまとめている。
+tagline: 自作アプリで使い回す Claude Code プラグイン集（非公開のマーケットプレイス）
+summary: 自作アプリで使い回す Claude Code プラグイン集（非公開のマーケットプレイス）。秘密情報のコミット阻止、編集直後の型チェック、進捗表、引き継ぎ、PR フロー、マージ前の受け入れレビュー役をまとめている。
 repo: https://github.com/n-yoshida-dev/claude-plugins
 visibility: private
 status: active

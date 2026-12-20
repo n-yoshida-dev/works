@@ -63,13 +63,13 @@ export const SECTIONS: readonly Section[] = [
     id: 'projects',
     label: 'Projects',
     more: { href: '/projects', label: 'すべてのプロジェクト' },
-    lead: '生活や学習のために作ったアプリです。',
+    lead: '生活や学習のために作ったアプリと、AI の使い方の事例集です。',
   },
   {
     id: 'tools',
     label: 'Tools',
     more: { href: '/tools', label: 'すべてのツール' },
-    lead: '開発で使うために作った道具です。Claude Code のプラグインなど。',
+    lead: '開発で使うために作った Claude Code のプラグインやテンプレートです。',
   },
   {
     id: 'systems',

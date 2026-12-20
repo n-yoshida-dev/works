@@ -21,7 +21,7 @@ import {
   getArticles,
   platformLabel,
 } from '../lib/content';
-import { articleCalendar } from '../lib/outline';
+import { articleCalendar, seriesAnchor } from '../lib/outline';
 import { SITE, SECTIONS } from '../site';
 
 const profile = await getPage('profile');
@@ -56,9 +56,9 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
 <Base description={profile.data.description} markdownHref="/profile.md">
   <div class="cover" slot="cover">
     <div class="cover-inner">
-      <HomeSection id="about" class="cover-about">
+      <HomeSection id="about" class="cover-about" ownHeading>
         <div class="cover-id">
-          <h1>{SITE.name}</h1>
+          <h1 id="about-heading">{SITE.name}</h1>
           {/* 名前の下は一言ではなく、持ち主の本名とアカウント名だけを小さく添える（2026-10-23 ユーザー） */}
           <p class="lead">
             {SITE.owner} / {SITE.github}
@@ -91,7 +91,7 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
         </ol>
       </nav>
     </div>
-    <a class="cover-down" href="#after-cover" aria-hidden="true" tabindex="-1">
+    <a class="cover-down" href="#after-cover" aria-label="表紙の下（外部リンクと各節）へ移動">
       ↓
     </a>
   </div>
@@ -160,7 +160,10 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
       <ol class="series-list">
         {calendar.rows.map((row) => (
           <li class="series-row">
-            <span class="s-name">{row.series}</span>
+            {/* 連載名から /writing のその連載の見出しへ飛ぶ（■ は小さくて押しにくいので、名前だけをリンクにする。2026-12-21 の外部のレビュー） */}
+            <span class="s-name">
+              <a href={`/writing#${seriesAnchor(row.series)}`}>{row.series}</a>
+            </span>
             <span class="s-count">
               {row.total} 本
               <span class="visually-hidden">

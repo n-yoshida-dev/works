@@ -1,7 +1,7 @@
 ---
 title: About
 description: Naoki Yoshida が作ったアプリや道具と、書いた記事を置いているサイト。
-updated: 2026-10-23
+updated: 2026-12-21
 links:
   - label: GitHub
     url: https://github.com/n-yoshida-dev
@@ -9,7 +9,7 @@ links:
     icon: code
   - label: Qiita
     url: https://qiita.com/n-yoshida-dev
-    note: Spring Boot / 認証 / API 設計の学習記録（連載）
+    note: Spring Boot・認証・API 設計と、AI と進める開発の学習記録（連載）
     icon: pen
   - label: Reading Log
     url: https://n-yoshida-dev.github.io/reading-log/

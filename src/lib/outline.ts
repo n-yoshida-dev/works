@@ -28,6 +28,14 @@ export function highlightLine(h: { label: string; title: string; detail?: string
   return `- ${h.label}：${h.title}${h.detail ? `。${h.detail}` : ''}`;
 }
 
+/**
+ * 連載名から、/writing の連載の見出しに付ける id を作る（トップの図の連載名から /writing#<id> へ飛ぶため）。
+ * 空白をハイフンにするだけで、日本語はそのまま残す（HTML の id は空白以外の文字を使える）
+ */
+export function seriesAnchor(series: string): string {
+  return `series-${series.trim().replace(/\s+/g, '-')}`;
+}
+
 /** 「YYYY-MM」の翌月 */
 function nextMonth(month: string): string {
   const [y, m] = month.split('-').map(Number);

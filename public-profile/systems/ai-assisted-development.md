@@ -1,13 +1,13 @@
 ---
 title: AI-assisted Development Workflow
 tagline: 文書・CI・レビューで複数の自作アプリを並行して進める開発の仕組み（判断は人間、検算は機械）
-summary: Claude Code / ChatGPT / GitHub を使い、PLAN・SPEC・TODO・HANDOFF・KNOWLEDGE・判断台帳・CI・レビューで複数の自作アプリを並行して進める開発の仕組み。判断は人間、検算は機械。
+summary: Claude Code / ChatGPT / GitHub を使い、役割を分けた開発文書・CI・AI のレビューで複数の自作アプリを並行して進める開発の仕組み。判断は人間、検算は機械。
 order: 4
 components: [claude-code-toolkit, claude-plugins, app-template, orgflow, ops（非公開）, Claude Code, ChatGPT, GitHub Actions]
 highlights:
   - 文脈をリポジトリの文書（1 アプリ 6 種）に固定し、セッションが変わっても同じ議論を蒸し返さない
-  - フックとスキルで手順を機械化し、マージ前に AI のレビュー役が差分を「完了条件」と照らす
-  - 失敗から直したルールが 4 つ（利用者が触る面を先に通す、HANDOFF は現在地だけ、など）
+  - Claude Code のフックとスキルで手順を機械化し、マージ前に AI のレビュー役が差分を「完了条件」と照らす
+  - 失敗から直したルールが 4 つ（利用者が触る面を先に通す、引き継ぎ文書 HANDOFF は現在地だけ、など）
 ---
 
 ## 何を解いているか

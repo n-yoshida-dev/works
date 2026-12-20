@@ -12,6 +12,16 @@
 
 ---
 
+### 2026-12-20：カードのファイル名を変えたら、古い URL は `vercel.json` の redirects で転送する（Claude が選んだ）
+
+詳細ページの URL はファイル名（slug）から作るので、`life-plan-simulator.md` を `required-income.md` に変えると古い URL が 404 になる。
+外から貼られたリンクや AI の記憶に古い URL が残るため、HTML 版と `.md` 版の両方を `permanent: true`（308）で新しい URL へ送った。消したカード（`archived`）は一覧へ送る。
+Astro の側でリダイレクトのページを作る案は、ページが増えて `dist/` の検査の対象も増えるので選ばなかった。
+
+### 2026-12-20：frontmatter の `highlights` は 3 行まで。超えるとビルドが止まる
+
+OrgFlow の要点を 4 行にしたら `InvalidContentEntryDataError`（`expected array to have <=3 items`）で `astro check` とビルドが落ちた。1 行にまとめて 3 行に戻した。
+
 ### 2026-11-11：スマホの押せる範囲は padding ではなく見えない面（::after）で広げた（Claude が選んだ）
 
 padding で 44px にすると、カードのリンクや目次の行の高さそのものが変わり、見た目が大きく変わる。本人に見せた案は「見た目はほぼそのまま」なので、

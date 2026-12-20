@@ -9,7 +9,7 @@ period: 2026-08
 stack: [Go, PostGIS, GeoJSON, React, MapLibre]
 featured: false
 vibeCoding: true
-order: 22
+order: 82
 systems: [ai-assisted-development]
 ---
 

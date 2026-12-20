@@ -1,7 +1,7 @@
 ---
 title: Reading Log
 tagline: 毎週 AI が読書記録と自分の長期コンテキストを読み、次に読む 1 冊を提案する読書管理システム
-summary: GitHub を正本にした読書管理システムで、読みたい本は ChatGPT のプロジェクトから追加し、読書状況は自動で更新される GitHub Pages で見る。毎週 ChatGPT の定期タスクが、読書記録と、会話から積み上げた自分の長期コンテキスト（Personal AI Context）を読んで、読む順番を決め直し、次に読む 1 冊を理由付きで提案する。
+summary: GitHub を正本にし、ChatGPT から本を追加して GitHub Pages で読書状況を見る読書管理システム。毎週 ChatGPT の定期タスクが読書記録と自分の長期コンテキスト（Personal AI Context）を読み、読む順番を決め直して次の 1 冊を理由付きで提案する。
 repo: https://github.com/n-yoshida-dev/reading-log
 site: https://n-yoshida-dev.github.io/reading-log/
 visibility: public
@@ -17,7 +17,7 @@ highlights:
   - 完読を目的にしない。拾い読み・中止も正常な完了とし、同時に読むのは 2 冊まで
 ---
 
-## 何か
+## 何を作っているか
 
 本の書誌情報・進捗・メモ・感想・読了後のアクションを、1 冊 1 Markdown ファイルで管理するリポジトリです。
 アプリを作ったのではなく、**GitHub と ChatGPT を組み合わせて「仕組み」だけを作りました。**
@@ -52,7 +52,7 @@ highlights:
 
 本の記録を空にした同じ仕組みを、ひな形のリポジトリ [reading-log-template](https://github.com/n-yoshida-dev/reading-log-template) として公開しています（2026-11 〜）。
 GitHub の「Use this template」で自分のリポジトリを作り、ChatGPT のプロジェクトに指示を貼れば始められます。
-カテゴリと目標は自分で決められ、目標は公開されないプロジェクトの指示の側に書きます。
+カテゴリと目標は自分で決められ、目標は公開されない ChatGPT のプロジェクトの指示に書きます。
 
 ## 判断したこと
 

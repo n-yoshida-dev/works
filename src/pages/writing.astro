@@ -2,6 +2,7 @@
 // Writing。技術記事へのリンクを連載ごとにまとめる（2026-10-20 に /articles から改名。logs/decisions.md）。
 import Base from '../layouts/Base.astro';
 import { getArticles, groupArticlesBySeries, platformLabel } from '../lib/content';
+import { seriesAnchor } from '../lib/outline';
 import { SITE } from '../site';
 
 const articles = await getArticles();
@@ -21,14 +22,16 @@ const groups = groupArticlesBySeries(articles);
   <p class="meta">{articles.length} 本</p>
   {[...groups.entries()].map(([series, list]) => (
     <>
-      <h2>{series}</h2>
-      <ul>
+      {/* トップの図の連載名から飛んでくる先（seriesAnchor） */}
+      <h2 id={seriesAnchor(series)}>{series}</h2>
+      <ul class="article-list">
         {list.map((a) => (
           <li>
             <a href={a.data.url}>{a.data.title}</a>
             <span class="meta">
-              {' '}
-              — {a.data.publishedAt}
+              {/* 区切りの「—」は、日付を題名の下の行に置くので出さない（CSS の .meta-sep。HTML だけで読むときの区切り） */}
+              <span class="meta-sep"> — </span>
+              {a.data.publishedAt}
               {platformLabel[a.data.platform] ? ` · ${platformLabel[a.data.platform]}` : ''}
             </span>
           </li>

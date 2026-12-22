@@ -20,7 +20,7 @@ export interface ArticleCalendar {
   latest?: CalendarArticle & { series: string };
 }
 
-/** 連載の無い記事をまとめる名前（content.ts の groupArticlesBySeries と同じ） */
+/** 連載の無い記事をまとめる名前 */
 const NO_SERIES = 'その他';
 
 /** トップの要点 1 つ（profile.md の highlights）を、Markdown 版の 1 行にする。「- 何の人か：見出し。補足」 */
@@ -69,4 +69,21 @@ export function articleCalendar(articles: CalendarArticle[]): ArticleCalendar {
     rows: [...rows.values()],
     latest: { ...newest, series: newest.series ?? NO_SERIES },
   };
+}
+
+/**
+ * 記事を連載（series）ごとにまとめる（/writing と Markdown 版）。連載の中は古い順（読む順）、
+ * 連載どうしは最初の記事が古い順で、トップの「連載 × 公開月」の表と同じ並びにする（2026-12-22）
+ */
+export function groupArticlesBySeries<T extends { data: CalendarArticle }>(
+  articles: T[],
+): Map<string, T[]> {
+  // 古い順に見ていくので、Map への登録順がそのまま「最初の記事が古い順」になる
+  const groups = new Map<string, T[]>();
+  const sorted = [...articles].sort((a, b) => a.data.publishedAt.localeCompare(b.data.publishedAt));
+  for (const a of sorted) {
+    const key = a.data.series ?? NO_SERIES;
+    groups.set(key, [...(groups.get(key) ?? []), a]);
+  }
+  return groups;
 }

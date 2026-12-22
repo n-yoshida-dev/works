@@ -6,7 +6,7 @@ import { chatLinks } from '../lib/ask';
 import { ASK_BUTTON_LABEL } from '../site';
 
 interface Props {
-  /** fab：右下の追従ボタン（メニューはボタンの上に開く）。section：トップの Ask AI 節のボタン（メニューはボタンの下に開く） */
+  /** fab：広い画面では右下の追従ボタン、狭い画面では本文の終わりのボタン（メニューはボタンの上に開く）。section：トップの Ask AI 節のボタン（メニューはボタンの下に開く） */
   variant: 'fab' | 'section';
 }
 const { variant } = Astro.props;

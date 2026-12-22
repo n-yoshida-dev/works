@@ -81,6 +81,15 @@ export const SECTIONS: readonly Section[] = [
   { id: 'ask', label: 'Ask AI' },
 ] as const;
 
+/**
+ * トップ以外のページの目次の行き先。詳しい版のページ（一覧・/ask）がある節はそのページ、無い節（About）はトップの節にする。
+ * パンくずの行き先（一覧）とそろえるため（2026-12-22。SPEC.md §4）
+ */
+export function sectionPagePath(section: Section): string {
+  if (section.id === 'ask') return '/ask';
+  return section.more?.href ?? `/#${section.id}`;
+}
+
 /** 現在のパスが属する節の id。詳しい版のページ（/projects など）とその配下を、その節に対応づける */
 export function sectionIdForPath(pathname: string): string | undefined {
   const path = pathname.replace(/\/$/, '') || '/';

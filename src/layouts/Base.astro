@@ -1,12 +1,12 @@
 ---
 // すべてのページの共通枠。<head> のメタ情報（SEO / OGP）、左の固定目次、フッターを持つ。
-// 目次はトップの節（SECTIONS）へのリンク。トップではページ内の `#id`、他のページでは `/#id` に飛ぶ（SPEC.md §4）。
+// 目次はトップの節（SECTIONS）へのリンク。トップではページ内の `#id`、他のページでは一覧などの詳しい版のページに飛ぶ（SPEC.md §4）。
 // トップだけは slot="cover" で表紙（開いた直後の 1 画面）を渡し、左の目次と本文はその下から始まる。
 import '../styles/global.css';
 import AskCopyNotice from '../components/AskCopyNotice.astro';
 import AskEntry from '../components/AskEntry.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, SECTIONS, QUICK_LINKS, sectionIdForPath } from '../site';
+import { SITE, SECTIONS, QUICK_LINKS, sectionIdForPath, sectionPagePath } from '../site';
 
 interface Props {
   /** ページ固有のタイトル。トップは省略してサイト名だけにする */
@@ -69,7 +69,7 @@ const hasCover = Astro.slots.has('cover');
         <nav aria-label="目次">
           {SECTIONS.map((s) => (
             <a
-              href={isHome ? `#${s.id}` : `/#${s.id}`}
+              href={isHome ? `#${s.id}` : sectionPagePath(s)}
               aria-current={currentSection === s.id ? 'true' : undefined}
             >
               {s.label}
@@ -89,6 +89,14 @@ const hasCover = Astro.slots.has('cover');
         <main class="container">
           <slot />
         </main>
+        {
+          /*
+            Ask AI の入口（SPEC.md §4）。広い画面では右下に留め、狭い画面では本文の終わり（フッターの前）にそのまま置く。/ask 自身では出さない。
+            表紙のあるトップでは .fab-rail（本文の箱の末尾。CSS の sticky）に入れ、表紙では出さず本文と一緒に下から入ってくる。
+            狭い画面のトップでは、最後の Ask AI の節に同じボタンがあるので出さない
+          */
+          currentPath !== '/ask' && !hasCover && <AskEntry variant="fab" />
+        }
         <footer class="site-footer">
           <div class="container">
             <span>
@@ -98,20 +106,11 @@ const hasCover = Astro.slots.has('cover');
             <a href="/llms.txt">AI 向けの要約（llms.txt）</a>
           </div>
         </footer>
-        {
-          /*
-            Ask AI の追従ボタン。どのページからでも各 AI を開けるよう右下に留め、押すと AI を選ぶメニューが開く。/ask 自身では出さない（SPEC.md §4）。
-            表紙のあるトップでは .fab-rail（本文の箱の末尾。CSS の sticky）に入れ、表紙では出さず本文と一緒に下から入ってくる
-          */
-          currentPath !== '/ask' &&
-            (hasCover ? (
-              <div class="fab-rail">
-                <AskEntry variant="fab" />
-              </div>
-            ) : (
-              <AskEntry variant="fab" />
-            ))
-        }
+        {hasCover && (
+          <div class="fab-rail">
+            <AskEntry variant="fab" />
+          </div>
+        )}
       </div>
     </div>
     <AskCopyNotice />

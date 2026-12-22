@@ -1202,6 +1202,35 @@ h1 .badge {
   }
 }
 
+/*
+  Gemini のボタンでコピーに失敗したときの知らせ（src/components/AskCopyNotice.astro。SPEC.md §3）。
+  右下のボタンとメニューに重ならないよう、画面の上の中央に出す。地色と線はメニューと同じ
+*/
+.ask-notice {
+  inset: 16px 0 auto;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(26rem, calc(100vw - 32px));
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  word-break: auto-phrase;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg-muted);
+  border-radius: 6px;
+}
+.ask-notice p {
+  margin: 0 0 0.3rem;
+}
+.ask-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.6rem;
+}
+
 /* 記事の本文（Markdown から生成された HTML） */
 .prose > :first-child {
   margin-top: 0;
@@ -1291,6 +1320,8 @@ h1 .badge {
   .meta a,
   .entry-links a,
   .inline-links a,
+  .ask-notice a,
+  .ask-notice button,
   .s-name a,
   .more > summary {
     position: relative;
@@ -1304,6 +1335,8 @@ h1 .badge {
   .meta a::after,
   .entry-links a::after,
   .inline-links a::after,
+  .ask-notice a::after,
+  .ask-notice button::after,
   .s-name a::after,
   .more > summary::after {
     content: '';

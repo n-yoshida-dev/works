@@ -1,0 +1,21 @@
+---
+// Gemini のボタンでコピーに失敗したときの知らせ（SPEC.md §3）。ふだんは出さず、失敗したら src/scripts/ask-copy.ts が開く。
+// 押すと Gemini の新しいタブに移るので、元のページに戻ったときに残っているよう、メニューの中ではなく画面の上に出す。
+// 開け閉めはメニューと同じ popover に任せる（開くとメニューは自動で閉じ、外を押すか Esc でも閉じる）。
+import { PASTE_SOURCE } from '../lib/ask';
+---
+
+<div id="ask-copy-notice" class="ask-notice" role="alert" popover>
+  <p>
+    <strong>コピーできませんでした</strong>
+  </p>
+  <p>全文を開いてコピーし、Gemini に貼り付けて質問してください。</p>
+  <div class="ask-notice-actions">
+    <a href={PASTE_SOURCE} target="_blank" rel="noopener">
+      サイトの全文を開く
+    </a>
+    <button type="button" class="button" popovertarget="ask-copy-notice" popovertargetaction="hide">
+      閉じる
+    </button>
+  </div>
+</div>

@@ -17,6 +17,17 @@ export function projectPath(id: string, d: { kind: 'app' | 'tool' }): string {
   return `/${d.kind === 'tool' ? 'tools' : 'projects'}/${id}`;
 }
 
+/** 一覧のカードに出す技術タグの上限 */
+export const CARD_STACK_MAX = 5;
+
+/**
+ * 一覧のカードに出す技術タグ。詳細ページのある作品は先頭の 5 個までにし、全部は詳細ページで見せる。
+ * 詳細ページの無い作品は、ほかに見せる所が無いので全部出す（2026-12-22。SPEC.md §4）
+ */
+export function cardStack(stack: string[], hasDetail: boolean): string[] {
+  return hasDetail ? stack.slice(0, CARD_STACK_MAX) : stack;
+}
+
 /** llms.txt の作品の行に出す要約。コードを AI が書いた作品には備考を、公開サイトのある作品にはその URL を続ける */
 export function projectIndexSummary(d: {
   summary: string;

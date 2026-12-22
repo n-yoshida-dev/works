@@ -2,6 +2,7 @@
 // コードを AI が書いた作品には備考を、公開サイトのある作品には URL を、この順で続ける
 import { describe, it, expect } from 'vitest';
 import {
+  cardStack,
   projectIndexSummary,
   projectPath,
   publicRepoUrl,
@@ -12,6 +13,19 @@ describe('作品の詳細ページのパス', () => {
   it('tool は /tools、app は /projects の下に置く', () => {
     expect(projectPath('claude-plugins', { kind: 'tool' })).toBe('/tools/claude-plugins');
     expect(projectPath('orgflow', { kind: 'app' })).toBe('/projects/orgflow');
+  });
+});
+
+describe('一覧のカードに出す技術タグ', () => {
+  const stack = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+  it('詳細ページのある作品は先頭の 5 個まで', () => {
+    expect(cardStack(stack, true)).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(cardStack(['a', 'b'], true)).toEqual(['a', 'b']);
+  });
+
+  it('詳細ページの無い作品は全部出す', () => {
+    expect(cardStack(stack, false)).toEqual(stack);
   });
 });
 

@@ -13,12 +13,12 @@
 | `projects` | `projects/*.md` | title / kind（app・tool）/ tagline / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
 | `systems` | `systems/*.md` | title / tagline / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
 | `pages` | `profile.md` だけ | title / description / updated / links | トップの外部リンクのカードと、Markdown 版の本文 |
-| `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary | Writing。連載（series）ごとにまとめ、連載の中は古い順 |
+| `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary | Writing。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（トップの図と同じ。2026-12-22） |
 
 - `tagline` は一覧のカードに出す一文。句点なし・60 字以内（スキーマで確認）。`summary`（1〜2 文）は詳細ページの冒頭・Markdown 版・`llms.txt` に出し、カードには出さない。
   カードのために summary を削ると AI 向けの情報が減るので、項目を分けている
 - `highlights` は詳細ページの要点。3 行まで。本文に書いた事実だけから作る。本文が 400 字を超えるエントリは必須（テストで確認）
-- `featured: false` の作品は一覧の「Other / Experiments」にまとめる
+- `featured: false` の作品は一覧の「そのほか・実験」にまとめる
 - `vibeCoding: true` はコードを AI が書いた作品。カード・詳細ページ・Markdown 版・`llms.txt` に同じ備考を 1 行出す
 - `visibility: private` の作品は存在と目的だけを書き、`repo` を書いてもリポジトリへのリンクを出さない（開くと 404 になるため。`src/lib/project-summary.ts` の `publicRepoUrl`）
 - `site` は作品の公開サイト。カード・詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
@@ -54,8 +54,8 @@
   - 最初の答えは短くさせる：5 行以内の概要（1 行 1 文・40〜60 字で、作品名・何をするか・技術などの具体的な事実を入れる）、もっと聞くよう促す自然な一文、短い質問の例 3 つ（30 字前後まで）。詳しいことは聞かれてから
   - 名前は「Naoki Yoshida」と書かせ、漢字を推測させない。出典に無いことを推測させない。前の会話の記憶を使わせず、作品は出典にある名前で挙げさせる（2026-11-13）。頼った出典をリンクで示させる
   - 職種の言葉と「このサイトに無いもの」の文は書かない（`logs/decisions.md` 2026-10-20・22）
-- **入口のメニュー**（`src/components/AskEntry.astro`）：右下の追従ボタンとトップの Ask AI 節のボタンは、押すと（PC はマウスを乗せても）「ChatGPT で開く」「Claude で開く」「Gemini（コピーして貼り付け）」「プロンプトを見る」（`/ask`）のメニューを開く。
-  開け閉めは HTML の popover で、外を押すか Esc で閉じる。各 AI は新しいタブで開く
+- **入口のメニュー**（`src/components/AskEntry.astro`）：右下の追従ボタンとトップの Ask AI 節のボタンは、押すと「ChatGPT で開く」「Claude で開く」「Gemini（コピーして貼り付け）」「プロンプトを見る」（`/ask`）のメニューを開く。
+  開け閉めは HTML の popover で、外を押すか Esc で閉じる。マウスを乗せただけでは開かない（乗せたままだと Esc で閉じられないため。2026-12-22）。各 AI は新しいタブで開く
 - **Gemini にはサイトの全文を渡す**：Gemini は URL でプロンプトを受け取れず、`llms.txt` の URL を渡しても中身を取得できなかった。
   そこで Gemini のボタンは、「`---` の後ろがサイトの全文。URL は開かなくてよい」と書いたプロンプト（`buildPastedPrompt`。答え方の指示は URL 版と同じ）の後ろに `/llms-full.txt` の全文をつないで、クリップボードへ写す（`src/scripts/ask-copy.ts`）。
   全文は入口にマウスを乗せた・メニューを開いた・`/ask` を開いた時点で先に読み込む。写せなければ、元のページの上の中央に「コピーできませんでした」の知らせと全文（`/llms-full.txt`）へのリンクを出す（`src/components/AskCopyNotice.astro`。閉じるまで残す）
@@ -67,7 +67,7 @@
 
 - **構成は 1 枚のページ + 左の固定目次**。トップに 6 節（About / Projects / Tools / Systems / Writing / Ask AI。`src/site.ts` の `SECTIONS`）を縦に並べ、左の目次はその節へ移動する。
   スクロールに合わせて今いる節の項目を強調する（JavaScript はここと Ask AI のコピーだけ）。目次の下には GitHub・Qiita をアイコン付きで置く。
-  狭い画面では目次の全項目を上部に横並びで出し、ボタンで隠さない。トップ以外のページでは目次のリンクが `/#id` に飛ぶ
+  狭い画面では目次の全項目を上部に横並びで出し、ボタンで隠さない。トップ以外のページでは、目次のリンクは詳しい版のページ（`/projects`・`/tools`・`/systems`・`/writing`・`/ask`）に飛び、パンくずの行き先とそろう。詳しい版の無い About だけは `/#about`（2026-12-22）
 - **トップの先頭は画面 1 つ分の表紙**：サイトの名前（大きく）・持ち主の行（「Naoki Yoshida / n-yoshida-dev」。`class="lead"`）・目次 5 項目（About を除く。表紙そのものが About の節のため。2026-11-13）だけを置き、下端に ↓。表紙の中の名前と持ち主の行が About の節
   - 目次の 1 行は番号（01〜05）・節の名前・件数。件数は Projects（全体の件数）・Tools・Systems・Writing の 4 節で、データから数える。PC では件数の横に 1 件 1 マスの小さな図を並べる
   - 開いたときに 1 回だけ、線が引かれ、文字と目次の行が下から浮かび、マスが左から現れる（CSS だけ）。`prefers-reduced-motion: reduce` では動かさない
@@ -83,11 +83,12 @@
   トップ以外のページは本文の幅を広げない（長い文が読みにくくなるため）
 - **トップの Projects・Tools・Systems は箱にせず、線で区切った一覧**にする（1 行 1 件。PC は左に題名と期間・バッジ、右に一文・備考・リンク。2026-11-10）。外部リンクも同じく線で囲む。
   箱（カード）は一覧ページ（`/projects`・`/tools`・`/systems`）だけで使う
-- **一覧ページの 1 件は薄枠のカード**：作品・ツールは期間と状態、題名、一文（`tagline`）、AI が書いた作品は備考を 1 行、下端にリンクを定位置に置く。仕組みは題名と一文だけ（構成要素のタグは一覧ページでだけ出す）
+- **一覧ページの 1 件は薄枠のカード**：作品・ツールは期間と状態、題名、一文（`tagline`）、AI が書いた作品は備考を 1 行、下端にリンクを定位置に置く。技術タグは `stack` の先頭 5 個まで（全部は詳細ページで見せる。2026-12-22）。仕組みは題名と一文だけ（構成要素のタグは一覧ページでだけ出す）
 - **詳細ページ**は題名・`summary`・リンク・技術を出し、`highlights` があれば要点を先に出して本文を「詳しく読む」（`<details>`）に畳む。無ければ本文をそのまま出す。
   開いた直後に見える文字は 800 字以下。関連する仕組み・作品は題名だけ
 - **HTML は人間向けに短く、Markdown 版・`llms.txt` は AI 向けに詳しく**。Markdown 版には本文の全文を出す。同じ文章を両方に同じ量で出さない
-- **右下の Ask AI ボタン**は `/ask` 以外の全ページに置く（トップでは表紙の上に出さず、本文と一緒に下から入ってくる）。トップの Ask AI 節も残す
+- **右下の Ask AI ボタン**は `/ask` 以外の全ページに置く（トップでは表紙の上に出さず、本文と一緒に下から入ってくる）。トップの Ask AI 節も残す。
+  狭い画面（64rem 未満）では本文に重なるので追従させず、本文の終わり（フッターの前）に置く。トップでは Ask AI 節に同じボタンがあるので出さない（2026-12-22）
 - ボタンは文字色で描き、青はリンクにだけ使う。グラデーション・影は使わない（`DESIGN.md`「Do's and Don'ts」）
 
 ## 5. 検査

@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SECTIONS, sectionIdForPath } from '../src/site.ts';
+import { SECTIONS, sectionIdForPath, sectionPagePath } from '../src/site.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -58,6 +58,17 @@ describe('トップの 6 節', () => {
       );
       expect(exists.some(Boolean), `${s.id} の行き先 ${s.more.href} のページ`).toBe(true);
     }
+  });
+
+  it('トップ以外の目次は、詳しい版のページに飛ぶ（無い About だけトップの節）', () => {
+    expect(SECTIONS.map(sectionPagePath)).toEqual([
+      '/#about',
+      '/projects',
+      '/tools',
+      '/systems',
+      '/writing',
+      '/ask',
+    ]);
   });
 
   it('詳しい版のページを、その節に対応づける', () => {

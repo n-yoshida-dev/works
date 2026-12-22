@@ -1,8 +1,8 @@
 // public-profile のデータを取り出す・Markdown 文字列に組み立てる、ページ横断の共通処理。
 // ページ側にロジックを持たせず、ここに集めておく（HTML と Markdown 版が同じ取り出し方を使うため）。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { highlightLine } from './outline';
-import { VIBE_CODING_NOTE, publicRepoUrl, projectPath } from './project-summary';
+import { groupArticlesBySeries, highlightLine } from './outline';
+import { VIBE_CODING_NOTE, cardStack, publicRepoUrl, projectPath } from './project-summary';
 
 export type Project = CollectionEntry<'projects'>;
 export type System = CollectionEntry<'systems'>;
@@ -53,21 +53,6 @@ export async function getArticles(): Promise<Article[]> {
   return all.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
 }
 
-/** 記事を連載（series）ごとにまとめる。連載内は古い順（読む順） */
-export function groupArticlesBySeries(articles: Article[]): Map<string, Article[]> {
-  const groups = new Map<string, Article[]>();
-  for (const a of articles) {
-    const key = a.data.series ?? 'その他';
-    const list = groups.get(key) ?? [];
-    list.push(a);
-    groups.set(key, list);
-  }
-  for (const list of groups.values()) {
-    list.sort((a, b) => a.data.publishedAt.localeCompare(b.data.publishedAt));
-  }
-  return groups;
-}
-
 /** public-profile 直下のページ（今は profile だけ）。無ければビルドを失敗させる（書き忘れを黙って通さない） */
 export async function getPage(id: 'profile'): Promise<Page> {
   const entry = await getEntry('pages', id);
@@ -107,7 +92,10 @@ export const statusLabel: Record<Project['data']['status'], string> = {
 };
 
 // 備考の文言・リポジトリの URL の出し分け・詳細ページのパスの正本は project-summary.ts。カードや詳細ページはこれまでどおりここから読む
-export { VIBE_CODING_NOTE, publicRepoUrl, projectPath };
+export { VIBE_CODING_NOTE, cardStack, publicRepoUrl, projectPath };
+
+// 連載ごとのまとめ方の正本は outline.ts（トップの図と同じ並びにするため）
+export { groupArticlesBySeries };
 
 /**
  * プロジェクト 1 件を AI が読みやすい Markdown にする。

@@ -44,6 +44,9 @@ function copy(prompt: string, source: string | undefined): Promise<void> {
   return load(source).then((text) => navigator.clipboard.writeText(joined(prompt, text)));
 }
 
+/** コピーに失敗したときの知らせ（src/components/AskCopyNotice.astro） */
+const notice = document.getElementById('ask-copy-notice');
+
 for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-ask-copy]')) {
   const original = link.textContent ?? '';
   const source = link.dataset.askSource;
@@ -62,12 +65,12 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-ask-copy
 
   const fail = (error: unknown) => {
     console.error('プロンプトをコピーできませんでした', error);
-    // Gemini は URL を読めないので、URL を読ませる /ask のプロンプトではなく、全文そのものを貼る道を案内する
-    link.textContent = source
-      ? `コピーできませんでした。${source} を開いて全文を Gemini に貼ってください`
-      : 'コピーできませんでした。/ask でコピーしてください';
+    // Gemini は URL を読めないので、URL を読ませる /ask のプロンプトではなく、全文そのものを貼る道を知らせで案内する
+    notice?.showPopover();
   };
   link.addEventListener('click', () => {
+    // 前に失敗したときの知らせが残っていれば、押し直した時点で消す
+    notice?.hidePopover();
     try {
       copy(link.dataset.askCopy ?? '', source)
         .then(() => {

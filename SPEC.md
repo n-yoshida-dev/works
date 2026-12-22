@@ -58,7 +58,7 @@
   開け閉めは HTML の popover で、外を押すか Esc で閉じる。各 AI は新しいタブで開く
 - **Gemini にはサイトの全文を渡す**：Gemini は URL でプロンプトを受け取れず、`llms.txt` の URL を渡しても中身を取得できなかった。
   そこで Gemini のボタンは、「`---` の後ろがサイトの全文。URL は開かなくてよい」と書いたプロンプト（`buildPastedPrompt`。答え方の指示は URL 版と同じ）の後ろに `/llms-full.txt` の全文をつないで、クリップボードへ写す（`src/scripts/ask-copy.ts`）。
-  全文は入口にマウスを乗せた・メニューを開いた・`/ask` を開いた時点で先に読み込む。写せなければ、リンクの文字で全文を貼る道を案内する
+  全文は入口にマウスを乗せた・メニューを開いた・`/ask` を開いた時点で先に読み込む。写せなければ、元のページの上の中央に「コピーできませんでした」の知らせと全文（`/llms-full.txt`）へのリンクを出す（`src/components/AskCopyNotice.astro`。閉じるまで残す）
 - 追従ボタン・トップの節のボタン・`/ask` の見出しとタブの題名は同じ言葉「Ask AI about this site」（`src/site.ts` の `ASK_BUTTON_LABEL`）。「portfolio」は画面にも依頼文にも使わない
 
 ## 4. トップと一覧・詳細の見せ方

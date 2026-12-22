@@ -235,14 +235,17 @@ hr {
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   padding-top: 1.25rem;
-  /* 右下の追従ボタン（.ask-fab）の高さ分を空け、ページ末尾までスクロールしてもフッターの文字が隠れないようにする */
-  padding-bottom: 5rem;
+  padding-bottom: 2rem;
 }
 main.container {
   padding-top: 2rem;
   padding-bottom: 3rem;
 }
 @media (min-width: 64rem) {
+  /* 右下の追従ボタン（.ask-fab）の高さ分を空け、ページ末尾までスクロールしてもフッターの文字が隠れないようにする */
+  .site-footer .container {
+    padding-bottom: 5rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 16rem minmax(0, 1fr);
@@ -1077,6 +1080,7 @@ h1 .badge {
 
 /*
   Ask AI の追従ボタン（SPEC.md §4）。外側の箱（.ask-entry-fab）を position: fixed で画面の右下に留める（JavaScript は使わない）。
+  留めるのは広い画面（64rem 以上）だけ。狭い画面では本文に重なって読めなくなるので、下の @media で本文の終わりに置く。
   影は使わず、背景色の縁取りでカードや本文の上に重なったときの境目を見せる。言葉は 1 行に収める
 */
 .ask-entry-fab {
@@ -1160,7 +1164,7 @@ h1 .badge {
   padding-top: 6px;
 }
 /*
-  押して開いたとき（最前面）。右下のボタンは常に画面の右下にあるので、メニューも画面の右下（ボタンの真上）に固定する。
+  押して開いたとき（最前面）。右下のボタンは画面の右下に留まっているので、メニューも画面の右下（ボタンの真上）に固定する。
   トップの節は画面の中央に出し、CSS の anchor positioning に対応するブラウザではボタンの真下に付ける
 */
 .ask-entry-fab .ask-menu:popover-open {
@@ -1199,6 +1203,42 @@ h1 .badge {
   .ask-entry-section:hover > .ask-menu:not(:popover-open) {
     left: 0;
     top: 100%;
+  }
+}
+
+/*
+  狭い画面（64rem 未満）の Ask AI の入口。本文の上に浮かせず、本文の終わりの流れの中に置く（2026-12-22）。
+  トップでは最後の Ask AI の節に同じボタンがあるので出さない。メニューは節のボタンと同じく画面の中央に出し、
+  CSS の anchor positioning に対応するブラウザではボタンの真上に付ける
+*/
+@media (max-width: 63.99rem) {
+  .fab-rail {
+    display: none;
+  }
+  .ask-entry-fab {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: fit-content;
+    /* 右端を本文（.container）の右端にそろえる */
+    margin: 0 max(16px, calc((100% - var(--max-width)) / 2 + 16px)) 2rem auto;
+  }
+  .ask-entry-fab .ask-menu:popover-open {
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+  }
+  @supports (position-area: top) {
+    .ask-entry-fab .ask-trigger {
+      anchor-name: --ask-fab;
+    }
+    .ask-entry-fab .ask-menu:popover-open {
+      position-anchor: --ask-fab;
+      position-area: top span-left;
+      inset: auto;
+      margin: 0;
+    }
   }
 }
 

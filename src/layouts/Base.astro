@@ -1,12 +1,12 @@
 ---
 // すべてのページの共通枠。<head> のメタ情報（SEO / OGP）、左の固定目次、フッターを持つ。
-// 目次はトップの節（SECTIONS）へのリンク。トップではページ内の `#id`、他のページでは `/#id` に飛ぶ（SPEC.md §4）。
+// 目次はトップの節（SECTIONS）へのリンク。トップではページ内の `#id`、他のページでは一覧などの詳しい版のページに飛ぶ（SPEC.md §4）。
 // トップだけは slot="cover" で表紙（開いた直後の 1 画面）を渡し、左の目次と本文はその下から始まる。
 import '../styles/global.css';
 import AskCopyNotice from '../components/AskCopyNotice.astro';
 import AskEntry from '../components/AskEntry.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, SECTIONS, QUICK_LINKS, sectionIdForPath } from '../site';
+import { SITE, SECTIONS, QUICK_LINKS, sectionIdForPath, sectionPagePath } from '../site';
 
 interface Props {
   /** ページ固有のタイトル。トップは省略してサイト名だけにする */
@@ -69,7 +69,7 @@ const hasCover = Astro.slots.has('cover');
         <nav aria-label="目次">
           {SECTIONS.map((s) => (
             <a
-              href={isHome ? `#${s.id}` : `/#${s.id}`}
+              href={isHome ? `#${s.id}` : sectionPagePath(s)}
               aria-current={currentSection === s.id ? 'true' : undefined}
             >
               {s.label}

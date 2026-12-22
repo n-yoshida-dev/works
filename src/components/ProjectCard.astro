@@ -8,6 +8,7 @@ import {
   visibilityLabel,
   statusLabel,
   VIBE_CODING_NOTE,
+  cardStack,
   publicRepoUrl,
   projectPath,
   hasDetail as hasDetailPage,
@@ -37,7 +38,7 @@ const repo = publicRepoUrl(d);
   {d.vibeCoding && <p class="card-note">{VIBE_CODING_NOTE}</p>}
   {!compact && d.stack.length > 0 && (
     <ul class="tag-list" aria-label="主要技術">
-      {d.stack.map((s) => (
+      {cardStack(d.stack, hasDetail).map((s) => (
         <li>{s}</li>
       ))}
     </ul>

@@ -1,5 +1,5 @@
 ---
-// Ask AI の入口。ボタンを押すと（PC はマウスを乗せても）各 AI を選ぶメニューが開き、/ask に移らずに訪問者の AI を開ける（SPEC.md §3・§4）。
+// Ask AI の入口。ボタンを押すと各 AI を選ぶメニューが開き、/ask に移らずに訪問者の AI を開ける（SPEC.md §3・§4）。
 // 開け閉めは HTML の popover（popovertarget）に任せ、JavaScript は使わない。外を押すか Esc で閉じる。
 // JavaScript は Gemini のプロンプトとサイトの全文のコピーだけ（src/scripts/ask-copy.ts。Gemini は URL でプロンプトを渡せず、URL も読めないため）。
 import { chatLinks } from '../lib/ask';

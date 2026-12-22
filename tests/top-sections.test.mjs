@@ -5,7 +5,12 @@ import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { articleCalendar, highlightLine, seriesAnchor } from '../src/lib/outline.ts';
+import {
+  articleCalendar,
+  groupArticlesBySeries,
+  highlightLine,
+  seriesAnchor,
+} from '../src/lib/outline.ts';
 
 describe('About の要点の Markdown 版', () => {
   it('「- 小見出し：見出し。補足」の 1 行になり、補足が無ければ見出しで終わる', () => {
@@ -49,6 +54,15 @@ describe('トップの Writing の連載 × 公開月', async () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
     const newest = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
     expect(cal.latest?.url).toBe(newest.url);
+  });
+
+  it('/writing の連載の並びはトップの図と同じで、連載の中は古い順', () => {
+    const groups = groupArticlesBySeries(articles.map((data) => ({ data })));
+    expect([...groups.keys()]).toEqual(cal.rows.map((r) => r.series));
+    for (const [series, list] of groups) {
+      const dates = list.map((a) => a.data.publishedAt);
+      expect(dates, series).toEqual([...dates].sort());
+    }
   });
 
   it('記事の無い月も列に入り、連載の無い記事は「その他」にまとまる', () => {

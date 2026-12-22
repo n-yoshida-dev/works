@@ -2,7 +2,7 @@
 // ページ側にロジックを持たせず、ここに集めておく（HTML と Markdown 版が同じ取り出し方を使うため）。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { groupArticlesBySeries, highlightLine } from './outline';
-import { VIBE_CODING_NOTE, publicRepoUrl, projectPath } from './project-summary';
+import { VIBE_CODING_NOTE, cardStack, publicRepoUrl, projectPath } from './project-summary';
 
 export type Project = CollectionEntry<'projects'>;
 export type System = CollectionEntry<'systems'>;
@@ -92,7 +92,7 @@ export const statusLabel: Record<Project['data']['status'], string> = {
 };
 
 // 備考の文言・リポジトリの URL の出し分け・詳細ページのパスの正本は project-summary.ts。カードや詳細ページはこれまでどおりここから読む
-export { VIBE_CODING_NOTE, publicRepoUrl, projectPath };
+export { VIBE_CODING_NOTE, cardStack, publicRepoUrl, projectPath };
 
 // 連載ごとのまとめ方の正本は outline.ts（トップの図と同じ並びにするため）
 export { groupArticlesBySeries };

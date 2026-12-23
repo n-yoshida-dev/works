@@ -12,11 +12,6 @@ export interface SeriesArticle {
 /** 連載の無い記事をまとめる名前 */
 const NO_SERIES = 'その他';
 
-/** トップの要点 1 つ（profile.md の highlights）を、Markdown 版の 1 行にする。「- 何の人か：見出し。補足」 */
-export function highlightLine(h: { label: string; title: string; detail?: string }): string {
-  return `- ${h.label}：${h.title}${h.detail ? `。${h.detail}` : ''}`;
-}
-
 /**
  * 連載名から、/writing の連載の見出しに付ける id を作る（連載ごとに直接リンクを貼れるようにするため）。
  * 空白をハイフンにするだけで、日本語はそのまま残す（HTML の id は空白以外の文字を使える）

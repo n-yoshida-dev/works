@@ -1,7 +1,7 @@
 // public-profile のデータを取り出す・Markdown 文字列に組み立てる、ページ横断の共通処理。
 // ページ側にロジックを持たせず、ここに集めておく（HTML と Markdown 版が同じ取り出し方を使うため）。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { groupArticlesBySeries, highlightLine } from './outline';
+import { groupArticlesBySeries } from './outline';
 import { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows } from './project-summary';
 
 export type Project = CollectionEntry<'projects'>;
@@ -145,8 +145,8 @@ export function systemToMarkdown(s: System): string {
 export function pageToMarkdown(p: Page): string {
   const d = p.data;
   const lines = [`# ${d.title}`, '', d.description, ''];
-  // トップに出す要点（profile.md だけ）。AI にも同じ 3 行を先に読ませる。「何の人か：見出し。補足」の 1 行にする
-  if (d.highlights?.length) lines.push(...d.highlights.map(highlightLine), '');
+  // トップの自己紹介（profile.md だけ）。AI にも同じ 3 行を先に読ませる
+  if (d.intro?.length) lines.push(...d.intro.map((line) => `- ${line}`), '');
   lines.push(`- 最終確認日: ${d.updated}`);
   if (d.links?.length) {
     lines.push('- リンク:');

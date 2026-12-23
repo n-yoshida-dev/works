@@ -1,5 +1,5 @@
 ---
-// トップ（SPEC.md §4）。先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、その下は Projects・Tools・Systems・Writing を 1 段ずつ、
+// トップ（SPEC.md §4）。先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、そのすぐ下に自己紹介と代表作 3 件、その下は Projects・Tools・Systems・Writing を 1 段ずつ、
 // 左に件数、右に中身を小さく並べる。作った物の数と種類が一目で分かるようにするため（2026-12-23。logs/decisions.md）。
 // 表紙はユーザーが選んだ形なので変えない（2026-10-05 の見本 A。2026-10-23 に名前を「works」にし、一言を外した）。
 // 文章は短い一言だけを出し、profile.md の本文は Markdown 版（/profile.md）に任せる。
@@ -59,6 +59,13 @@ const itemsOf: Partial<
     href: `/systems/${s.id}`,
   })),
 };
+/** 自己紹介の横に出す代表作（profile.md の picks の順） */
+const allItems = Object.values(itemsOf).flatMap((items) => items ?? []);
+const picks = (profile.data.picks ?? []).map((id) => {
+  const item = allItems.find((x) => x.id === id);
+  if (!item) throw new Error(`profile.md の picks にある ${id} が、作品にも仕組みにも無い`);
+  return item;
+});
 const shelves = SECTIONS.filter((s) => s.lead).map((section) => ({
   section,
   items: itemsOf[section.id],
@@ -103,10 +110,31 @@ const shelves = SECTIONS.filter((s) => s.lead).map((section) => ({
         </ol>
       </nav>
     </div>
-    <a class="cover-down" href="#projects" aria-label="表紙の下（作ったものの一覧）へ移動">
+    <a class="cover-down" href="#intro" aria-label="表紙の下（自己紹介と代表作）へ移動">
       ↓
     </a>
   </div>
+
+  {/* 自己紹介と代表作。表紙は変えず、↓ を押すと最初に見える所に置く（2026-12-23） */}
+  <section id="intro" class="intro" aria-labelledby="picks-heading">
+    <div class="intro-text">
+      {profile.data.intro?.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+    <div>
+      <h2 id="picks-heading">代表作</h2>
+      <ul class="picks">
+        {picks.map((x) => (
+          <li class="pick">
+            <Figure id={x.id} />
+            <h3>{x.href ? <a href={x.href}>{x.title}</a> : x.title}</h3>
+            <p>{x.short}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   {/* 1 段が 1 つの節。左に件数と名前、右にその中身 */}
   {shelves.map(({ section: s, items }) => (

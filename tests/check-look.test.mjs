@@ -112,6 +112,7 @@ describe('/writing とボタン', () => {
 describe('トップの表紙より下', () => {
   const tile = ({ fig = FIG, short = '申請・承認の業務 API', extra = '' } = {}) =>
     `<li class="shelf-item">${fig}<h3><a href="/x">OrgFlow</a></h3><p>${short}</p>${extra}</li>`;
+  const pick = tile().replace('shelf-item', 'pick');
   const article = '<li><a href="https://example.com">題名</a></li>';
   const shelf = (id, body, { lead = '短い説明', count = '9' } = {}) =>
     `<section id="${id}" class="shelf"><div class="shelf-head"><span class="shelf-count">${count}</span><h2><a href="/${id}">${id}<span>→</span></a></h2><p class="shelf-lead">${lead}</p></div>${body}</section>`;
@@ -121,13 +122,20 @@ describe('トップの表紙より下', () => {
     articles = article,
     extra = '',
     ids = ['tools', 'systems'],
+    intro = '<p>自己紹介</p>',
+    picks = 3,
   } = {}) =>
-    `<main>${shelf('projects', `<ul class="shelf-items">${tiles}</ul>`, head)}${ids.map((id) => shelf(id, `<ul class="shelf-items">${tile()}</ul>`)).join('')}${shelf('writing', `<ul class="shelf-articles">${articles}</ul>`)}${extra}<a class="link-card"><span class="link-label">GitHub</span></a><p class="meta">最終確認日: 2026-12-23</p></main>${FAB}`;
+    `<main><section id="intro" class="intro"><div class="intro-text">${intro}</div><div><h2>代表作</h2><ul class="picks">${pick.repeat(picks)}</ul></div></section>${shelf('projects', `<ul class="shelf-items">${tiles}</ul>`, head)}${ids.map((id) => shelf(id, `<ul class="shelf-items">${tile()}</ul>`)).join('')}${shelf('writing', `<ul class="shelf-articles">${articles}</ul>`)}${extra}<a class="link-card"><span class="link-label">GitHub</span></a><p class="meta">最終確認日: 2026-12-23</p></main>${FAB}`;
   const check = (o) => checkPage('index.html', top(o)).join();
 
   it('4 段に、上限までの作品と記事だけなら合格', () => {
     const full = { tiles: tile().repeat(10), articles: article.repeat(4) };
     expect(checkPage('index.html', top(full))).toEqual([]);
+  });
+  it('自己紹介が無い・長い、代表作が 3 件でないと指摘する', () => {
+    expect(check({ intro: '' })).toContain('自己紹介が 0 字');
+    expect(check({ intro: `<p>${'あ'.repeat(101)}</p>` })).toContain('自己紹介が 101 字');
+    expect(check({ picks: 2 })).toContain('代表作が 3 件でない');
   });
   it('作品の絵が無い・一言が長い・文が増えたと指摘する', () => {
     expect(check({ tiles: tile({ fig: '' }) })).toContain('OrgFlow に絵が無い');

@@ -1,19 +1,10 @@
 // HTML と Markdown 版が使う読み取り処理（src/lib/outline.ts）を確かめる。
-// About の要点の Markdown 版（highlightLine）・連載の見出しの id（seriesAnchor）・記事を連載ごとにまとめる並び（groupArticlesBySeries）。
+// 連載の見出しの id（seriesAnchor）・記事を連載ごとにまとめる並び（groupArticlesBySeries）。
 import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { groupArticlesBySeries, highlightLine, seriesAnchor } from '../src/lib/outline.ts';
-
-describe('About の要点の Markdown 版', () => {
-  it('「- 小見出し：見出し。補足」の 1 行になり、補足が無ければ見出しで終わる', () => {
-    expect(highlightLine({ label: '何の人か', title: '見出し', detail: '補足' })).toBe(
-      '- 何の人か：見出し。補足',
-    );
-    expect(highlightLine({ label: '何の人か', title: '見出し' })).toBe('- 何の人か：見出し');
-  });
-});
+import { groupArticlesBySeries, seriesAnchor } from '../src/lib/outline.ts';
 
 describe('連載の見出しの id（連載ごとの直接リンクの行き先）', () => {
   it('空白をハイフンにし、前後の空白を落とす。日本語はそのまま残す', () => {

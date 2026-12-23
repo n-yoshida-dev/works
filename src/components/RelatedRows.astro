@@ -1,0 +1,49 @@
+---
+// 詳細ページの下に置く「関連する仕組み」「関連するプロジェクト・ツール」。名前だけでは何か分からないので、一覧の行と同じ形（絵・題名・一言・→）で見せる。
+// 多いときは先頭の 3 件だけを見せ、残りは畳む
+import Figure from './Figure.astro';
+
+interface Props {
+  heading: string;
+  items: { id: string; title: string; short: string; href?: string }[];
+}
+/** 開いた直後に見せる件数 */
+const SHOWN = 3;
+const { heading, items } = Astro.props;
+const groups = [items.slice(0, SHOWN), items.slice(SHOWN)];
+---
+
+{items.length > 0 && (
+  <>
+    <h2>{heading}</h2>
+    {groups.map((group, i) => {
+      if (group.length === 0) return null;
+      const rows = (
+        <ul class="index-rows">
+          {group.map((item) => (
+            <li class="index-item">
+              <Figure id={item.id} />
+              <div class="index-text">
+                <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+                <p>{item.short}</p>
+              </div>
+              {item.href && (
+                <span class="index-go" aria-hidden="true">
+                  →
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      );
+      return i === 0 ? (
+        rows
+      ) : (
+        <details class="more">
+          <summary>ほか {group.length} 件</summary>
+          {rows}
+        </details>
+      );
+    })}
+  </>
+)}

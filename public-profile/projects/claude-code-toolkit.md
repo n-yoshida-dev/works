@@ -2,7 +2,7 @@
 title: claude-code-toolkit
 kind: tool
 short: Claude Code プラグインの公開版
-summary: 個人開発で毎日使っている Claude Code のプラグインとスキルを、ほかの人も導入できる形にした公開のプラグイン集（マーケットプレイス）。最初の 1 つは、TODO.md から進捗表を作る todo-progress。
+summary: 個人開発で毎日使っている Claude Code の拡張機能（プラグイン）を、ほかの人も導入できる形にした公開のプラグイン集。最初の 1 つは、TODO.md から進捗表を作る todo-progress。
 repo: https://github.com/n-yoshida-dev/claude-code-toolkit
 visibility: public
 status: active
@@ -11,6 +11,10 @@ stack: [Shell, Claude Code plugin, GitHub Actions, shellcheck]
 vibeCoding: true
 order: 3
 systems: [ai-assisted-development]
+highlights:
+  - 道具ごとに分けてあり、要るものだけを入れられる
+  - 進捗表は、作業を始めるたびに Claude が最初の返答で見せる
+  - 何を読み書きし、通信するかどうかを、道具ごとの説明書に書いている
 ---
 
 道具ごとに 1 つのプラグインに分け、要るものだけを入れられるようにしています。

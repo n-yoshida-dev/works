@@ -1,7 +1,7 @@
 ---
 title: required-income
 short: 必要な年収を年ごとに計算
-summary: 家・車・子の大学・老後など、家族のやりたいことを入れると、それを全部やるにはいつの時点で世帯年収がいくら要るかを年ごとに出し、毎日ながめられるようにするアプリ。計算はブラウザの中だけで行い、入れた数字は外へ送らない。
+summary: 家・車・子の大学・老後など、家族のやりたいことを入れると、全部かなえるのに必要な世帯年収を年ごとに計算するアプリ。計算はブラウザの中だけで行い、入れた数字は外へ送らない。
 repo: https://github.com/n-yoshida-dev/required-income
 site: https://n-yoshida-dev.github.io/required-income/
 visibility: public
@@ -12,6 +12,10 @@ featured: true
 vibeCoding: true
 order: 4
 systems: [ai-assisted-development]
+highlights:
+  - 目標を外す・時期をずらす・副業を足すなどを、試してから計画に反映できる
+  - スマホで毎日ながめる使い方を考えた 3 つの画面
+  - 税率などの数値は、出典と確認日を付けて管理
 ---
 
 スマホで開いて毎日ながめる使い方を考えて作っています。画面は「ながめる」「計画」「見直す」の 3 つで、

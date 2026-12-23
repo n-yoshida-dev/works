@@ -1,7 +1,7 @@
 ---
 title: skill-matrix
 short: 学習ログから理解度を判定
-summary: 学習ログを AI に読ませて「分野 × 詳細項目」の理解度を判定し、マトリクスとして可視化する個人用システム。自己申告ではなく根拠で理解度を決める。
+summary: 学習の記録を AI が読み、分野ごとの理解度を判定して一覧表にする個人用のシステム。自己申告ではなく、確認問題や実装などの根拠で理解度を決める。
 repo: https://github.com/n-yoshida-dev/skill-matrix
 site: https://n-yoshida-dev.github.io/skill-matrix/
 visibility: public
@@ -13,9 +13,9 @@ vibeCoding: true
 order: 2
 systems: [learning-system, ai-assisted-development]
 highlights:
-  - 理解度は 0（未着手）〜5 の 6 段階。AI の判定をそのまま信用せず、Go の CLI の検証ルールと CI で二重に検査する
-  - 2026-09-23 に「公開する Web サービス」から「自分専用のツール」へ絞り込んだ（6 週間、画面が 0 件だったため）
-  - 2026-10-11 に v1 を GitHub Pages で公開（リポジトリも Public で、画面と判定のデータを見られる）
+  - 理解度は 0（未着手）〜5 の 6 段階
+  - AI の判定をそのまま信用せず、決めたルールで機械が二重に検査する
+  - 2026-10 に公開。理解度の表と判定のデータをだれでも見られる
 ---
 
 ## 解きたい課題

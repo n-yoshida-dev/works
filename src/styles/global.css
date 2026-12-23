@@ -680,43 +680,34 @@ h2[id^='series-'] {
   border-radius: 4px;
   padding: 0 0.45em;
 }
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0 0.6em;
-  color: var(--fg-muted);
-  vertical-align: middle;
-}
-/* 見出しの横のバッジ（詳細ページの題名）。Astro が要素間の空白を落とすので、隙間は余白で作る。見出しの太字は継がない */
-h1 .badge {
-  margin-left: 0.5rem;
-  font-weight: 400;
-}
 
-/* 詳細ページの題名の下のリンク行 */
-.entry-links {
+/*
+  詳細ページの上の部分（SPEC.md §4。2026-12-23）。題名と一言のすぐ下に、何を作ったかの要約を本文の色で置く。
+  期間・状態・作り方は、その下に薄い 1 行でまとめる
+*/
+h1 + .lead {
+  margin-bottom: 0.7rem;
+}
+.detail-summary {
+  margin-bottom: 1.2rem;
+  word-break: auto-phrase;
+}
+.detail-actions {
+  margin: 0 0 0.9rem;
+}
+.detail-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  font-size: 0.9rem;
-  margin-top: 0.4rem;
+  gap: 0.1rem 1.1rem;
 }
 
-/* 詳細ページの要点 3 行と、1 行に並べるリンク列 */
+/* 詳細ページの要点 3 行 */
 .highlights {
   padding-left: 1.2em;
   margin: 0 0 0.75rem;
 }
 .highlights li {
   margin: 0.2rem 0;
-}
-.inline-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0 0 0.5rem;
 }
 
 /* 詳細ページの要点と「詳しく読む」。畳んだ本文は開くまで見えない */
@@ -740,6 +731,18 @@ h1 .badge {
 }
 .more[open] > summary {
   margin-bottom: 1rem;
+}
+/* 畳んだ本文の見出し。中に何があるかを、開く前に分かるようにする */
+.more-contents {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--fg-muted);
+  word-break: auto-phrase;
+}
+.more .tag-list {
+  margin-bottom: 1.5rem;
 }
 
 /* Ask AI のプロンプト枠 */
@@ -1190,8 +1193,7 @@ h1 .badge {
   .side nav a,
   .side-links a,
   .meta a,
-  .entry-links a,
-  .inline-links a,
+  .detail-actions a,
   .ask-notice a,
   .ask-notice button,
   .more > summary {
@@ -1201,8 +1203,7 @@ h1 .badge {
   .side nav a::after,
   .side-links a::after,
   .meta a::after,
-  .entry-links a::after,
-  .inline-links a::after,
+  .detail-actions a::after,
   .ask-notice a::after,
   .ask-notice button::after,
   .more > summary::after {
@@ -1216,8 +1217,7 @@ h1 .badge {
   }
   .side nav,
   .side-links,
-  .entry-links,
-  .inline-links {
+  .detail-actions {
     row-gap: 1.25rem;
   }
   /* 表紙の目次の行と下端の矢印も 44px にする（行は線で区切られていて隣と重ならないので、行そのものの高さで取る。2026-12-21） */
@@ -1409,7 +1409,7 @@ h1 .badge {
     grid-area: 1 / 3 / span 2;
   }
 }
-/* 仕組みの詳細ページの絵 */
+/* 詳細ページの絵 */
 .detail-fig .fig {
   height: 8.5rem;
   padding: 1.3rem;

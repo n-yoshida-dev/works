@@ -1,23 +1,34 @@
 ---
-// 詳細ページ（Projects / Tools / Systems）の本文。要点（highlights）があれば先に出し、本文は長さによらず「詳しく読む」で畳む。
+// 詳細ページ（Projects / Tools / Systems）の本文。要点（highlights）を先に出し、本文は長さによらず「詳しく読む」で畳む。
 // slot="before" には、本文の前に置く細かい情報（技術タグなど）を渡す。
 // <details> は開閉を HTML だけで行う標準の要素で、JavaScript を出さずに済む。
 interface Props {
   /** frontmatter の highlights。3 行まで */
-  highlights?: string[];
+  highlights: string[];
+  /** 本文の見出し（render() が返すもの）。畳んだままでも中に何があるか分かるように、大きい見出しだけを添える */
+  headings: { depth: number; text: string }[];
 }
-const { highlights = [] } = Astro.props;
+const { highlights, headings } = Astro.props;
+/** 添える見出しの数。長い本文で並べすぎない */
+const MAX_CONTENTS = 5;
+const sections = headings
+  .filter((h) => h.depth === 2)
+  // 「1. 〜」の番号と、括弧の中の補足は、並べて見せるときは落とす
+  .map((h) => h.text.replace(/^\d+\.\s*/, '').replace(/（.*?）/g, ''));
+const contents =
+  sections.slice(0, MAX_CONTENTS).join(' / ') + (sections.length > MAX_CONTENTS ? ' など' : '');
 ---
 
-{highlights.length > 0 && (
-  <ul class="highlights detail-highlights">
-    {highlights.map((h) => (
-      <li>{h}</li>
-    ))}
-  </ul>
-)}
+<ul class="highlights detail-highlights">
+  {highlights.map((h) => (
+    <li>{h}</li>
+  ))}
+</ul>
 <details class="more">
-  <summary>詳しく読む</summary>
+  <summary>
+    詳しく読む
+    {contents && <span class="more-contents">{contents}</span>}
+  </summary>
   <slot name="before" />
   <div class="prose">
     <slot />

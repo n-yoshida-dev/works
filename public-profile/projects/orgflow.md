@@ -1,7 +1,7 @@
 ---
 title: OrgFlow
 short: 申請・承認の業務 API
-summary: 申請・承認フローの業務ワークフロー API（Java / Spring Boot）を題材に、設計・実装・開発基盤づくりを学ぶ学習用リポジトリ。マルチテナント・JWT 認証・権限・監査ログ・状態遷移を扱い、バイブコーディングはせず AI と壁打ちしながら自力で実装している。
+summary: 会社の申請・承認の業務を扱う API（Java / Spring Boot）。複数の会社で共有してもデータが混ざらない仕組みや、権限・承認の流れを題材に、AI に相談しながら自力で設計・実装している学習用の作品。
 repo: https://github.com/n-yoshida-dev/orgflow
 visibility: public
 status: paused
@@ -11,9 +11,9 @@ featured: true
 order: 1
 systems: [ai-assisted-development, learning-system]
 highlights:
-  - 設計判断を ADR 40 本で公開（データ分離の方式、HTTP ステータスの選び方など）
-  - ログイン・JWT・tenant 選択・申請の下書きと、最小の画面 3 つまで実装済み（2026-10-18 の更新のあと一時停止中。再開したら申請の提出から）
-  - 過程を Qiita に連載。ChatGPT に相談しながら自分で実装（2026-07 から Claude Code も併用）
+  - 「何を・なぜ決めたか」の記録（ADR）を 40 本公開
+  - ログインから申請の下書きまで動く。申請の提出より先は一時停止中
+  - 作る過程を Qiita に連載
 ---
 
 ## 何を作っているか

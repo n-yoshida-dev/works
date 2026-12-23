@@ -7,11 +7,8 @@ import { checkHome, sectionHtml } from '../scripts/check-home.mjs';
 function page({ about, projects, systems } = {}) {
   return `<section id="about">${about ?? '<h1>works</h1><p class="lead" data-astro-cid-x>Naoki Yoshida / n-yoshida-dev</p>'}</section>
   <main>
-    <section id="projects"><h2>主なプロジェクト</h2>${projects ?? '<article class="band">OrgFlow</article>'}</section>
-    <ul class="doors">
-      <li class="door"><a href="/projects"><span class="door-lead">アプリ</span></a></li>
-      <li id="systems" class="door">${systems ?? '<a href="/systems"><span class="door-lead">開発の進め方</span></a>'}</li>
-    </ul>
+    <section id="projects"><h2>Projects</h2>${projects ?? '<li class="shelf-item">OrgFlow</li>'}</section>
+    <section id="systems">${systems ?? '<a href="/systems">Systems</a><p class="shelf-lead">開発の進め方</p>'}</section>
   </main>`;
 }
 
@@ -20,7 +17,7 @@ describe('トップの 3 点の検査', () => {
     expect(checkHome(page())).toEqual([]);
   });
 
-  it('入口が無い・作品が無い・持ち主の行が無いと、それぞれ指摘する', () => {
+  it('段が無い・作品が無い・持ち主の行が無いと、それぞれ指摘する', () => {
     expect(checkHome(page().replace('id="systems"', 'id="other"'))).toEqual([
       '「どう開発しているか」の節 #systems がトップに無い',
     ]);
@@ -35,8 +32,8 @@ describe('トップの 3 点の検査', () => {
     ]);
   });
 
-  it('範囲はその節の終わりまでで、隣の作品や入口を数えない', () => {
-    expect(sectionHtml(page({ projects: '' }), 'projects')).not.toContain('door');
-    expect(sectionHtml(page(), 'systems')).not.toContain('/projects');
+  it('範囲はその節の終わりまでで、隣の段を数えない', () => {
+    expect(sectionHtml(page({ projects: '' }), 'projects')).not.toContain('Systems');
+    expect(sectionHtml(page(), 'systems')).not.toContain('OrgFlow');
   });
 });

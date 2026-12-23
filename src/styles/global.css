@@ -1016,7 +1016,7 @@ h1 .badge {
 }
 
 /*
-  トップの表紙より下（SPEC.md §4。2026-12-23）。表紙と同じ組み方（大きな題名・広い余白・細い線）で、主なプロジェクトを 1 件ずつ見せる。
+  トップの表紙より下（SPEC.md §4。2026-12-23）。Projects・Tools・Systems・Writing を 1 段ずつ、左に大きな件数、右に中身を小さく並べる。
   本文は表紙と左右の端をそろえ、左の目次は出さない
 */
 .layout-top {
@@ -1031,127 +1031,125 @@ h1 .badge {
 .layout-top main.container {
   padding-top: 0;
 }
-.band {
-  position: relative;
+.shelf {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 1.4rem;
-  padding: 2rem 0 2.2rem;
+  margin: 0;
+  padding: 2rem 0;
   border-bottom: 1px solid var(--line);
 }
-.band h3 {
-  margin: 0;
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
+.shelf-head {
+  position: relative;
+  align-self: start;
 }
-.band h3 a {
-  color: var(--fg);
-}
-/* 帯の全体を押せるようにする */
-.band h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.band p {
-  margin: 0.5rem 0 0;
-  color: var(--fg-muted);
-  word-break: auto-phrase;
-}
-.band-go {
-  margin-left: 0.6rem;
-}
-.band .fig {
-  order: -1;
-  height: 12.5rem;
-  padding: 0;
-  background: none;
-}
-/* 大きく見せるので、線は細く、色は文字と同じ濃さにする */
-.band .fig path {
-  stroke: var(--fg);
-  stroke-width: 0.9;
-}
-.band .fig .fig-fill {
-  fill: var(--fg);
-}
-.band .fig .fig-solid {
-  fill: var(--bg);
-}
-@media (min-width: 40.01rem) {
-  /* 広い画面では題名と絵を左右に並べ、1 件ごとに入れ替える */
-  .band {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 3rem;
-    min-height: 27rem;
-    padding: 0;
-  }
-  .band p {
-    margin-top: 0.9rem;
-    font-size: 1.15rem;
-  }
-  .band .fig {
-    height: clamp(12rem, 26vw, 21rem);
-  }
-  .band:nth-of-type(odd) .fig {
-    order: 0;
-  }
-}
-/* 最後の 4 つの入口（Projects・Tools・Systems・Writing の一覧へ）。件数を大きく見せる */
-.doors {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.door {
-  margin: 0;
-  border-bottom: 1px solid var(--line);
-}
-.door:nth-child(even) {
-  border-left: 1px solid var(--line);
-}
-.door a {
-  display: block;
-  height: 100%;
-  padding: 1.4rem 1rem 1.4rem 0;
-  color: var(--fg);
-}
-.door:nth-child(even) a {
-  padding-left: 1rem;
-}
-.door-count {
+.shelf-count {
   display: block;
   font-size: clamp(3rem, 6vw, 5rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
 }
-.door-name {
+.shelf-head h2 {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.1rem;
+}
+.shelf-head h2 a {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.7rem;
-  font-size: 1.1rem;
-  font-weight: 600;
+  color: var(--fg);
 }
-.door-lead {
-  display: block;
-  margin-top: 0.2rem;
+/* 件数と説明を含む左の面の全体を、一覧ページへのリンクにする */
+.shelf-head h2 a::after,
+.shelf-item h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.shelf-lead {
+  margin: 0.2rem 0 0;
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--fg-muted);
   word-break: auto-phrase;
 }
-@media (hover: hover) {
-  .door a:hover {
-    text-decoration: none;
+.shelf-items,
+.shelf-articles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shelf-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem 0.8rem;
+}
+.shelf-item {
+  position: relative;
+  margin: 0;
+}
+.shelf-item .fig {
+  height: 5rem;
+  padding: 0.8rem;
+}
+/* 小さくても形が分かるように、線と塗りは文字と同じ濃さにする */
+.shelf-item .fig path {
+  stroke: var(--fg);
+}
+.shelf-item .fig .fig-fill {
+  fill: var(--fg);
+}
+.shelf-item h3 {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.shelf-item h3 a {
+  color: var(--fg);
+}
+.shelf-item p {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+  word-break: auto-phrase;
+}
+.shelf-articles li {
+  margin: 0;
+}
+.shelf-articles li + li {
+  border-top: 1px solid var(--line);
+}
+.shelf-articles a {
+  display: block;
+  padding: 0.7rem 0;
+  font-size: 0.95rem;
+  color: var(--fg);
+  word-break: auto-phrase;
+}
+@media (max-width: 40rem) {
+  /* 3 列に収めるため、狭い画面では絵と名前だけにする（一言は一覧ページで読める） */
+  .shelf-item p {
+    display: none;
   }
-  .door a:hover .door-name {
-    text-decoration: underline;
+}
+@media (min-width: 40.01rem) {
+  .shelf {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2.8rem 0;
+  }
+  .shelf-items {
+    gap: 1.5rem 1.2rem;
+  }
+  .shelf-item .fig {
+    height: 6.2rem;
+    padding: 1rem;
+  }
+  .shelf-item h3 {
+    font-size: 0.9rem;
   }
 }
 @media (min-width: 64rem) {
@@ -1161,17 +1159,12 @@ h1 .badge {
   .layout-top .page .container {
     padding-inline: var(--top-gap);
   }
-  .doors {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .shelf {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 3.5rem;
   }
-  .door + .door {
-    border-left: 1px solid var(--line);
-  }
-  .door a {
-    padding: 2.4rem 1.4rem 2.4rem 0;
-  }
-  .door + .door a {
-    padding-left: 1.4rem;
+  .shelf-items {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

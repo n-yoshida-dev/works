@@ -37,17 +37,17 @@ export const QUICK_LINKS: readonly { label: string; href: string; icon: IconName
   { label: 'Qiita', href: SITE.qiitaUrl, icon: 'pen' },
 ] as const;
 
-/** 目次の 1 項目。表紙の目次・左の固定目次・トップの最後の入口を同じ定義から作る */
+/** 目次の 1 項目。表紙の目次・左の固定目次・トップの各段を同じ定義から作る */
 export interface Section {
   /** 節の名前（`/#about` などの行き先にも使う） */
   id: string;
-  /** 目次と入口に出す名前 */
+  /** 目次とトップの段に出す名前 */
   label: string;
   /** 詳しい版のページ。About（表紙そのもの）と Ask AI は持たない */
   more?: { href: string };
   /**
-   * トップの最後の入口に添える「これは何か」の 1 行（2026-10-22 ユーザーの提案。表紙の要点 3 行の代わり）。
-   * 24 字以内・句点なし（2026-12-23。長いと `npm run check:look` が落ちる）。これを持つ節だけが入口に並ぶ
+   * トップの各段の件数の下に添える「これは何か」の 1 行（2026-10-22 ユーザーの提案。表紙の要点 3 行の代わり）。
+   * 24 字以内・句点なし（2026-12-23。長いと `npm run check:look` が落ちる）。これを持つ節だけがトップの段になる
    */
   lead?: string;
 }

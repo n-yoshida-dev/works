@@ -1,17 +1,11 @@
 ---
-// トップ。1 枚のページに 6 節（About / Projects / Tools / Systems / Writing / Ask AI）を縦に並べ、
-// 左の目次がその節へ移動する（SPEC.md §4）。各節は短い版で、詳しい版は各ページに残して「すべて →」で行く。
-// 先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、About の節は表紙の中に置き、外部リンクの一覧は表紙の直後に置く。
-// Projects・Tools・Systems は箱にせず線で区切った一覧にする（2026-11-10 ユーザーが案 F を選択。見た目は global.css）
-// （2026-10-05 ユーザーがコンペの見本 A を選択。2026-10-22 に要点 3 行を外し、各節の見出しの下の 1 行の説明に置き換えた。
-// 2026-10-23 に名前を「works」にし、一言を外した。logs/decisions.md）。
-// 文章は各コレクションの要約だけを出し、profile.md の本文は Markdown 版（/profile.md）に任せる。
+// トップ（SPEC.md §4）。先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、その下は主なプロジェクトを 1 件ずつ大きな絵で見せる。
+// 全部の一覧は各ページ（/projects など）に任せ、最後の 4 つの入口から送る。作品が増えてもトップを長くしないため（2026-12-23。logs/decisions.md）。
+// 表紙はユーザーが選んだ形なので変えない（2026-10-05 の見本 A。2026-10-23 に名前を「works」にし、一言を外した）。
+// 文章は短い一言だけを出し、profile.md の本文は Markdown 版（/profile.md）に任せる。
 import Base from '../layouts/Base.astro';
-import AskEntry from '../components/AskEntry.astro';
-import HomeSection from '../components/HomeSection.astro';
+import Figure from '../components/Figure.astro';
 import Icon from '../components/Icon.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SystemCard from '../components/SystemCard.astro';
 import {
   getPage,
   getFeaturedProjects,
@@ -19,34 +13,22 @@ import {
   getTools,
   getSystems,
   getArticles,
-  platformLabel,
+  projectPath,
 } from '../lib/content';
-import { articleCalendar, seriesAnchor } from '../lib/outline';
-import { SITE, SECTIONS } from '../site';
+import { SITE, SECTIONS, sectionPagePath } from '../site';
 
 const profile = await getPage('profile');
-// 主なプロジェクトは 4 件まで（SPEC.md §4）。総数は切る前の件数で数える
+// 大きな絵で見せるのは 5 件まで。総数は切る前の件数で数える
 const allFeatured = await getFeaturedProjects();
-const featured = allFeatured.slice(0, 4);
+const featured = allFeatured.slice(0, 5);
 const projectCount = allFeatured.length + (await getOtherProjects()).length;
-const projectNote = `${featured.length} / ${projectCount} 件`;
-const tools = await getTools();
-const systems = await getSystems();
-const articles = await getArticles();
-const calendar = articleCalendar(articles.map((a) => a.data));
-// 掲載先が 1 つだけなら「Qiita に書いた」と名前を出す（複数になったら名前を出さない）
-const platforms = [...new Set(articles.map((a) => platformLabel[a.data.platform]))];
-const articleSource = platforms.length === 1 && platforms[0] ? `${platforms[0]} に書いた` : '';
 
-/**
- * 表紙の目次に添える件数（節の id → 件数と単位）。トップで件数を出している 4 節だけ。
- * Projects は見出しの「4 / 10 件」のうち全体の件数を使う。PC では 1 件 1 マスの小さな図も並べる
- */
-const coverCounts: Partial<Record<string, { n: number; unit: string }>> = {
+/** 表紙の目次と最後の入口に出す件数（節の id → 件数と単位）。PC の目次では 1 件 1 マスの小さな図も並べる */
+const counts: Partial<Record<string, { n: number; unit: string }>> = {
   projects: { n: projectCount, unit: '件' },
-  tools: { n: tools.length, unit: '件' },
-  systems: { n: systems.length, unit: '件' },
-  writing: { n: articles.length, unit: '本' },
+  tools: { n: (await getTools()).length, unit: '件' },
+  systems: { n: (await getSystems()).length, unit: '件' },
+  writing: { n: (await getArticles()).length, unit: '本' },
 };
 
 /** 表紙の目次に並べる節。表紙そのものである About を除く */
@@ -56,7 +38,7 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
 <Base description={profile.data.description} markdownHref="/profile.md">
   <div class="cover" slot="cover">
     <div class="cover-inner">
-      <HomeSection id="about" class="cover-about" ownHeading>
+      <section id="about" class="cover-about" aria-labelledby="about-heading">
         <div class="cover-id">
           <h1 id="about-heading">{SITE.name}</h1>
           {/* 名前の下は一言ではなく、持ち主の本名とアカウント名だけを小さく添える（2026-10-23 ユーザー） */}
@@ -64,15 +46,15 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
             {SITE.owner} / {SITE.github}
           </p>
         </div>
-      </HomeSection>
+      </section>
       <nav class="cover-nav" aria-label="目次">
         {/* About は表紙そのものなので表紙の目次に出さない（押しても動かないため。2026-11-13 ユーザー。左の目次には残す） */}
         <ol class="ix">
           {coverSections.map((s, i) => {
-            const count = coverCounts[s.id];
+            const count = counts[s.id];
             return (
               <li>
-                <a href={`#${s.id}`}>
+                <a href={sectionPagePath(s)}>
                   <span class="ix-no" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -91,154 +73,65 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
         </ol>
       </nav>
     </div>
-    <a class="cover-down" href="#after-cover" aria-label="表紙の下（外部リンクと各節）へ移動">
+    <a class="cover-down" href="#projects" aria-label="表紙の下（主なプロジェクト）へ移動">
       ↓
     </a>
   </div>
 
-  <div class="about-links" id="after-cover">
-    {profile.data.links && (
-      <ul class="link-cards" aria-label="外部のページ">
-        {profile.data.links.map((l) => (
-          <li>
-            <a class="link-card" href={l.url}>
-              {l.icon && <Icon name={l.icon} />}
-              <span>
-                <span class="link-label">{l.label}</span>
-                {l.note && <span class="link-note">{l.note}</span>}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )}
-  </div>
-
-  <HomeSection id="projects" note={projectNote}>
-    <ul class="card-grid">
-      {featured.map((p) => (
-        <ProjectCard project={p} />
-      ))}
-    </ul>
-  </HomeSection>
-
-  <HomeSection id="tools" note={`${tools.length} 件`}>
-    <ul class="card-grid">
-      {tools.map((p) => (
-        <ProjectCard project={p} />
-      ))}
-    </ul>
-  </HomeSection>
-
-  <HomeSection id="systems" note={`${systems.length} 件`}>
-    <ul class="card-grid">
-      {systems.map((s) => (
-        <SystemCard system={s} />
-      ))}
-    </ul>
-  </HomeSection>
-
-  <HomeSection id="writing" note={`${articles.length} 本`}>
-    <p class="section-lead">
-      {/* 本数・連載の数は見出しの件数と図が持つので、説明の文には入れない（2026-10-23 ユーザー） */}
-      {`${articleSource}技術記事を、連載ごとに並べています。`}
-      <span class="sq" aria-hidden="true"></span>
-      {' 1 つが記事 1 本で、公開した月に置いています。'}
-    </p>
-    <div class="series" style={`--months: ${calendar.months.length}`}>
-      <div class="series-row series-head" aria-hidden="true">
-        <span></span>
-        <span></span>
-        {/* 月の見出しは 2 段。上の段の年は最初の月と 1 月にだけ置き、下の段は月の数字だけ（月が増えても列が狭くならず折れないため。2026-11-15） */}
-        {calendar.months.map((m, i) => (
-          <span class="m-label">
-            <span class="m-y">{i === 0 || m.endsWith('-01') ? m.slice(0, 4) : ''}</span>
-            {m.slice(5)}
-          </span>
-        ))}
-      </div>
-      <ol class="series-list">
-        {calendar.rows.map((row) => (
-          <li class="series-row">
-            {/* 連載名から /writing のその連載の見出しへ飛ぶ（■ は小さくて押しにくいので、名前だけをリンクにする。2026-12-21 の外部のレビュー） */}
-            <span class="s-name">
-              <a href={`/writing#${seriesAnchor(row.series)}`}>{row.series}</a>
+  <section id="projects" aria-labelledby="projects-heading">
+    {/* 絵と題名だけで分かるので、見出しは読み上げにだけ渡す */}
+    <h2 id="projects-heading" class="visually-hidden">
+      主なプロジェクト
+    </h2>
+    {featured.map((p) => (
+      <article class="band">
+        <div class="band-text">
+          <h3>
+            <a href={projectPath(p.id, p.data)}>{p.data.title}</a>
+          </h3>
+          <p>
+            {p.data.short}
+            <span class="band-go" aria-hidden="true">
+              →
             </span>
-            <span class="s-count">
-              {row.total} 本
-              <span class="visually-hidden">
-                （
-                {row.perMonth
-                  .map((n, i) => (n > 0 ? `${calendar.months[i]} に ${n} 本` : ''))
-                  .filter(Boolean)
-                  .join('、')}
-                ）
-              </span>
-            </span>
-            {row.perMonth.map((n) => (
-              <span class="m" aria-hidden="true">
-                {Array.from({ length: n }, () => (
-                  <i />
-                ))}
-              </span>
-            ))}
-          </li>
-        ))}
-      </ol>
-    </div>
-    {calendar.latest && (
-      <p class="latest">
-        <span class="latest-label">最新</span>
-        <a href={calendar.latest.url}>{calendar.latest.title}</a>
-        <span class="latest-meta">
-          {calendar.latest.publishedAt}・{calendar.latest.series}
-        </span>
-      </p>
-    )}
-  </HomeSection>
+          </p>
+        </div>
+        <Figure id={p.id} />
+      </article>
+    ))}
+  </section>
 
-  <HomeSection id="ask">
-    <p>あなたの AI に、このサイトと公開リポジトリを読ませて、作ったものについて質問できます。</p>
-    <div class="button-row">
-      <AskEntry variant="section" />
-    </div>
-    <p class="llms-note">
-      AI 向けの入口：<a href="/llms.txt">llms.txt</a>（このサイトの要約を、AI
-      が読みやすい形にまとめたファイル）
-    </p>
-  </HomeSection>
+  <nav aria-label="すべての一覧">
+    <ul class="doors">
+      {coverSections.map(
+        (s) =>
+          s.lead && (
+            <li id={s.id === 'projects' ? undefined : s.id} class="door">
+              <a href={sectionPagePath(s)}>
+                <span class="door-count">{counts[s.id]?.n}</span>
+                <span class="door-name">
+                  {s.label}
+                  <span aria-hidden="true">→</span>
+                </span>
+                <span class="door-lead">{s.lead}</span>
+              </a>
+            </li>
+          ),
+      )}
+    </ul>
+  </nav>
 
+  {profile.data.links && (
+    <ul class="link-cards" aria-label="外部のページ">
+      {profile.data.links.map((l) => (
+        <li>
+          <a class="link-card" href={l.url}>
+            {l.icon && <Icon name={l.icon} />}
+            <span class="link-label">{l.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
   <p class="meta">最終確認日: {profile.data.updated}</p>
-
-  <script>
-    // 目次の「今いる節」。画面の上から 1/3 の線を最後に通過した節を今いる節とし、目次の aria-current を付け替える。
-    // ページ末尾までスクロールしたときは、短くて線に届かない最後の節（Ask AI）を今いる節にする。理由は KNOWLEDGE.md
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('.side nav a[href^="#"]')];
-    const sections = links.map((a) => document.getElementById(a.hash.slice(1)));
-    let scheduled = false;
-    function update() {
-      scheduled = false;
-      const line = window.innerHeight / 3;
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
-      let current = 0;
-      sections.forEach((s, i) => {
-        if (s && s.getBoundingClientRect().top <= line) current = i;
-      });
-      if (atBottom) current = sections.length - 1;
-      links.forEach((a, i) => {
-        if (i === current) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
-      });
-    }
-    const schedule = () => {
-      if (!scheduled) {
-        scheduled = true;
-        requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    update();
-  </script>
 </Base>

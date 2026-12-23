@@ -9,7 +9,9 @@ import { pathToFileURL } from 'node:url';
 /** 開いた直後に見える文字数の上限（空白を除く）。2026-12-23 の最大は、詳細ページ 362 字・/ask 114 字 */
 const MAX_DETAIL = 400;
 const MAX_ASK = 150;
-/** 一覧の一言の上限。src/content.config.ts の short と同じ */
+/** トップの表紙の下に、大きな絵で出す作品の上限。src/pages/index.astro と同じ */
+const MAX_BANDS = 5;
+/** 一覧の一言と、トップの入口の説明の上限。src/content.config.ts の short と同じ */
 const MAX_SHORT = 24;
 
 const LIST_PAGES = ['projects.html', 'tools.html', 'systems.html'];
@@ -34,11 +36,10 @@ function visibleOf(page) {
     );
 }
 
-/** 一覧ページ：1 件は絵・題名・一言・状態だけ。ほかの文は置かない */
-function checkList(file, page) {
-  const main = mainOf(page);
+/** 作品・仕組みの並び：1 件は絵・題名・一言・状態だけ */
+function checkItems(main, itemRe = /<li class="index-item"[\s\S]*?<\/li>/g) {
   const problems = [];
-  const items = matches(main, /<li class="index-item"[\s\S]*?<\/li>/g);
+  const items = matches(main, itemRe);
   if (items.length === 0) problems.push('作品が 1 件も並んでいない');
   for (const item of items) {
     const title = textOf(item.match(/<h3[\s\S]*?<\/h3>/)?.[0] ?? '');
@@ -49,7 +50,7 @@ function checkList(file, page) {
     const rest = item
       .replace(/<h3[\s\S]*?<\/h3>/, '')
       .replace(/<p class="index-state"[\s\S]*?<\/p>/, '')
-      .replace(/<span class="index-go"[\s\S]*?<\/span>/, '');
+      .replace(/<span class="(?:index|band)-go"[\s\S]*?<\/span>/, '');
     const n = [...textOf(rest)].length;
     if (n === 0) problems.push(`${name} に一言が無い`);
     if (n > MAX_SHORT)
@@ -57,6 +58,13 @@ function checkList(file, page) {
         `${name} の文が ${n} 字ある（題名のほかは ${MAX_SHORT} 字以内の一言だけにする）`,
       );
   }
+  return problems;
+}
+
+/** 一覧ページ：作品・仕組みの並びと見出しだけ。ほかの文は置かない */
+function checkList(file, page) {
+  const main = mainOf(page);
+  const problems = checkItems(main);
   // 1 件ずつの並びと見出しを除いて残る文は、説明文が戻ったもの
   const outside = textOf(
     main
@@ -69,6 +77,41 @@ function checkList(file, page) {
     if (main.includes('そのほか') && !main.includes('class="index-rows"'))
       problems.push('「そのほか・実験」が 1 行 1 件でない');
   }
+  return problems;
+}
+
+/**
+ * トップの表紙より下：主なプロジェクトを 1 件ずつ大きな絵で（絵・題名・一言だけ）、最後に 4 つの入口と外部リンク。
+ * ほかの文は置かず、作品が増えてもトップは長くしない
+ */
+function checkTop(page) {
+  const main = mainOf(page);
+  const bands = /<article class="band"[\s\S]*?<\/article>/g;
+  const doors = /<li[^>]*class="door"[\s\S]*?<\/li>/g;
+  const problems = checkItems(main, bands);
+  const count = matches(main, bands).length;
+  if (count > MAX_BANDS)
+    problems.push(`大きな絵が ${count} 件ある（${MAX_BANDS} 件まで。ほかは一覧ページに任せる）`);
+
+  const doorItems = matches(main, doors);
+  if (doorItems.length !== 4) problems.push(`最後の入口が ${doorItems.length} つある（4 つ）`);
+  for (const door of doorItems) {
+    const lead = textOf(door.match(/<span class="door-lead"[\s\S]*?<\/span>/)?.[0] ?? '');
+    const n = [...lead].length;
+    if (n === 0 || n > MAX_SHORT)
+      problems.push(`入口の説明が ${n} 字ある（1〜${MAX_SHORT} 字）：「${lead}」`);
+  }
+
+  // 作品・入口・外部リンクの名前・見出し・最終確認日を除いて残る文は、説明文が戻ったもの
+  const rest = textOf(
+    main
+      .replace(bands, '')
+      .replace(doors, '')
+      .replace(/<span class="link-label"[\s\S]*?<\/span>/g, '')
+      .replace(/<h[12][\s\S]*?<\/h[12]>/g, '')
+      .replace(/<p class="meta"[\s\S]*?<\/p>/g, ''),
+  );
+  if (rest) problems.push(`作品と入口のほかに文がある：「${rest.slice(0, 30)}」`);
   return problems;
 }
 
@@ -114,6 +157,7 @@ export function checkPage(file, page) {
   const problems = [];
   if (LIST_PAGES.includes(file)) problems.push(...checkList(file, page));
   else if (/^(projects|tools|systems)\//.test(file)) problems.push(...checkDetail(file, page));
+  else if (file === 'index.html') problems.push(...checkTop(page));
   else if (file === 'writing.html') problems.push(...checkWriting(page));
   else if (file === 'ask.html') {
     const n = lengthOf(textOf(visibleOf(page)));

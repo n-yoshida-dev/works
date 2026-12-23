@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** 3 点と、それを読み取れる節（SPEC.md §4。tests/home-sections.test.mjs の THREE_POINTS と同じ対応） */
+/** 3 点と、それを読み取れる節か入口（SPEC.md §4。tests/home-sections.test.mjs の THREE_POINTS と同じ対応） */
 const THREE_POINTS = [
   {
     point: '何の人か',
@@ -18,14 +18,14 @@ const THREE_POINTS = [
   {
     point: '何を作ったか',
     id: 'projects',
-    need: 'カード 1 枚以上',
-    ok: (html) => countCards(html) >= 1,
+    need: '作品 1 件以上',
+    ok: (html) => (html.match(/class="band"/g) ?? []).length >= 1,
   },
   {
     point: 'どう開発しているか',
     id: 'systems',
-    need: 'カード 1 枚以上',
-    ok: (html) => countCards(html) >= 1,
+    need: '説明と /systems へのリンク',
+    ok: (html) => /<a href="\/systems"/.test(html) && /class="door-lead"[^>]*>[^<]+</.test(html),
   },
 ];
 
@@ -43,22 +43,10 @@ function leadText(html) {
   return m ? textOf(m[1]) : '';
 }
 
-/** カード（class="card"）の数。card-grid や card-top などの部品は数えない */
-function countCards(html) {
-  return (html.match(/class="card"/g) ?? []).length;
-}
-
-/** `<section id="…">` から次の `<section` か `</main>` までを取り出す。無ければ undefined */
+/** `<section id="…">` か `<li id="…">` から、その終わりのタグまでを取り出す（どちらも入れ子にしない）。無ければ undefined */
 export function sectionHtml(page, id) {
-  const start = page.search(new RegExp(`<section[^>]*\\sid="${id}"`));
-  if (start === -1) return undefined;
-  const rest = page.slice(start);
-  // 自分の開始タグに当たらないよう 1 文字目を飛ばして次の区切りを探し、位置は rest の座標に戻す
-  const after = rest.slice(1);
-  const ends = [after.search(/<section[\s>]/), after.search(/<\/main>/)]
-    .filter((i) => i !== -1)
-    .map((i) => i + 1);
-  return rest.slice(0, ends.length > 0 ? Math.min(...ends) : rest.length);
+  const m = page.match(new RegExp(`<(section|li)[^>]*\\sid="${id}"[^>]*>[\\s\\S]*?</\\1>`));
+  return m?.[0];
 }
 
 /** 検査して、欠けているものの説明を返す（空なら合格） */

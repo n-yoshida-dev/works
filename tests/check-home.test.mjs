@@ -3,47 +3,40 @@
 import { describe, it, expect } from 'vitest';
 import { checkHome, sectionHtml } from '../scripts/check-home.mjs';
 
-/** 3 点の節を持つトップの HTML。引数で節の中身を差し替える */
+/** 3 点を持つトップの HTML。引数で中身を差し替える */
 function page({ about, projects, systems } = {}) {
-  return `<main>
-    <section id="about" class="home-section"><h2>About</h2>${about ?? '<h1>works</h1><p class="lead" data-astro-cid-x>Naoki Yoshida / n-yoshida-dev</p>'}</section>
-    <section id="projects" class="home-section"><h2>Projects</h2>${projects ?? '<ul class="card-grid"><li class="card">OrgFlow</li></ul>'}</section>
-    <section id="systems" class="home-section"><h2>Systems</h2>${systems ?? '<ul class="card-grid"><li class="card">Learning System</li></ul>'}</section>
-    <section id="ask" class="home-section"><h2>Ask AI</h2></section>
+  return `<section id="about">${about ?? '<h1>works</h1><p class="lead" data-astro-cid-x>Naoki Yoshida / n-yoshida-dev</p>'}</section>
+  <main>
+    <section id="projects"><h2>主なプロジェクト</h2>${projects ?? '<article class="band">OrgFlow</article>'}</section>
+    <ul class="doors">
+      <li class="door"><a href="/projects"><span class="door-lead">アプリ</span></a></li>
+      <li id="systems" class="door">${systems ?? '<a href="/systems"><span class="door-lead">開発の進め方</span></a>'}</li>
+    </ul>
   </main>`;
 }
 
 describe('トップの 3 点の検査', () => {
-  it('3 つの節に中身があれば合格', () => {
+  it('3 つに中身があれば合格', () => {
     expect(checkHome(page())).toEqual([]);
   });
 
-  it('節が無い・カードが無い・持ち主の行が無いと、それぞれ指摘する', () => {
+  it('入口が無い・作品が無い・持ち主の行が無いと、それぞれ指摘する', () => {
     expect(checkHome(page().replace('id="systems"', 'id="other"'))).toEqual([
       '「どう開発しているか」の節 #systems がトップに無い',
     ]);
     expect(checkHome(page({ projects: '<p>準備中</p>' }))).toEqual([
-      '「何を作ったか」の節 #projects に カード 1 枚以上 が無い',
+      '「何を作ったか」の節 #projects に 作品 1 件以上 が無い',
+    ]);
+    expect(checkHome(page({ systems: '<a href="/systems">Systems</a>' }))).toEqual([
+      '「どう開発しているか」の節 #systems に 説明と /systems へのリンク が無い',
     ]);
     expect(checkHome(page({ about: '<h1>N</h1>' }))).toEqual([
       '「何の人か」の節 #about に 名前（h1）と持ち主の行 が無い',
     ]);
   });
 
-  it('持ち主の行（class="lead"）が無ければ、名前やリンクの文字が多くても不合格', () => {
-    const about =
-      '<h1>works</h1><p><a href="#">GitHub</a> <a href="#">Qiita</a> <a href="#">Reading Log</a></p>';
-    expect(checkHome(page({ about }))).toEqual([
-      '「何の人か」の節 #about に 名前（h1）と持ち主の行 が無い',
-    ]);
-    expect(checkHome(page({ about: '<h1>works</h1><p class="lead"> </p>' }))).toEqual([
-      '「何の人か」の節 #about に 名前（h1）と持ち主の行 が無い',
-    ]);
-  });
-
-  it('節の範囲は次の節の手前までで、隣の節のカードを数えない', () => {
-    const html = page({ projects: '' });
-    expect(sectionHtml(html, 'projects')).not.toContain('class="card"');
-    expect(checkHome(html)).toEqual(['「何を作ったか」の節 #projects に カード 1 枚以上 が無い']);
+  it('範囲はその節の終わりまでで、隣の作品や入口を数えない', () => {
+    expect(sectionHtml(page({ projects: '' }), 'projects')).not.toContain('door');
+    expect(sectionHtml(page(), 'systems')).not.toContain('/projects');
   });
 });

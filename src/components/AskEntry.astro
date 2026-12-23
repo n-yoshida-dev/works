@@ -5,35 +5,23 @@
 import { chatLinks } from '../lib/ask';
 import { ASK_BUTTON_LABEL } from '../site';
 
-interface Props {
-  /** fab：広い画面では右下の追従ボタン、狭い画面では本文の終わりのボタン（メニューはボタンの上に開く）。section：トップの Ask AI 節のボタン（メニューはボタンの下に開く） */
-  variant: 'fab' | 'section';
-}
-const { variant } = Astro.props;
 const links = chatLinks(Astro.site).filter((l) => l.href);
-/** メニューの id。1 ページに fab と section が 1 つずつまでなので、variant で分ければ重ならない */
-const menuId = `ask-menu-${variant}`;
 ---
 
-<div class:list={['ask-entry', `ask-entry-${variant}`]}>
+{/* 広い画面では右下の追従ボタン、狭い画面では本文の終わりのボタン（メニューはボタンの上に開く） */}
+<div class="ask-entry ask-entry-fab">
+  {/* 丸の中は短い言葉を 2 行で出し、全文は aria-label で読み上げに渡す */}
   <button
     type="button"
-    class:list={['ask-trigger', variant === 'fab' ? 'ask-fab' : 'button button-primary']}
-    popovertarget={menuId}
-    aria-label={variant === 'fab' ? ASK_BUTTON_LABEL : undefined}
+    class="ask-trigger ask-fab"
+    popovertarget="ask-menu"
+    aria-label={ASK_BUTTON_LABEL}
   >
-    {variant === 'fab' ? (
-      <>
-        {/* 丸の中は短い言葉を 2 行で出し、全文は aria-label で読み上げに渡す */}
-        Ask
-        <br />
-        AI
-      </>
-    ) : (
-      ASK_BUTTON_LABEL
-    )}
+    Ask
+    <br />
+    AI
   </button>
-  <div id={menuId} class="ask-menu" popover>
+  <div id="ask-menu" class="ask-menu" popover>
     <ul class="ask-menu-panel">
       {links.map((l) => (
         <li>

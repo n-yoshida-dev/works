@@ -72,7 +72,6 @@ a {
   2026-12-21 の外部のレビュー）。題名・目次・ボタンのように、それ自体がリンクだと分かる置き方の物は今のまま
 */
 .lead a,
-.llms-note a,
 .inline-list a,
 .prose p a,
 .prose li a,
@@ -416,20 +415,6 @@ main.container {
     color: var(--fg);
   }
 }
-/* 表紙の直後に置く、About の外部リンクのカード */
-.about-links {
-  padding-top: 0.25rem;
-}
-.about-links .link-cards {
-  margin: 0;
-}
-.about-links + .home-section > h2 {
-  margin-top: 2.75rem;
-}
-/* トップの 64rem 未満では、上部の目次を出さない（表紙の中に同じ項目があり、二重になるため） */
-.cover ~ .layout > .side {
-  display: none;
-}
 /*
   トップの右下の Ask AI ボタン。表紙では出さず、本文と一緒に下から入ってきて右下で止まる（CSS の sticky だけ。JavaScript なし）。
   高さ 0 の .fab-rail を本文の箱（.page）の末尾に置き、画面の下端に貼り付ける。.page の上端より上には動けないので、表紙を見ている間は画面の外にいる
@@ -441,14 +426,11 @@ main.container {
   z-index: 10;
   height: 0;
 }
-.fab-rail .ask-entry-fab {
-  position: absolute;
-  top: 1.5rem;
-  bottom: auto;
-}
 @media (min-width: 64rem) {
-  .cover ~ .layout > .side {
-    display: flex;
+  .fab-rail .ask-entry-fab {
+    position: absolute;
+    top: 1.5rem;
+    bottom: auto;
   }
   .cover {
     padding: 3rem clamp(1.5rem, 5vw, 4.5rem) 3.5rem;
@@ -594,53 +576,20 @@ main.container {
   }
 }
 
-/* トップの節。目次から飛んだとき見出しが上端に張り付かないよう、少しだけ余白を取る */
-.home-section {
-  scroll-margin-top: 1rem;
-}
-.home-section > h2 {
-  margin-top: 2.5rem;
-}
 .section-note {
   font-size: 0.875rem;
   font-weight: 400;
   color: var(--fg-muted);
   margin-left: 0.6rem;
 }
-/* トップの Ask AI 節の llms.txt の案内。AI 向けのファイルなので、何かを一言添えて薄い文字で置く */
-.llms-note {
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
-  color: var(--fg-muted);
-}
-.more-link {
-  margin: 0.75rem 0 0;
-  font-size: 0.95rem;
-}
-
-/*
-  トップの Writing の短い版（SPEC.md §4。2026-10-03 ユーザーが見本 3 案から節ごとに選択、logs/decisions.md）。
-  Writing（当時の Articles）は見本 C の形。色は足さない
-*/
-
 /*
   日本語の短い見出しは文節で折り返す（「情報システ／ム担当」のような語の途中の改行を防ぐ。未対応のブラウザは今までどおりの折り返し）。
-  カードの一文と詳細ページの要点も同じにする（2026-10-20 の点検で「テンプレー／ト」の折れが出たため。Claude が選んだ直し方）。
+  詳細ページの要点も同じにする（2026-10-20 の点検で「テンプレー／ト」の折れが出たため。Claude が選んだ直し方）。
   ページの説明文（.lead）とトップの節の文も同じにする（2026-10-23 の点検で「す。」だけが次の行に落ちたため。Claude が選んだ直し方）
 */
-.link-note,
-.s-name,
 .lead,
-.home-section > p,
-.card p,
 .highlights li {
   word-break: auto-phrase;
-}
-/* 節の見出しの直下に置く、節の読み方の一言 */
-.section-lead {
-  color: var(--fg-muted);
-  font-size: 0.95rem;
-  margin: -0.1rem 0 1rem;
 }
 /* 画面から隠し、読み上げにだけ渡す文字 */
 .visually-hidden {
@@ -665,17 +614,16 @@ main.container {
 }
 
 /*
-  About の外部リンク。箱にせず、上下の線で囲んだ一覧に、線のアイコン・名前・そこに何があるか（links の note）を 1 行ずつ並べる。
-  狭い画面では note が名前の下に折り返す（2026-11-10 ユーザーがトップの案 F を選択。logs/decisions.md）
+  About の外部リンク。トップの終わりに、線のアイコンと名前だけを横に並べる。
+  何があるかの説明（links の note）は Markdown 版と llms.txt だけに出す（2026-12-23。logs/decisions.md）
 */
 .link-cards {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin: 0 0 0.5rem;
-  padding: 0.6rem 0;
+  flex-wrap: wrap;
+  gap: 0 2.2rem;
+  margin: 1.2rem 0 0.5rem;
+  padding: 0;
   list-style: none;
-  border-block: 1px solid var(--line);
 }
 .link-cards > li {
   margin: 0;
@@ -683,70 +631,17 @@ main.container {
 .link-card {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.2rem 0;
-  color: var(--fg);
-}
-.link-card > span {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.6rem;
-}
-@media (hover: hover) {
-  .link-card:hover {
-    text-decoration: none;
-  }
-  .link-card:hover .link-label {
-    text-decoration: underline;
-  }
+  gap: 0.6rem;
+  min-height: 44px;
 }
 .link-card .icon {
   width: 1.4rem;
   height: 1.4rem;
 }
 .link-label {
-  color: var(--link);
   font-weight: 600;
-  line-height: 1.4;
-}
-.link-note {
-  color: var(--fg-muted);
-  font-size: 0.8rem;
-  line-height: 1.5;
 }
 
-/*
-  Writing。連載 × 公開月の図で、■ 1 つが記事 1 本（色は薄い文字色）。列の数は月の数（--months。index.astro が渡す）。
-  月が増えて入りきらないときは、この図だけを横にスクロールさせる（ページ全体は横スクロールさせない）
-*/
-.sq {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--fg-muted);
-}
-.series {
-  margin: 0 0 0.9rem;
-  overflow-x: auto;
-}
-.series-row {
-  display: grid;
-  grid-template-columns: 14.5rem 3rem repeat(var(--months), minmax(2.75rem, 1fr));
-}
-.series-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.series-list > li {
-  margin: 0;
-  border-top: 1px solid var(--line);
-}
-.series-list > li:last-child {
-  border-bottom: 1px solid var(--line);
-}
 .article-list > li + li {
   margin-top: 0.6rem;
 }
@@ -758,69 +653,6 @@ h2[id^='series-'] {
     margin-top: 0.9rem;
   }
 }
-.s-name {
-  align-self: center;
-  padding: 0.45rem 0.75rem 0.45rem 0;
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-.s-count {
-  align-self: center;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.m {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 2px;
-  padding: 0.45rem 0.4rem;
-  border-left: 1px dashed var(--line);
-}
-.m > i {
-  display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--fg-muted);
-}
-.m-label {
-  padding: 0 0.4rem 0.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--fg-muted);
-  border-left: 1px dashed var(--line);
-}
-/* 月の見出しの上の段（年）。年を書かない月も 1 行分の高さを取り、月の数字の高さをそろえる */
-.m-y {
-  display: block;
-  min-height: 1.5em;
-  white-space: nowrap;
-}
-.latest {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.6rem;
-  margin: 0;
-  font-size: 0.95rem;
-}
-.latest-label {
-  font-size: 0.8rem;
-  color: var(--fg-muted);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0 0.4rem;
-  line-height: 1.6;
-}
-.latest-meta {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--fg-muted);
-}
-
 /* ページ共通の部品 */
 .lead {
   font-size: 1.05rem;
@@ -861,113 +693,6 @@ h2[id^='series-'] {
 h1 .badge {
   margin-left: 0.5rem;
   font-weight: 400;
-}
-
-/*
-  一覧のカード（Projects / Systems。SPEC.md §4）。地色 --bg-subtle と線 --line だけで囲み、影・グラデーションは使わない。
-  PC は 2 列、40rem 未満は 1 列。リンク行は margin-top: auto でカードの下端に寄せ、同じ行のカード同士で位置をそろえる
-*/
-.card-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-.card {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 1rem 1.1rem;
-}
-.card-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--fg-muted);
-}
-.card-badges {
-  display: flex;
-  gap: 0.3rem;
-  margin-left: auto;
-  font-family: var(--font-sans);
-}
-.card .badge {
-  background: var(--bg);
-}
-.card h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-.card p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-.card .tag-list {
-  margin-top: 0.2rem;
-}
-/* コードを AI が書いた作品の備考（一文の下の薄い 1 行） */
-.card .card-note {
-  color: var(--fg-muted);
-  font-size: 0.8rem;
-}
-.card-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
-  font-size: 0.9rem;
-}
-/*
-  トップの Projects・Tools・Systems は、カードの箱にせず線で区切った一覧にする（2026-11-10 ユーザーがトップの案 F を選択。logs/decisions.md）。
-  PC は左の列に題名と期間・バッジ、右の列に一文・備考・リンク。40rem 以下は 1 列で、カードと同じ順に積む。
-  一覧ページ（/projects・/tools・/systems）はカードのまま
-*/
-.home-section .card-grid {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--line);
-}
-.home-section .card {
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 0.7rem 0;
-}
-.home-section .card-badges {
-  margin-left: 0;
-}
-@media (min-width: 40.01rem) {
-  .home-section .card {
-    display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr);
-    grid-auto-flow: row dense;
-    align-items: baseline;
-    gap: 0.2rem 1.5rem;
-  }
-  .home-section .card h3 {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .home-section .card-top {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: start;
-  }
-  .home-section .card p,
-  .home-section .card-links {
-    grid-column: 2;
-  }
 }
 
 /* 詳細ページの題名の下のリンク行 */
@@ -1106,11 +831,8 @@ h1 .badge {
 /*
   Ask AI の入口のメニュー（src/components/AskEntry.astro。SPEC.md §4）。ChatGPT / Claude / Gemini と /ask を縦に並べる。
   押すと popover として最前面に開き、外を押すか Esc で閉じる。マウスを乗せただけでは開かない（乗せたままだと Esc で閉じられないため。2026-12-22）。
-  右下のボタンではボタンの上、トップの Ask AI 節ではボタンの下に開く。地色と線だけで描き、影は使わない
+  ボタンの上に開く。地色と線だけで描き、影は使わない
 */
-.ask-entry-section {
-  display: inline-block;
-}
 .ask-menu {
   /* popover の既定の見た目（中央寄せ・枠・余白）を打ち消す */
   inset: auto;
@@ -1152,43 +874,30 @@ h1 .badge {
 .ask-entry-fab .ask-menu {
   padding-bottom: 6px;
 }
-.ask-entry-section .ask-menu {
-  padding-top: 6px;
-}
 /*
   開いたときの位置。右下のボタンは常に画面の右下にあるので、メニューも画面の右下（ボタンの真上）に固定する。
-  トップの節は画面の中央に出し、CSS の anchor positioning に対応するブラウザではボタンの真下に付ける
 */
 .ask-entry-fab .ask-menu:popover-open {
   position: fixed;
   right: var(--fab-gap);
   bottom: calc(var(--fab-gap) + var(--fab-size));
 }
-.ask-entry-section .ask-menu:popover-open {
-  inset: 0;
-  margin: auto;
-  width: fit-content;
-  height: fit-content;
-}
-@supports (position-area: bottom) {
-  .ask-entry-section .ask-trigger {
-    anchor-name: --ask-section;
-  }
-  .ask-entry-section .ask-menu:popover-open {
-    position-anchor: --ask-section;
-    position-area: bottom span-right;
-    inset: auto;
-    margin: 0;
-  }
-}
 /*
   狭い画面（64rem 未満）の Ask AI の入口。本文の上に浮かせず、本文の終わりの流れの中に置く（2026-12-22）。
-  トップでは最後の Ask AI の節に同じボタンがあるので出さない。メニューは節のボタンと同じく画面の中央に出し、
+  トップも同じ（.fab-rail の留め方を外し、フッターの前に並べる）。メニューは画面の中央に出し、
   CSS の anchor positioning に対応するブラウザではボタンの真上に付ける
 */
 @media (max-width: 63.99rem) {
+  .layout-top .page {
+    display: flex;
+    flex-direction: column;
+  }
+  .layout-top .site-footer {
+    order: 1;
+  }
   .fab-rail {
-    display: none;
+    position: static;
+    height: auto;
   }
   .ask-entry-fab {
     position: relative;
@@ -1272,45 +981,177 @@ h1 .badge {
   Projects のカードを 3 列にしていた分は、2026-11-10 にトップの節を一覧にしたので外した
 */
 @media (min-width: 100rem) {
-  .cover ~ .layout .page .container {
-    max-width: 76rem;
+  .layout-top .container {
+    max-width: calc(92rem + 2 * var(--top-gap));
   }
   .cover-inner {
     max-width: 92rem;
   }
 }
 
+/*
+  トップの表紙より下（SPEC.md §4。2026-12-23）。表紙と同じ組み方（大きな題名・広い余白・細い線）で、主なプロジェクトを 1 件ずつ見せる。
+  本文は表紙と左右の端をそろえ、左の目次は出さない
+*/
+.layout-top {
+  --top-gap: 16px;
+  display: block;
+}
+.layout-top .container {
+  width: 100%;
+  max-width: calc(68rem + 2 * var(--top-gap));
+  padding-inline: var(--top-gap);
+}
+.layout-top main.container {
+  padding-top: 0;
+}
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+  padding: 2rem 0 2.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.band h3 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.band h3 a {
+  color: var(--fg);
+}
+/* 帯の全体を押せるようにする */
+.band h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.band p {
+  margin: 0.5rem 0 0;
+  color: var(--fg-muted);
+  word-break: auto-phrase;
+}
+.band-go {
+  margin-left: 0.6rem;
+}
+.band .fig {
+  order: -1;
+  height: 12.5rem;
+  padding: 0;
+  background: none;
+}
+/* 大きく見せるので、線は細く、色は文字と同じ濃さにする */
+.band .fig path {
+  stroke: var(--fg);
+  stroke-width: 0.9;
+}
+.band .fig .fig-fill {
+  fill: var(--fg);
+}
+.band .fig .fig-solid {
+  fill: var(--bg);
+}
+@media (min-width: 40.01rem) {
+  /* 広い画面では題名と絵を左右に並べ、1 件ごとに入れ替える */
+  .band {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 3rem;
+    min-height: 27rem;
+    padding: 0;
+  }
+  .band p {
+    margin-top: 0.9rem;
+    font-size: 1.15rem;
+  }
+  .band .fig {
+    height: clamp(12rem, 26vw, 21rem);
+  }
+  .band:nth-of-type(odd) .fig {
+    order: 0;
+  }
+}
+/* 最後の 4 つの入口（Projects・Tools・Systems・Writing の一覧へ）。件数を大きく見せる */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.door {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.door:nth-child(even) {
+  border-left: 1px solid var(--line);
+}
+.door a {
+  display: block;
+  height: 100%;
+  padding: 1.4rem 1rem 1.4rem 0;
+  color: var(--fg);
+}
+.door:nth-child(even) a {
+  padding-left: 1rem;
+}
+.door-count {
+  display: block;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.door-name {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.7rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.door-lead {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  word-break: auto-phrase;
+}
+@media (hover: hover) {
+  .door a:hover {
+    text-decoration: none;
+  }
+  .door a:hover .door-name {
+    text-decoration: underline;
+  }
+}
+@media (min-width: 64rem) {
+  .layout-top {
+    --top-gap: clamp(1.5rem, 5vw, 4.5rem);
+  }
+  .layout-top .page .container {
+    padding-inline: var(--top-gap);
+  }
+  .doors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .door + .door {
+    border-left: 1px solid var(--line);
+  }
+  .door a {
+    padding: 2.4rem 1.4rem 2.4rem 0;
+  }
+  .door + .door a {
+    padding-left: 1.4rem;
+  }
+}
+
 @media (max-width: 40rem) {
   body {
     font-size: 15.5px;
-  }
-  .card-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  /* トップの Writing は連載名と本数を 1 行目、公開月の図を 2 行目にする */
-  .series-row {
-    grid-template-columns: repeat(var(--months), minmax(2rem, 1fr));
-  }
-  .series-head > span:nth-child(-n + 2) {
-    display: none;
-  }
-  .s-name {
-    grid-column: 1 / -2;
-    padding: 0.5rem 0 0.1rem;
-  }
-  .s-count {
-    grid-column: -2 / -1;
-    justify-self: end;
-    align-self: start;
-    padding-top: 0.5rem;
-  }
-  .m {
-    padding: 0.2rem 0.2rem 0.55rem;
-    min-height: 1.7rem;
-  }
-  .m > i {
-    width: 8px;
-    height: 8px;
   }
   h1 {
     font-size: 1.5rem;
@@ -1329,30 +1170,22 @@ h1 .badge {
   .side .brand,
   .side nav a,
   .side-links a,
-  .card h3 a,
-  .card-links a,
-  .more-link a,
   .meta a,
   .entry-links a,
   .inline-links a,
   .ask-notice a,
   .ask-notice button,
-  .s-name a,
   .more > summary {
     position: relative;
   }
   .side .brand::after,
   .side nav a::after,
   .side-links a::after,
-  .card h3 a::after,
-  .card-links a::after,
-  .more-link a::after,
   .meta a::after,
   .entry-links a::after,
   .inline-links a::after,
   .ask-notice a::after,
   .ask-notice button::after,
-  .s-name a::after,
   .more > summary::after {
     content: '';
     position: absolute;
@@ -1364,7 +1197,6 @@ h1 .badge {
   }
   .side nav,
   .side-links,
-  .card-links,
   .entry-links,
   .inline-links {
     row-gap: 1.25rem;
@@ -1408,7 +1240,7 @@ h1 .badge {
   margin: 0;
 }
 /* 件数が奇数のときは、先頭の 1 件を 2 列分の幅にして、最後に空きを作らない */
-.index-item:first-child:nth-last-child(odd) {
+.index-grid .index-item:first-child:nth-last-child(odd) {
   grid-column: 1 / -1;
 }
 .fig {
@@ -1480,7 +1312,7 @@ h1 .badge {
     height: 7.2rem;
     padding: 1.2rem 1rem 0.8rem;
   }
-  .index-item:first-child:nth-last-child(odd) .fig {
+  .index-grid .index-item:first-child:nth-last-child(odd) .fig {
     height: 10rem;
   }
   .index-text h3 {

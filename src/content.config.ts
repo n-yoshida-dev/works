@@ -25,18 +25,7 @@ const projectKind = z.enum(['app', 'tool']);
  */
 const detailHighlights = z.array(z.string()).min(1).max(3).optional();
 
-/**
- * 一覧のカードに出す一文（SPEC.md §4）。句点（。）を含めず、60 字以内。
- * summary（詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文）とは別に持ち、AI 向けの情報を削らずにカードだけを短くする
- */
-const cardTagline = z
-  .string()
-  .max(60, { error: 'tagline は 60 字以内にする（一覧のカードに出す一文）' })
-  .refine((s) => !s.includes('。'), {
-    error: 'tagline は一文にする（句点「。」を含めない）',
-  });
-
-/** 一覧ページと詳細ページの題名の下に出す短い一言（SPEC.md §4）。名詞か言い切りで 24 字以内 */
+/** トップ・一覧ページ・詳細ページの題名の下に出す短い一言（SPEC.md §4）。名詞か言い切りで 24 字以内 */
 const shortLine = z
   .string()
   .max(24, { error: 'short は 24 字以内にする（一覧の題名の下に出す一言）' })
@@ -49,9 +38,7 @@ const projects = defineCollection({
     title: z.string(),
     /** 作品の種類。書かなければ app（Projects に出す） */
     kind: projectKind.default('app'),
-    /** 一覧のカードに出す一文 */
-    tagline: cardTagline,
-    /** 一覧ページと詳細ページの題名の下に出す短い一言 */
+    /** トップ・一覧ページ・詳細ページの題名の下に出す短い一言 */
     short: shortLine,
     /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
     summary: z.string(),
@@ -67,7 +54,7 @@ const projects = defineCollection({
     /** true なら一覧の上段（主要プロジェクト）に出す。false は「Other」にまとめる */
     featured: z.boolean().default(false),
     /**
-     * true ならコードを AI が書いた作品（バイブコーディング）。トップの一覧・詳細ページ・Markdown 版・llms.txt に同じ備考を 1 行出す。
+     * true ならコードを AI が書いた作品（バイブコーディング）。詳細ページ・Markdown 版・llms.txt に同じ備考を 1 行出す。
      * こうした作品も作品集（Projects）として載せ、作り方を備考で明示する（logs/decisions.md 2026-10-10）
      */
     vibeCoding: z.boolean().default(false),
@@ -84,9 +71,7 @@ const systems = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './public-profile/systems' }),
   schema: z.object({
     title: z.string(),
-    /** 一覧のカードに出す一文 */
-    tagline: cardTagline,
-    /** 一覧ページと詳細ページの題名の下に出す短い一言 */
+    /** トップ・一覧ページ・詳細ページの題名の下に出す短い一言 */
     short: shortLine,
     /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
     summary: z.string(),
@@ -107,20 +92,18 @@ const pages = defineCollection({
     updated: z
       .union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)])
       .transform((v) => (typeof v === 'string' ? v : v.toISOString().slice(0, 10))),
-    /** profile.md だけが持つ。外部リンクの一覧。トップではアイコン・名前・note のカードになる */
+    /** profile.md だけが持つ。外部リンクの一覧。トップではアイコンと名前だけを出し、note は Markdown 版と llms.txt に出す */
     links: z
       .array(
         z.object({
           label: z.string(),
           url: z.url(),
           note: z.string().optional(),
-          /** トップのカードに添える線のアイコン（ロゴではない汎用の形。src/components/Icon.astro）。無ければ出さない */
+          /** トップの名前に添える線のアイコン（ロゴではない汎用の形。src/components/Icon.astro）。無ければ出さない */
           icon: z.enum(ICON_NAMES).optional(),
         }),
       )
       .optional(),
-    /** profile.md だけが持つ。トップの名前の直下に出す一言（1〜2 文） */
-    tagline: z.string().optional(),
     /**
      * profile.md だけが持つ。トップに出す要点（個人で作っているもの・AI と開発する仕組み・学んでいること）。3 つまで。本文はトップには出さない。
      * トップでは 1 つを 1 列にし、label（小見出し）・title（太字の見出し）・detail（薄い文字の補足）の順に出す

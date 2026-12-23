@@ -1,7 +1,6 @@
 ---
 title: claude-code-toolkit
 kind: tool
-tagline: 毎日使っている Claude Code のプラグインを、誰でも入れられる形にした公開版
 short: Claude Code プラグインの公開版
 summary: 個人開発で毎日使っている Claude Code のプラグインとスキルを、ほかの人も導入できる形にした公開のプラグイン集（マーケットプレイス）。最初の 1 つは、TODO.md から進捗表を作る todo-progress。
 repo: https://github.com/n-yoshida-dev/claude-code-toolkit

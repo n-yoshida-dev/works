@@ -5,7 +5,8 @@ import {
   projectIndexSummary,
   projectPath,
   publicRepoUrl,
-  VIBE_CODING_NOTE,
+  AI_CODED_NOTE,
+  roleRows,
 } from '../src/lib/project-summary.ts';
 
 describe('作品の詳細ページのパス', () => {
@@ -36,14 +37,12 @@ describe('llms.txt の作品の行の要約', () => {
   const summary = '学習ログを AI に読ませて理解度を判定する。';
   const site = 'https://example.com/app/';
 
-  it('備考も公開サイトも無い作品は、要約だけ', () => {
+  it('分担の 1 行も公開サイトも無い作品は、要約だけ', () => {
     expect(projectIndexSummary({ summary, vibeCoding: false })).toBe(summary);
   });
 
-  it('コードを AI が書いた作品は、要約の後ろに備考が付く', () => {
-    expect(projectIndexSummary({ summary, vibeCoding: true })).toBe(
-      `${summary}${VIBE_CODING_NOTE}`,
-    );
+  it('コードを AI が書いた作品は、要約の後ろに分担の 1 行が付く', () => {
+    expect(projectIndexSummary({ summary, vibeCoding: true })).toBe(`${summary}${AI_CODED_NOTE}。`);
   });
 
   it('公開サイトのある作品は、要約の後ろに URL が付く', () => {
@@ -52,9 +51,21 @@ describe('llms.txt の作品の行の要約', () => {
     );
   });
 
-  it('両方ある作品は、備考の後ろに URL が付く', () => {
+  it('両方ある作品は、分担の後ろに URL が付く', () => {
     expect(projectIndexSummary({ summary, vibeCoding: true, site })).toBe(
-      `${summary}${VIBE_CODING_NOTE} Live site: ${site}`,
+      `${summary}${AI_CODED_NOTE}。 Live site: ${site}`,
     );
+  });
+});
+
+describe('作品ごとの分担', () => {
+  it('決めたこと・AI に任せたこと・自分で確かめたことの順に並べる', () => {
+    const rows = roleRows({ decided: 'あ', ai: 'い', checked: 'う' });
+    expect(rows.map((r) => r.label)).toEqual([
+      '自分で決めたこと',
+      'AI に任せたこと',
+      '自分で確かめたこと',
+    ]);
+    expect(rows.map((r) => r.text)).toEqual(['あ', 'い', 'う']);
   });
 });

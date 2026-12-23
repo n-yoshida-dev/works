@@ -1,6 +1,6 @@
 ---
 // 作品 1 件の詳細ページの中身。Projects（/projects/<slug>）と Tools（/tools/<slug>）で同じ形にするための部品。
-// 上から「何か（一言と要約）→ 開く → 絵 → 要点」の順に見せ、本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
+// 上から「何か（一言と要約）→ 開く → 絵 → 要点」の順に見せ、作品ごとの分担があれば絵の下に置く。本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Figure from './Figure.astro';
@@ -9,9 +9,10 @@ import RelatedRows from './RelatedRows.astro';
 import {
   getSystems,
   statusLabel,
-  VIBE_CODING_NOTE,
+  AI_CODED_NOTE,
   publicRepoUrl,
   projectPath,
+  roleRows,
   type Project,
 } from '../lib/content';
 
@@ -25,12 +26,12 @@ const path = projectPath(project.id, d);
 const parent =
   d.kind === 'tool' ? { href: '/tools', label: 'Tools' } : { href: '/projects', label: 'Projects' };
 const repo = publicRepoUrl(d);
-/** 期間・状態・作り方。リポジトリのリンクが無い理由（非公開）もここで分かるようにする */
+/** 期間・状態・分担の 1 行（作品ごとの分担があれば、下の表に任せる）。リポジトリのリンクが無い理由（非公開）もここで分かるようにする */
 const facts = [
   d.period,
   statusLabel[d.status],
   d.visibility === 'private' && 'リポジトリは非公開',
-  d.vibeCoding && VIBE_CODING_NOTE,
+  d.vibeCoding && !d.roles && AI_CODED_NOTE,
 ].filter(Boolean);
 const { Content, headings } = await render(project);
 const systems = (await getSystems()).filter((s) => d.systems.includes(s.id));
@@ -65,6 +66,16 @@ const systems = (await getSystems()).filter((s) => d.systems.includes(s.id));
   <div class="detail-fig">
     <Figure id={project.id} />
   </div>
+  {d.roles && (
+    <dl class="detail-roles">
+      {roleRows(d.roles).map((r) => (
+        <div>
+          <dt>{r.label}</dt>
+          <dd>{r.text}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
 
   <FoldedBody highlights={d.highlights} headings={headings}>
     {d.stack.length > 0 && (

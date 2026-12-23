@@ -50,10 +50,21 @@ const projects = defineCollection({
     /** true なら一覧の上段（主要プロジェクト）に出す。false は「Other」にまとめる */
     featured: z.boolean().default(false),
     /**
-     * true ならコードを AI が書いた作品（バイブコーディング）。詳細ページ・Markdown 版・llms.txt に同じ備考を 1 行出す。
-     * こうした作品も作品集（Projects）として載せ、作り方を備考で明示する（logs/decisions.md 2026-10-10）
+     * true ならコードを AI が書いた作品。詳細ページ・Markdown 版・llms.txt に、自分と AI の分担を同じ 1 行で出す（logs/decisions.md 2026-12-23）。
+     * roles を書いた作品では、詳細ページと Markdown 版はこの 1 行の代わりに roles を出す
      */
     vibeCoding: z.boolean().default(false),
+    /** 作品ごとの分担。開発の記録で確かめられることだけを書き、確かめられない作品には書かない */
+    roles: z
+      .object({
+        /** 自分で決めたこと */
+        decided: z.string(),
+        /** AI に任せたこと */
+        ai: z.string(),
+        /** 自分で確かめたこと。機械の検査は含めない */
+        checked: z.string(),
+      })
+      .optional(),
     /** 並び順。小さいほど先 */
     order: z.number().default(100),
     /** 関連する Systems の slug */

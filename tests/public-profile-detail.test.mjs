@@ -31,7 +31,7 @@ describe('詳細ページの要約と要点', () => {
   }
 });
 
-describe('コードを AI が書いた作品の備考（vibeCoding）', () => {
+describe('コードを AI が書いた作品の印（vibeCoding）', () => {
   it('自分で実装している OrgFlow には付けず、AI が実装した skill-matrix には付ける', async () => {
     const orgflow = await readEntry(path.join(root, 'projects', 'orgflow.md'));
     const skillMatrix = await readEntry(path.join(root, 'projects', 'skill-matrix.md'));

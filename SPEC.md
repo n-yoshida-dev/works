@@ -10,7 +10,7 @@
 
 | コレクション | 場所 | 主な項目 | 用途 |
 |---|---|---|---|
-| `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
+| `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
 | `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
 | `pages` | `profile.md` だけ | title / description / updated / links | トップの外部リンクと、Markdown 版の本文 |
 | `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary | Writing。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（2026-12-22） |
@@ -20,7 +20,8 @@
   一覧のために summary を削ると AI 向けの情報が減るので、項目を分けている
 - `highlights` は詳細ページの要点。どの作品・仕組みにも書く（無いとビルドが落ちる）。3 行まで。本文に書いた事実だけから作る
 - `featured: false` の作品は一覧の「そのほか・実験」にまとめ、1 行 1 件の小さい形で出す（§4）
-- `vibeCoding: true` はコードを AI が書いた作品。詳細ページ・Markdown 版・`llms.txt` に同じ備考を 1 行出す（トップと一覧ページには出さない。2026-12-23）
+- `vibeCoding: true` はコードを AI が書いた作品。詳細ページ・Markdown 版・`llms.txt` に、自分と AI の分担を同じ 1 行で出す（トップと一覧ページには出さない。2026-12-23）
+- `roles` は作品ごとの分担（自分で決めたこと・AI に任せたこと・自分で確かめたこと）。判断の記録で確かめられる作品だけが持ち、詳細ページと Markdown 版では上の 1 行の代わりに出す（2026-12-23）
 - `visibility: private` の作品は存在と目的だけを書き、`repo` を書いてもリポジトリへのリンクを出さない（開くと 404 になるため。`src/lib/project-summary.ts` の `publicRepoUrl`）
 - `site` は作品の公開サイト。詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
 - `projects.systems` は `systems` の slug を指し、壊れていないことをテストで確かめる。`systems.components` は Projects の slug か外部の名前（外部の名前も入るので検査しない）
@@ -87,7 +88,7 @@
   ページの説明文・技術・期間・備考・リンクは置かず、詳細ページに任せる。
   状態は、ふつう（公開・進行中）と違うときだけ絵の右上に出す。絵の形は `src/lib/figures.ts`（全件にあることをテストで確かめる）。画面の写真は、理解度や金額が写り、更新のたびに古くなるので使わない（2026-12-23）
 - **`/writing`** は見出しに本数を添え、連載ごとに「公開した月・題名」を並べる。**`/ask`** は一文とボタンを先に出し、プロンプトの全文・AI が読むもの・答えの確かめ方は畳む（2026-12-23）
-- **詳細ページ**は、どのページも同じ順に見せる：題名・`short` → 要約（`summary`）→ 開くボタン（公開サイト・GitHub）→ 期間・状態・作り方の 1 行 → 線の絵 → 要点（`highlights`）→「詳しく読む」→ 関連（2026-12-23）
+- **詳細ページ**は、どのページも同じ順に見せる：題名・`short` → 要約（`summary`）→ 開くボタン（公開サイト・GitHub）→ 期間・状態の 1 行 → 線の絵 → 分担（`roles` のある作品だけ）→ 要点（`highlights`）→「詳しく読む」→ 関連（2026-12-23）
   - 開いた直後に見える文字は 400 字以内。技術と本文は「詳しく読む」（`<details>`）に畳み、開く前に中身が分かるよう本文の見出しを 5 つまで添える
   - 関連する仕組み・作品は、一覧の行と同じ形（絵・題名・一言・→）で 3 件まで見せ、残りは「ほか n 件」に畳む
   - 公開サイトのボタンだけを塗る。非公開の作品はリンクの代わりに「リポジトリは非公開」と出す

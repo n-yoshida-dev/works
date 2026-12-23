@@ -10,6 +10,10 @@ period: 2026-08 〜
 stack: [Go, TypeScript, React, Vite, JSON, GitHub Actions, GitHub Pages]
 featured: true
 vibeCoding: true
+roles:
+  decided: 自分専用に絞ること、公開のしかた、画面の見せ方
+  ai: コード、学習ログからの理解度の判定
+  checked: 公開する判定の文、画面の見やすさ
 order: 2
 systems: [learning-system, ai-assisted-development]
 highlights:
@@ -48,7 +52,7 @@ data/state.json  ← 項目ごとの理解度（導出値）
 - **2026-09-23 に「公開する Web サービス」から「自分専用のツール」へ絞り込んだ。**
   着手から 6 週間で実装タスクは 24 件進んだが画面が 0 件で、当初の目的である可視化を一度も試せていなかった。
   ログイン・DB・非同期ジョブなど「他人に使わせる」ための実装は消さずに v2 へ棚上げした
-- 判定は AI に任せるが、そのまま信用せず CLI の検証ルールと CI で二重に検査する。人間は `git diff` で判定の中身を見てからコミットする
+- 判定は AI に任せるが、そのまま信用せず CLI の検証ルールと CI で二重に検査する。理由の文が学習ログに本当に書いてあるかは、判定した AI とは別の AI が確かめる
 - ロードマップ JSON は fork を前提にした形にしておき、後で他人に配れるようにしている（v1.5 でテンプレート配布を検討中）
 
 ## 状態

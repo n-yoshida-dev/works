@@ -2,7 +2,7 @@
 // ページ側にロジックを持たせず、ここに集めておく（HTML と Markdown 版が同じ取り出し方を使うため）。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { groupArticlesBySeries, highlightLine } from './outline';
-import { VIBE_CODING_NOTE, publicRepoUrl, projectPath } from './project-summary';
+import { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows } from './project-summary';
 
 export type Project = CollectionEntry<'projects'>;
 export type System = CollectionEntry<'systems'>;
@@ -96,8 +96,8 @@ export const statusLabel: Record<Project['data']['status'], string> = {
   archived: '終了',
 };
 
-// 備考の文言・リポジトリの URL の出し分け・詳細ページのパスの正本は project-summary.ts。カードや詳細ページはこれまでどおりここから読む
-export { VIBE_CODING_NOTE, publicRepoUrl, projectPath };
+// 分担の文言・リポジトリの URL の出し分け・詳細ページのパスの正本は project-summary.ts。カードや詳細ページはこれまでどおりここから読む
+export { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows };
 
 // 連載ごとのまとめ方の正本は outline.ts（トップの図と同じ並びにするため）
 export { groupArticlesBySeries };
@@ -121,7 +121,8 @@ export function projectToMarkdown(p: Project, site: URL | undefined): string {
   if (repo) lines.push(`- リポジトリ: ${repo}`);
   if (d.site) lines.push(`- サイト: ${d.site}`);
   if (d.stack.length) lines.push(`- 技術: ${d.stack.join(', ')}`);
-  if (d.vibeCoding) lines.push(`- 作り方: ${VIBE_CODING_NOTE}`);
+  if (d.roles) lines.push(...roleRows(d.roles).map((r) => `- ${r.label}: ${r.text}`));
+  else if (d.vibeCoding) lines.push(`- 分担: ${AI_CODED_NOTE}`);
   if (d.systems.length) {
     lines.push(
       `- 関連する仕組み: ${d.systems.map((s) => absoluteUrl(`/systems/${s}.md`, site)).join(', ')}`,

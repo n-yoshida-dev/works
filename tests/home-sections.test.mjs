@@ -1,4 +1,4 @@
-// トップの 6 節（SPEC.md）が、目次の定義（src/site.ts の SECTIONS）とページ（src/pages/index.astro）の両方にそろっていることを確かめる。
+// 目次の 6 項目（SPEC.md）が、定義（src/site.ts の SECTIONS）にそろい、行き先のページがあることを確かめる。
 // PLAN「誰のためのものか」の 3 点（何の人か・何を作ったか・どう開発しているか）に当たる節が、それぞれ 1 つ以上あることも見る。
 import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
@@ -18,18 +18,20 @@ const THREE_POINTS = {
   どう開発しているか: 'systems',
 };
 
-describe('トップの 6 節', () => {
+describe('目次の 6 項目', () => {
   it('SECTIONS が SPEC の 6 節をこの順に持つ', () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(EXPECTED);
     for (const s of SECTIONS) expect(s.label.length, `${s.id} の label`).toBeGreaterThan(0);
   });
 
-  it('index.astro に 6 節すべてが 1 回ずつある', async () => {
-    const page = await readFile(path.join(root, 'src/pages/index.astro'), 'utf8');
-    for (const id of EXPECTED) {
-      const count = page.match(new RegExp(`<HomeSection id="${id}"`, 'g'))?.length ?? 0;
-      expect(count, `<HomeSection id="${id}"> の数`).toBe(1);
-    }
+  it('トップの最後の入口に並ぶのは、説明（lead）と詳しい版のページの両方を持つ 4 項目', () => {
+    expect(SECTIONS.filter((s) => s.lead).map((s) => s.id)).toEqual([
+      'projects',
+      'tools',
+      'systems',
+      'writing',
+    ]);
+    for (const s of SECTIONS) expect(Boolean(s.lead), s.id).toBe(Boolean(s.more));
   });
 
   // ここでは節の定義があることだけを見る。節に中身が出ているかは、ビルドの後に scripts/check-home.mjs（npm run check:home）が見る
@@ -42,7 +44,7 @@ describe('トップの 6 節', () => {
     }
   });
 
-  it('「すべて →」の行き先は既存のページを指す', async () => {
+  it('詳しい版の行き先は既存のページを指す', async () => {
     const pages = path.join(root, 'src/pages');
     for (const s of SECTIONS) {
       if (!s.more) continue;
@@ -60,7 +62,7 @@ describe('トップの 6 節', () => {
     }
   });
 
-  it('トップ以外の目次は、詳しい版のページに飛ぶ（無い About だけトップの節）', () => {
+  it('目次は、詳しい版のページに飛ぶ（無い About だけトップの節）', () => {
     expect(SECTIONS.map(sectionPagePath)).toEqual([
       '/#about',
       '/projects',

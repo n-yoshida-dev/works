@@ -22,14 +22,14 @@ export const SITE = {
 } as const;
 
 /**
- * Ask AI（/ask）への入口のボタンの言葉。トップの Ask AI 節・右下の追従ボタン・/ask の見出しとタブで同じ言葉を使う。
+ * Ask AI（/ask）への入口のボタンの言葉。右下の追従ボタンの読み上げ・/ask の見出しとタブで同じ言葉を使う。
  * このサイトはポートフォリオではないので「portfolio」を使わない（2026-10-14 ユーザーが選択。logs/decisions.md）
  */
 export const ASK_BUTTON_LABEL = 'Ask AI about this site';
 
 /**
  * 左の目次の下に並べるリンク（アイコン付き）。2026-10-06 ユーザーが見本 B を選択（logs/decisions.md）：
- * トップの表紙には置かない（表紙のすぐ下に、同じリンクの一覧があるため）。
+ * トップの表紙には置かない（ページの終わりに、同じリンクの一覧があるため）。
  * llms.txt は人間には説明なしで伝わらないので、ここには置かず、フッターに説明つきで置く
  */
 export const QUICK_LINKS: readonly { label: string; href: string; icon: IconName }[] = [
@@ -37,53 +37,51 @@ export const QUICK_LINKS: readonly { label: string; href: string; icon: IconName
   { label: 'Qiita', href: SITE.qiitaUrl, icon: 'pen' },
 ] as const;
 
-/** トップの 1 節。目次（左の固定目次）と、トップの見出し・「すべて →」の行き先を同じ定義から作る */
+/** 目次の 1 項目。表紙の目次・左の固定目次・トップの最後の入口を同じ定義から作る */
 export interface Section {
-  /** `<section id>` と目次リンクの `#id`。変えるときは index.astro の `<HomeSection id>` も一緒に変える */
+  /** 節の名前（`/#about` などの行き先にも使う） */
   id: string;
-  /** 目次とトップの見出しに出す名前 */
+  /** 目次と入口に出す名前 */
   label: string;
-  /** 詳しい版のページ。無い節（About）は「すべて →」を出さない */
-  more?: { href: string; label: string };
+  /** 詳しい版のページ。About（表紙そのもの）と Ask AI は持たない */
+  more?: { href: string };
   /**
-   * トップの見出しのすぐ下に出す「これは何か」の 1 行（2026-10-22 ユーザーの提案。表紙の要点 3 行の代わり）。
-   * 24 字以内・句点なし（2026-12-23。長いと `npm run check:look` が落ちる）。
-   * 節の中に読み方の説明を持つ節（Writing・Ask AI）と、表紙の中にある About は持たない
+   * トップの最後の入口に添える「これは何か」の 1 行（2026-10-22 ユーザーの提案。表紙の要点 3 行の代わり）。
+   * 24 字以内・句点なし（2026-12-23。長いと `npm run check:look` が落ちる）。これを持つ節だけが入口に並ぶ
    */
   lead?: string;
 }
 
 /**
- * トップの 6 節。この順に縦に並べ、左の目次もこの順（SPEC.md）。
- * Projects は使うもの、Tools は入れるもの、Systems は読むもの（logs/decisions.md 2026-10-20）。
- * 節を増やす・減らすときはここと index.astro を直す（tests/home-sections.test.mjs が両方の一致を確かめる）
+ * 目次の 6 項目。この順に並べる（SPEC.md）。
+ * Projects は使うもの、Tools は入れるもの、Systems は読むもの（logs/decisions.md 2026-10-20）
  */
 export const SECTIONS: readonly Section[] = [
   { id: 'about', label: 'About' },
   {
     id: 'projects',
     label: 'Projects',
-    more: { href: '/projects', label: 'すべてのプロジェクト' },
+    more: { href: '/projects' },
     lead: '生活や学習のアプリと、AI の事例集',
   },
   {
     id: 'tools',
     label: 'Tools',
-    more: { href: '/tools', label: 'すべてのツール' },
-    lead: 'Claude Code で開発するための道具',
+    more: { href: '/tools' },
+    lead: 'Claude Code の開発道具',
   },
   {
     id: 'systems',
     label: 'Systems',
-    more: { href: '/systems', label: 'すべての仕組み' },
+    more: { href: '/systems' },
     lead: '開発・学習・読書の進め方',
   },
-  { id: 'writing', label: 'Writing', more: { href: '/writing', label: 'すべての記事' } },
+  { id: 'writing', label: 'Writing', more: { href: '/writing' }, lead: '連載している技術記事' },
   { id: 'ask', label: 'Ask AI' },
 ] as const;
 
 /**
- * トップ以外のページの目次の行き先。詳しい版のページ（一覧・/ask）がある節はそのページ、無い節（About）はトップの節にする。
+ * 目次の行き先。詳しい版のページ（一覧・/ask）がある節はそのページ、無い節（About）はトップの節にする。
  * パンくずの行き先（一覧）とそろえるため（2026-12-22。SPEC.md §4）
  */
 export function sectionPagePath(section: Section): string {

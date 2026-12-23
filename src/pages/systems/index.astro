@@ -1,7 +1,7 @@
 ---
 // Systems 一覧。「何を作ったか」ではなく「どう組み合わせて仕組みにしているか」。
 import Base from '../../layouts/Base.astro';
-import SystemItem from '../../components/SystemItem.astro';
+import Figure from '../../components/Figure.astro';
 import { getSystems } from '../../lib/content';
 
 const systems = await getSystems();
@@ -16,7 +16,15 @@ const systems = await getSystems();
   <h2 class="visually-hidden">仕組みの一覧</h2>
   <ul class="index-grid">
     {systems.map((s) => (
-      <SystemItem system={s} />
+      <li class="index-item">
+        <Figure id={s.id} />
+        <div class="index-text">
+          <h3>
+            <a href={`/systems/${s.id}`}>{s.data.title}</a>
+          </h3>
+          <p>{s.data.short}</p>
+        </div>
+      </li>
     ))}
   </ul>
 </Base>

@@ -1,7 +1,7 @@
 ---
 // すべてのページの共通枠。<head> のメタ情報（SEO / OGP）、左の固定目次、フッターを持つ。
-// 目次はトップの節（SECTIONS）へのリンク。トップではページ内の `#id`、他のページでは一覧などの詳しい版のページに飛ぶ（SPEC.md §4）。
-// トップだけは slot="cover" で表紙（開いた直後の 1 画面）を渡し、左の目次と本文はその下から始まる。
+// 目次（SECTIONS）は一覧などの詳しい版のページに飛ぶ（SPEC.md §4）。
+// トップだけは slot="cover" で表紙（開いた直後の 1 画面）を渡し、左の目次は出さずに、本文を表紙と同じ幅で続ける。
 import '../styles/global.css';
 import AskCopyNotice from '../components/AskCopyNotice.astro';
 import AskEntry from '../components/AskEntry.astro';
@@ -29,9 +29,8 @@ const currentPath =
     .replace(/\/$/, '') || '/';
 const canonical = new URL(currentPath, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
-const isHome = currentPath === '/';
-/** 詳しい版のページを見ているとき、その節の目次項目を強調する（トップでは JavaScript が今いる節に付け替える） */
-const currentSection = isHome ? undefined : sectionIdForPath(currentPath);
+/** 詳しい版のページを見ているとき、その節の目次項目を強調する */
+const currentSection = sectionIdForPath(currentPath);
 /** 表紙のあるページ（トップ）。右下の Ask AI ボタンを表紙の上に出さない箱に入れる */
 const hasCover = Astro.slots.has('cover');
 ---
@@ -61,30 +60,33 @@ const hasCover = Astro.slots.has('cover');
   </head>
   <body>
     <slot name="cover" />
-    <div class="layout">
-      <header class="side">
-        <a class="brand" href="/">
-          {SITE.name}
-        </a>
-        <nav aria-label="目次">
-          {SECTIONS.map((s) => (
-            <a
-              href={isHome ? `#${s.id}` : sectionPagePath(s)}
-              aria-current={currentSection === s.id ? 'true' : undefined}
-            >
-              {s.label}
-            </a>
-          ))}
-        </nav>
-        <div class="side-links">
-          {QUICK_LINKS.map((l) => (
-            <a href={l.href}>
-              <Icon name={l.icon} />
-              {l.label}
-            </a>
-          ))}
-        </div>
-      </header>
+    <div class:list={['layout', hasCover && 'layout-top']}>
+      {/* 表紙のあるトップでは、表紙の目次と最後の入口が同じ役目をするので出さない（2026-12-23） */}
+      {!hasCover && (
+        <header class="side">
+          <a class="brand" href="/">
+            {SITE.name}
+          </a>
+          <nav aria-label="目次">
+            {SECTIONS.map((s) => (
+              <a
+                href={sectionPagePath(s)}
+                aria-current={currentSection === s.id ? 'true' : undefined}
+              >
+                {s.label}
+              </a>
+            ))}
+          </nav>
+          <div class="side-links">
+            {QUICK_LINKS.map((l) => (
+              <a href={l.href}>
+                <Icon name={l.icon} />
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </header>
+      )}
       <div class="page">
         <main class="container">
           <slot />
@@ -93,9 +95,9 @@ const hasCover = Astro.slots.has('cover');
           /*
             Ask AI の入口（SPEC.md §4）。広い画面では右下に留め、狭い画面では本文の終わり（フッターの前）にそのまま置く。/ask 自身では出さない。
             表紙のあるトップでは .fab-rail（本文の箱の末尾。CSS の sticky）に入れ、表紙では出さず本文と一緒に下から入ってくる。
-            狭い画面のトップでは、最後の Ask AI の節に同じボタンがあるので出さない
+            狭い画面のトップでは、ほかのページと同じく本文の終わりに置く
           */
-          currentPath !== '/ask' && !hasCover && <AskEntry variant="fab" />
+          currentPath !== '/ask' && !hasCover && <AskEntry />
         }
         <footer class="site-footer">
           <div class="container">
@@ -108,7 +110,7 @@ const hasCover = Astro.slots.has('cover');
         </footer>
         {hasCover && (
           <div class="fab-rail">
-            <AskEntry variant="fab" />
+            <AskEntry />
           </div>
         )}
       </div>

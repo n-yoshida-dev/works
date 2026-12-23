@@ -78,40 +78,32 @@ describe('/writing とボタン', () => {
 });
 
 describe('トップの表紙より下', () => {
-  const top = ({
-    first = item(),
-    rows = 'index-rows',
-    lead = '短い説明',
-    link = '',
-    ask = '',
-  } = {}) =>
-    `<main><a class="link-card" href="x"><span class="link-label">GitHub</span>${link}</a>
-    <section id="projects"><h2>Projects</h2><p class="section-lead">${lead}</p><ul class="index-grid">${first}</ul><p class="more-link"><a href="/projects">すべてのプロジェクト →</a></p></section>
-    <section id="tools"><h2>Tools</h2><ul class="${rows}">${item()}</ul></section>
-    <section id="systems"><h2>Systems</h2><ul class="index-rows">${item()}</ul></section>
-    <section id="writing"><h2>Writing</h2><p class="series-key">記事 1 本</p><ol class="series-list"><li>${'連載名'.repeat(20)}</li></ol><p class="latest">${'題'.repeat(60)}</p></section>
-    <section id="ask"><h2>Ask AI</h2><p>質問できます。${ask}</p></section></main>${FAB}`;
+  const band = ({ fig = FIG, short = '申請・承認の業務 API', extra = '' } = {}) =>
+    `<article class="band"><div class="band-text"><h3><a href="/x">OrgFlow</a></h3><p>${short}<span class="band-go">→</span></p>${extra}</div>${fig}</article>`;
+  const door = (lead = '短い説明') =>
+    `<li id="x" class="door"><a href="/x"><span class="door-count">9</span><span class="door-name">Projects<span>→</span></span><span class="door-lead">${lead}</span></a></li>`;
+  const top = ({ bands = band(), lead, doors = 4, extra = '' } = {}) =>
+    `<main><section id="projects"><h2>主なプロジェクト</h2>${bands}</section>${extra}<ul class="doors">${door(lead)}${door().repeat(doors - 1)}</ul><a class="link-card"><span class="link-label">GitHub</span></a><p class="meta">最終確認日: 2026-12-23</p></main>${FAB}`;
   const check = (o) => checkPage('index.html', top(o)).join();
 
-  it('絵・短い一言・短い説明だけなら合格（連載名と記事の題名の長さは見ない）', () => {
-    expect(checkPage('index.html', top())).toEqual([]);
+  it('絵・題名・一言と、4 つの入口だけなら合格', () => {
+    expect(checkPage('index.html', top({ bands: band().repeat(5) }))).toEqual([]);
   });
-  it('長い一文・技術などの追加・カードの形に戻ると指摘する', () => {
-    expect(check({ first: item({ short: 'あ'.repeat(25) }) })).toContain(
-      '#projects の OrgFlow の文が 25',
+  it('作品の絵が無い・一言が長い・文が増えたと指摘する', () => {
+    expect(check({ bands: band({ fig: '' }) })).toContain('OrgFlow に絵が無い');
+    expect(check({ bands: band({ short: 'あ'.repeat(25) }) })).toContain('25 字ある');
+    expect(check({ bands: band({ extra: '<p>技術は Java と Spring Boot です</p>' }) })).toContain(
+      '一言だけにする',
     );
-    expect(check({ first: item({ fig: '' }) })).toContain('絵が無い');
-    expect(check({ rows: 'card-grid' })).toContain('#tools の並びが index-rows でない');
   });
-  it('節の説明が長い・外部リンクに説明が戻ると指摘する', () => {
-    expect(check({ lead: 'あ'.repeat(25) })).toContain('#projects の説明が 25 字');
-    expect(check({ ask: 'あ'.repeat(40) })).toContain('#ask の説明が');
-    expect(check({ link: '<span>コードの置き場</span>' })).toContain('外部リンクに名前のほか');
+  it('大きな絵が 6 件以上・0 件だと指摘する', () => {
+    expect(check({ bands: band().repeat(6) })).toContain('6 件ある（5 件まで');
+    expect(check({ bands: '' })).toContain('1 件も並んでいない');
   });
-  it('節が消えると指摘する', () => {
-    expect(checkPage('index.html', top().replace('id="systems"', 'id="x"')).join()).toContain(
-      '節 #systems が無い',
-    );
+  it('入口が減る・入口の説明が長い・説明文が戻ると指摘する', () => {
+    expect(check({ doors: 3 })).toContain('最後の入口が 3 つ');
+    expect(check({ lead: 'あ'.repeat(25) })).toContain('入口の説明が 25 字');
+    expect(check({ extra: '<p>このサイトの説明</p>' })).toContain('作品と入口のほかに文がある');
   });
 });
 

@@ -18,9 +18,9 @@ Astro の静的サイトで、コンテンツは `public-profile/` の Markdown 
 - **コンテンツの正本は `public-profile/`。** ページ側（`src/pages/`）に文章を直書きしない。見出し・説明文などの定型文だけを置く
 - **`public-profile/` と節の説明の文面を書く・直したら、`README.md`「文面の書き方」の点で読み直す**（2026-12-21 の外部のレビューで受けた指摘をまとめた物）
 - **HTML は人間向けに短く、Markdown 版・llms.txt は AI 向けに詳しく。** 長い本文は `highlights`（要点 3 行）を書いて HTML では畳み、Markdown 版は全文のまま
-- **作品・仕組み・記事を足しても、2026-12-23 に決めた見せ方を保つ**（SPEC §4）。トップの表紙より下と一覧は線の絵・題名・24 字以内の一言だけにし、説明は詳細ページの畳んだ本文に書く。
+- **作品・仕組み・記事を足しても、2026-12-23 に決めた見せ方を保つ**（SPEC §4）。トップの表紙より下は主なプロジェクトの大きな絵（5 件まで）と 4 つの入口だけ、一覧は線の絵・題名・24 字以内の一言だけにし、説明は詳細ページの畳んだ本文に書く。
   `npm run check:look` が落ちたら中身を直し、上限や規則はゆるめない。見せ方を変えるのはユーザーが決めたときだけ
 - **frontmatter の項目を増やすときは `src/content.config.ts` と `README.md`「コンテンツの更新」を同時に直す**
-- **ライブラリを増やさない。** 素の CSS、JavaScript は Ask AI のコピーと目次のスクロール監視だけ。追加するなら `KNOWLEDGE.md` に理由を書く
+- **ライブラリを増やさない。** 素の CSS、JavaScript は Ask AI のコピーだけ。追加するなら `KNOWLEDGE.md` に理由を書く
 - `frontend/` `backend/` には分けない（サイトがリポジトリ直下）。そのため apps-workflow の `check-edited.sh` は効かない。編集後は `npm run typecheck` を、コミットの前は README の「CI と同じ検査」を自分で回す
 - git の作者メールは noreply（`git config user.email` をこのリポジトリに設定済み）。Gmail で commit しない

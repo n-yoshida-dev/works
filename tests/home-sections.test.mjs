@@ -64,7 +64,7 @@ describe('目次の 6 項目', () => {
 
   it('目次は、詳しい版のページに飛ぶ（無い About だけトップの節）', () => {
     expect(SECTIONS.map(sectionPagePath)).toEqual([
-      '/#about',
+      '/#intro',
       '/projects',
       '/tools',
       '/systems',

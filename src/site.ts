@@ -81,11 +81,13 @@ export const SECTIONS: readonly Section[] = [
 ] as const;
 
 /**
- * 目次の行き先。詳しい版のページ（一覧・/ask）がある節はそのページ、無い節（About）はトップの節にする。
+ * 目次の行き先。詳しい版のページ（一覧・/ask）がある節はそのページ、無い About はトップの自己紹介にする。
  * パンくずの行き先（一覧）とそろえるため（2026-12-22。SPEC.md §4）
  */
 export function sectionPagePath(section: Section): string {
   if (section.id === 'ask') return '/ask';
+  // About は、トップの自己紹介へ（表紙には名前しか無いため。2026-12-23）
+  if (section.id === 'about') return '/#intro';
   return section.more?.href ?? `/#${section.id}`;
 }
 

@@ -12,6 +12,8 @@ const MAX_ASK = 150;
 /** トップの 1 段に並べる作品と記事の上限。src/pages/index.astro と同じ */
 const MAX_SHELF_ITEMS = 10;
 const MAX_SHELF_ARTICLES = 4;
+/** トップの自己紹介の文字の量 */
+const MAX_INTRO = 100;
 /** トップの段。この順に並べる */
 const SHELVES = ['projects', 'tools', 'systems', 'writing'];
 /** 一覧の一言と、トップの段の説明の上限。src/content.config.ts の short と同じ */
@@ -93,6 +95,25 @@ function checkTop(page) {
   const itemRe = /<li class="shelf-item"[\s\S]*?<\/li>/g;
   const articlesRe = /<ul class="shelf-articles"[\s\S]*?<\/ul>/g;
   const problems = [];
+  // 表紙のすぐ下の自己紹介（3 行・100 字以内）と代表作（3 件）
+  const introRe = /<section[^>]*class="intro"[\s\S]*?<\/section>/;
+  const pickRe = /<li class="pick"[\s\S]*?<\/li>/g;
+  const intro = main.match(introRe)?.[0] ?? '';
+  const introText = intro.match(/<div class="intro-text"[\s\S]*?<\/div>/)?.[0] ?? '';
+  const introLength = lengthOf(textOf(introText));
+  if (introLength === 0 || introLength > MAX_INTRO || matches(introText, /<p[\s>]/g).length > 3)
+    problems.push(`自己紹介が ${introLength} 字ある（1〜${MAX_INTRO} 字、3 行まで）`);
+  if (matches(intro, pickRe).length !== 3) problems.push('代表作が 3 件でない');
+  problems.push(...checkItems(intro, pickRe).map((p) => `代表作：${p}`));
+  if (
+    textOf(
+      intro
+        .replace(introText, '')
+        .replace(pickRe, '')
+        .replace(/<h2[\s\S]*?<\/h2>/, ''),
+    )
+  )
+    problems.push('自己紹介と代表作のほかに文がある');
   const shelves = matches(main, shelfRe);
   const ids = shelves.map((s) => s.match(/^<section[^>]*\sid="([^"]+)"/)?.[1]);
   if (ids.join() !== SHELVES.join())
@@ -124,6 +145,7 @@ function checkTop(page) {
   // 作品・記事の題名・段の件数と説明・外部リンクの名前・見出し・最終確認日を除いて残る文は、説明文が戻ったもの
   const rest = textOf(
     main
+      .replace(introRe, '')
       .replace(itemRe, '')
       .replace(articlesRe, (list) => list.replace(/<a[\s\S]*?<\/a>/g, ''))
       .replace(/<span class="(?:shelf-count|link-label)"[\s\S]*?<\/span>/g, '')

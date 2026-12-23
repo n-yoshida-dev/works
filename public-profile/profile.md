@@ -1,7 +1,12 @@
 ---
 title: About
 description: Naoki Yoshida が作ったアプリや道具と、書いた記事を置いているサイト。
-updated: 2026-12-21
+updated: 2026-12-23
+intro:
+  - 生活や学習で使うアプリと仕組みを、AI と一緒に作っています。
+  - 何を作るかと、AI にどこまで任せるかは自分で決めます。
+  - 判断したことと失敗したことを、作品のページに書いています。
+picks: [mail-triage, skill-matrix, ai-assisted-development]
 links:
   - label: GitHub
     url: https://github.com/n-yoshida-dev

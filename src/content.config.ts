@@ -121,20 +121,10 @@ const pages = defineCollection({
         }),
       )
       .optional(),
-    /**
-     * profile.md だけが持つ。トップに出す要点（個人で作っているもの・AI と開発する仕組み・学んでいること）。3 つまで。本文はトップには出さない。
-     * トップでは 1 つを 1 列にし、label（小見出し）・title（太字の見出し）・detail（薄い文字の補足）の順に出す
-     */
-    highlights: z
-      .array(
-        z.object({
-          label: z.string(),
-          title: z.string(),
-          detail: z.string().optional(),
-        }),
-      )
-      .max(3)
-      .optional(),
+    /** profile.md だけが持つ。トップの表紙のすぐ下に出す自己紹介。1 文 1 行で 3 行まで。何を作る人かだけを書く */
+    intro: z.array(z.string()).max(3).optional(),
+    /** profile.md だけが持つ。自己紹介の横に出す代表作。Projects・Tools・Systems の slug を 3 つまで */
+    picks: z.array(z.string()).max(3).optional(),
   }),
 });
 

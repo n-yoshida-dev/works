@@ -12,7 +12,7 @@
 |---|---|---|---|
 | `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / screen / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
 | `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
-| `pages` | `profile.md` だけ | title / description / updated / links | トップの外部リンクと、Markdown 版の本文 |
+| `pages` | `profile.md` だけ | title / description / updated / intro / picks / links | トップの自己紹介・代表作・外部リンクと、Markdown 版の本文 |
 | `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary | Writing。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（2026-12-22） |
 
 - `short` はトップ・一覧ページ・詳細ページの題名の下に出す短い一言。句点なし・24 字以内（スキーマで確認。2026-12-23）
@@ -28,7 +28,7 @@
 - `site` は作品の公開サイト。詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
 - `projects.systems` は `systems` の slug を指し、壊れていないことをテストで確かめる。`systems.components` は Projects の slug か外部の名前（外部の名前も入るので検査しない）
 - `updated`（`profile.md`）は最終確認日。YAML の日付は Date として読まれるので、型で `YYYY-MM-DD` の文字列にそろえる
-- `profile.md` の型には `highlights` の項目が残っているが、書かない（表紙に一言と要点を置かない。`logs/decisions.md` 2026-10-22・23）
+- `profile.md` の `intro`（自己紹介）と `picks`（代表作の slug）は、表紙のすぐ下に出す。表紙そのものには一言と要点を置かない（`logs/decisions.md` 2026-10-22・23）
 
 ## 2. ページとルート
 
@@ -69,15 +69,16 @@
 
 見た目の値（色・文字・余白・角）と部品の形は `DESIGN.md`。ここには何をどこに置くかを書く。
 
-- **トップは「表紙 → Projects・Tools・Systems・Writing の 4 段」**だけにする。1 段に並べる数に上限を付け、全部の一覧は各ページ（`/projects`・`/tools`・`/systems`・`/writing`）に置く（2026-12-23）。
+- **トップは「表紙 → 自己紹介と代表作 → Projects・Tools・Systems・Writing の 4 段」**だけにする。1 段に並べる数に上限を付け、全部の一覧は各ページ（`/projects`・`/tools`・`/systems`・`/writing`）に置く（2026-12-23）。
 - **トップ以外のページは左の固定目次 + 本文**。目次は 6 項目（About / Projects / Tools / Systems / Writing / Ask AI。`src/site.ts` の `SECTIONS`）で、今いるページの項目を強調し、下に GitHub・Qiita をアイコン付きで置く。
-  狭い画面では全項目を上部に横並びで出し、ボタンで隠さない。リンクは詳しい版のページに飛び、パンくずの行き先とそろう。詳しい版の無い About だけは `/#about`（2026-12-22）
+  狭い画面では全項目を上部に横並びで出し、ボタンで隠さない。リンクは詳しい版のページに飛び、パンくずの行き先とそろう。詳しい版の無い About だけは、トップの自己紹介（`/#intro`。2026-12-23）
 - **トップの先頭は画面 1 つ分の表紙**：サイトの名前（大きく）・持ち主の行（「Naoki Yoshida / n-yoshida-dev」。`class="lead"`）・目次 5 項目（About を除く。表紙そのものが About の節のため。2026-11-13）だけを置き、下端に ↓。表紙の中の名前と持ち主の行が About の節
   - 目次の 1 行は番号（01〜05）・節の名前・件数。件数は Projects（全体の件数）・Tools・Systems・Writing の 4 節で、データから数える。PC では件数の横に 1 件 1 マスの小さな図を並べる
   - 開いたときに 1 回だけ、線が引かれ、文字と目次の行が下から浮かび、マスが左から現れる（CSS だけ）。`prefers-reduced-motion: reduce` では動かさない
   - 目次の行き先は各ページ（`/projects` など。トップの中の節ではない）
-- **表紙の下端の ↓** は、すぐ下の Projects の段へのリンク。キーボードと読み上げでも使える。表紙には文字リンクを置かない
-- **表紙の下は、1 節を 1 段にし、左に件数、右にその中身を小さく並べる**。作った物の数と種類が一目で分かるようにするため（1 件を大きく見せると、それだけしか作っていないように見える）。
+- **表紙の下端の ↓** は、すぐ下の自己紹介へのリンク。キーボードと読み上げでも使える。表紙には文字リンクを置かない
+- **表紙のすぐ下に、自己紹介（3 行・100 字以内）と代表作 3 件**を置く（`profile.md` の `intro` と `picks`）。自己紹介は何を作る人かだけを書く。代表作は絵・題名・`short`。PC は左右に、64rem 未満は縦に並べる（2026-12-23）
+- **その下は、1 節を 1 段にし、左に件数、右にその中身を小さく並べる**。作った物の数と種類が一目で分かるようにするため（1 件を大きく見せると、それだけしか作っていないように見える）。
   - 左は大きな件数・名前・→・「これは何か」の 1 行（`SECTIONS` の `lead`。24 字以内）。左の全体が一覧ページへのリンク
   - 右は Projects・Tools・Systems なら絵・題名・`short` を 1 段 10 件まで（Projects は主な作品が先）。1 件の全体が詳細ページへのリンク。Writing は最新の記事の題名を 4 本まで
   - 5 列。64rem 未満は 3 列。40rem 以下は件数の下に中身を置き、`short` を出さない。左の目次は出さない（表紙の目次と各段の左が同じ役目をするため）

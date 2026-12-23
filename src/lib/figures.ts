@@ -5,12 +5,15 @@
 /** 図の部品。line は線だけ、fill は塗り、dash は破線 */
 export interface FigurePart {
   d: string;
-  kind: 'line' | 'fill' | 'dash';
+  kind: 'line' | 'fill' | 'dash' | 'solid';
 }
 
 const line = (d: string): FigurePart => ({ d, kind: 'line' });
 const fill = (d: string): FigurePart => ({ d, kind: 'fill' });
 const dash = (d: string): FigurePart => ({ d, kind: 'dash' });
+
+/** 線で描き、下の線を地の色で隠す */
+const solid = (d: string): FigurePart => ({ d, kind: 'solid' });
 
 /** 四角の path */
 const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;
@@ -94,4 +97,64 @@ export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
     line(box(54, 14, 28, 36)),
     line('M60 24h16M60 32h16M60 40h9'),
   ],
+  /** 仕組み：人が決め、機械が作って確かめる輪 */
+  'ai-assisted-development': [
+    line('M22 14a6 6 0 1 0 0 12a6 6 0 1 0 0-12z'),
+    line('M10 46v-4a12 10 0 0 1 24 0v4z'),
+    line('M42 24h12M50 20l4 4-4 4M54 40h-12M46 36l-4 4 4 4'),
+    line(box(62, 14, 26, 32)),
+    line('M69 30l4 4 8-9'),
+  ],
+  /** 仕組み：1 つの正本を、いくつもの AI が読む */
+  'personal-ai-context': [
+    line('M48 32L20 14M48 32L20 50M48 32L76 14M48 32L76 50'),
+    fill(box(39, 23, 18, 18)),
+    ...[
+      [20, 14],
+      [20, 50],
+      [76, 14],
+      [76, 50],
+    ].map(([x, y]) => solid(`M${x} ${(y ?? 0) - 7}a7 7 0 1 0 0 14a7 7 0 1 0 0-14z`)),
+  ],
+  /** 仕組み：根拠の分だけ段を上がる */
+  'learning-system': [
+    line('M10 54h76'),
+    fill(box(14, 42, 14, 12)),
+    fill(box(32, 32, 14, 22)),
+    fill(box(50, 22, 14, 32)),
+    dash(box(68, 12, 14, 42)),
+  ],
+  /** 仕組み：毎週めぐって 1 冊を選ぶ */
+  'reading-system': [
+    line('M27 18a26 24 0 0 1 45 6M73 14l-1 10-10-1'),
+    line('M69 46a26 24 0 0 1-45-6M23 50l1-10 10 1'),
+    fill('M48 26c-3-3-7-3-11-3v17c4 0 8 0 11 3 3-3 7-3 11-3v-17c-4 0-8 0-11 3z'),
+  ],
+};
+
+/** 仕組みの場面に並べる絵 1 つ。48×48 の枠に描く */
+const DOC = [line(box(10, 6, 28, 36)), line('M16 15h16M16 23h16M16 31h9')];
+const PERSON = [line('M24 6a8 8 0 1 0 0 16a8 8 0 1 0 0-16z'), line('M8 42v-3a16 12 0 0 1 32 0v3z')];
+const CODE = [line(box(4, 8, 40, 32)), line('M4 16h40M16 23l-5 5 5 5M32 23l5 5-5 5M26 22l-4 12')];
+const CHECK = [line('M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36z'), line('M15 24l7 7 11-13')];
+const CHAT = [line('M5 8h38v26H22l-9 8v-8H5z'), line('M13 17h22M13 25h14')];
+const LENS = [line('M20 6a14 14 0 1 0 0 28a14 14 0 1 0 0-28z'), line('M30 30l12 12')];
+const STAIRS = [fill('M6 42v-9h12v-9h12v-9h12v27z')];
+const SHELF = [
+  line('M4 42h40'),
+  line(box(8, 14, 8, 28)),
+  line(box(16, 8, 10, 34)),
+  line(box(26, 18, 8, 24)),
+  line(box(34, 12, 7, 30)),
+];
+const CALENDAR = [line(box(6, 9, 36, 33)), line('M6 19h36M15 5v8M33 5v8'), fill(box(27, 29, 8, 7))];
+const BOOK = [fill('M24 14c-5-4-11-4-18-4v26c7 0 13 0 18 4 5-4 11-4 18-4v-26c-7 0-13 0-18 4z')];
+const CHATS = [line('M4 5h22v15H14l-5 5v-5H4z'), line('M22 26h22v13h-5v5l-5-5H22z')];
+
+/** 仕組みの slug → 左から右へ並べる絵 */
+export const SCENES: Readonly<Record<string, readonly (readonly FigurePart[])[]>> = {
+  'ai-assisted-development': [DOC, CODE, CHECK, PERSON],
+  'personal-ai-context': [PERSON, DOC, CHATS],
+  'learning-system': [DOC, LENS, STAIRS],
+  'reading-system': [CHAT, SHELF, CALENDAR, BOOK],
 };

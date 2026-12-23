@@ -1,7 +1,7 @@
 ---
 // Systems 一覧。「何を作ったか」ではなく「どう組み合わせて仕組みにしているか」。
 import Base from '../../layouts/Base.astro';
-import Flow from '../../components/Flow.astro';
+import SystemFigure from '../../components/SystemFigure.astro';
 import { getSystems } from '../../lib/content';
 
 const systems = await getSystems();
@@ -14,14 +14,16 @@ const systems = await getSystems();
   <h1>Systems</h1>
   {/* カードの題名（h3）の前に見出しの段をそろえる。見た目は変えず、読み上げにだけ渡す */}
   <h2 class="visually-hidden">仕組みの一覧</h2>
-  <ul class="system-list">
+  <ul class={import.meta.env.PUBLIC_V === 'scene' ? 'index-grid wide' : 'index-grid'}>
     {systems.map((s) => (
-      <li>
-        <h3>
-          <a href={`/systems/${s.id}`}>{s.data.title}</a>
-        </h3>
-        <p>{s.data.short}</p>
-        <Flow steps={s.data.flow} />
+      <li class="index-item">
+        <SystemFigure id={s.id} />
+        <div class="index-text">
+          <h3>
+            <a href={`/systems/${s.id}`}>{s.data.title}</a>
+          </h3>
+          <p>{s.data.short}</p>
+        </div>
       </li>
     ))}
   </ul>

@@ -1593,3 +1593,43 @@ h1 .badge {
   font-size: 0.8rem;
   color: var(--fg-muted);
 }
+
+.fig .fig-solid {
+  fill: var(--bg-subtle);
+}
+.index-grid.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.index-grid.wide .fig {
+  height: 7rem;
+  padding: 1.5rem;
+}
+.detail-fig .fig {
+  display: block;
+  width: 100%;
+  height: 8.5rem;
+  padding: 1.5rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (max-width: 40rem) {
+  .index-grid.wide {
+    gap: 0.9rem;
+  }
+  .index-grid.wide .index-item {
+    display: block;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .index-grid.wide .fig {
+    width: 100%;
+    height: 5rem;
+    padding: 1.1rem;
+    border-radius: 0;
+  }
+  .index-grid.wide .index-text {
+    padding: 0.7rem 0.9rem;
+  }
+}

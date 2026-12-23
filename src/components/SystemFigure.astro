@@ -1,0 +1,31 @@
+---
+// 仕組みの絵。V=scene なら場面を横に並べ、それ以外は 1 枚の絵
+import { FIGURES, SCENES } from '../lib/figures';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const scene = import.meta.env.PUBLIC_V === 'scene';
+const icons = SCENES[id] ?? [];
+const gap = 104;
+const w = 48 + gap * (icons.length - 1);
+---
+
+{scene ? (
+  <svg class="fig scene" viewBox={`0 0 ${w} 48`} aria-hidden="true" focusable="false">
+    {icons.map((parts, i) => (
+      <g transform={`translate(${i * gap} 0)`}>
+        {parts.map((p) => (
+          <path class={`fig-${p.kind}`} d={p.d} />
+        ))}
+        {i > 0 && <path class="fig-line" d="M-42 24h28M-20 18l6 6-6 6" />}
+      </g>
+    ))}
+  </svg>
+) : (
+  <svg class="fig" viewBox="0 0 96 64" aria-hidden="true" focusable="false">
+    {FIGURES[id]?.map((p) => (
+      <path class={`fig-${p.kind}`} d={p.d} />
+    ))}
+  </svg>
+)}

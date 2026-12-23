@@ -38,6 +38,15 @@ export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
       ),
     ),
   ],
+  /** 封筒が 3 つに分かれ、1 つだけ塗る（対応が要る物） */
+  'mail-triage': [
+    line(box(8, 20, 34, 24)),
+    line('M8 20l17 13 17-13'),
+    line('M48 32h10M53 27l5 5-5 5'),
+    fill(box(68, 9, 16, 12)),
+    line(box(68, 26, 16, 12)),
+    line(box(68, 43, 16, 12)),
+  ],
   /** 本棚から 1 冊を出す */
   'reading-log': [
     line('M10 54h76'),

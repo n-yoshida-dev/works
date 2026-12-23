@@ -71,9 +71,47 @@ describe('/writing とボタン', () => {
     expect(checkPage('writing.html', row('<p>要約</p>'))).toHaveLength(1);
   });
   it('右下のボタンが無いと指摘する', () => {
-    expect(checkPage('index.html', '<main></main>')).toEqual([
-      'index.html：右下の Ask AI ボタンが無い',
+    expect(checkPage('404.html', '<main></main>')).toEqual([
+      '404.html：右下の Ask AI ボタンが無い',
     ]);
+  });
+});
+
+describe('トップの表紙より下', () => {
+  const top = ({
+    first = item(),
+    rows = 'index-rows',
+    lead = '短い説明',
+    link = '',
+    ask = '',
+  } = {}) =>
+    `<main><a class="link-card" href="x"><span class="link-label">GitHub</span>${link}</a>
+    <section id="projects"><h2>Projects</h2><p class="section-lead">${lead}</p><ul class="index-grid">${first}</ul><p class="more-link"><a href="/projects">すべてのプロジェクト →</a></p></section>
+    <section id="tools"><h2>Tools</h2><ul class="${rows}">${item()}</ul></section>
+    <section id="systems"><h2>Systems</h2><ul class="index-rows">${item()}</ul></section>
+    <section id="writing"><h2>Writing</h2><p class="series-key">記事 1 本</p><ol class="series-list"><li>${'連載名'.repeat(20)}</li></ol><p class="latest">${'題'.repeat(60)}</p></section>
+    <section id="ask"><h2>Ask AI</h2><p>質問できます。${ask}</p></section></main>${FAB}`;
+  const check = (o) => checkPage('index.html', top(o)).join();
+
+  it('絵・短い一言・短い説明だけなら合格（連載名と記事の題名の長さは見ない）', () => {
+    expect(checkPage('index.html', top())).toEqual([]);
+  });
+  it('長い一文・技術などの追加・カードの形に戻ると指摘する', () => {
+    expect(check({ first: item({ short: 'あ'.repeat(25) }) })).toContain(
+      '#projects の OrgFlow の文が 25',
+    );
+    expect(check({ first: item({ fig: '' }) })).toContain('絵が無い');
+    expect(check({ rows: 'card-grid' })).toContain('#tools の並びが index-rows でない');
+  });
+  it('節の説明が長い・外部リンクに説明が戻ると指摘する', () => {
+    expect(check({ lead: 'あ'.repeat(25) })).toContain('#projects の説明が 25 字');
+    expect(check({ ask: 'あ'.repeat(40) })).toContain('#ask の説明が');
+    expect(check({ link: '<span>コードの置き場</span>' })).toContain('外部リンクに名前のほか');
+  });
+  it('節が消えると指摘する', () => {
+    expect(checkPage('index.html', top().replace('id="systems"', 'id="x"')).join()).toContain(
+      '節 #systems が無い',
+    );
   });
 });
 

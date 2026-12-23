@@ -18,14 +18,14 @@ const THREE_POINTS = [
   {
     point: '何を作ったか',
     id: 'projects',
-    need: 'カード 1 枚以上',
-    ok: (html) => countCards(html) >= 1,
+    need: '作品 1 件以上',
+    ok: (html) => countItems(html) >= 1,
   },
   {
     point: 'どう開発しているか',
     id: 'systems',
-    need: 'カード 1 枚以上',
-    ok: (html) => countCards(html) >= 1,
+    need: '仕組み 1 件以上',
+    ok: (html) => countItems(html) >= 1,
   },
 ];
 
@@ -43,9 +43,9 @@ function leadText(html) {
   return m ? textOf(m[1]) : '';
 }
 
-/** カード（class="card"）の数。card-grid や card-top などの部品は数えない */
-function countCards(html) {
-  return (html.match(/class="card"/g) ?? []).length;
+/** 作品・仕組み（class="index-item"）の数。index-grid や index-text などの部品は数えない */
+function countItems(html) {
+  return (html.match(/class="index-item"/g) ?? []).length;
 }
 
 /** `<section id="…">` から次の `<section` か `</main>` までを取り出す。無ければ undefined */

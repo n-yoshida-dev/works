@@ -7,8 +7,8 @@ import { checkHome, sectionHtml } from '../scripts/check-home.mjs';
 function page({ about, projects, systems } = {}) {
   return `<main>
     <section id="about" class="home-section"><h2>About</h2>${about ?? '<h1>works</h1><p class="lead" data-astro-cid-x>Naoki Yoshida / n-yoshida-dev</p>'}</section>
-    <section id="projects" class="home-section"><h2>Projects</h2>${projects ?? '<ul class="card-grid"><li class="card">OrgFlow</li></ul>'}</section>
-    <section id="systems" class="home-section"><h2>Systems</h2>${systems ?? '<ul class="card-grid"><li class="card">Learning System</li></ul>'}</section>
+    <section id="projects" class="home-section"><h2>Projects</h2>${projects ?? '<ul class="index-grid"><li class="index-item">OrgFlow</li></ul>'}</section>
+    <section id="systems" class="home-section"><h2>Systems</h2>${systems ?? '<ul class="index-grid"><li class="index-item">Learning System</li></ul>'}</section>
     <section id="ask" class="home-section"><h2>Ask AI</h2></section>
   </main>`;
 }
@@ -18,12 +18,12 @@ describe('トップの 3 点の検査', () => {
     expect(checkHome(page())).toEqual([]);
   });
 
-  it('節が無い・カードが無い・持ち主の行が無いと、それぞれ指摘する', () => {
+  it('節が無い・作品が無い・持ち主の行が無いと、それぞれ指摘する', () => {
     expect(checkHome(page().replace('id="systems"', 'id="other"'))).toEqual([
       '「どう開発しているか」の節 #systems がトップに無い',
     ]);
     expect(checkHome(page({ projects: '<p>準備中</p>' }))).toEqual([
-      '「何を作ったか」の節 #projects に カード 1 枚以上 が無い',
+      '「何を作ったか」の節 #projects に 作品 1 件以上 が無い',
     ]);
     expect(checkHome(page({ about: '<h1>N</h1>' }))).toEqual([
       '「何の人か」の節 #about に 名前（h1）と持ち主の行 が無い',
@@ -41,9 +41,9 @@ describe('トップの 3 点の検査', () => {
     ]);
   });
 
-  it('節の範囲は次の節の手前までで、隣の節のカードを数えない', () => {
+  it('節の範囲は次の節の手前までで、隣の節の作品を数えない', () => {
     const html = page({ projects: '' });
-    expect(sectionHtml(html, 'projects')).not.toContain('class="card"');
-    expect(checkHome(html)).toEqual(['「何を作ったか」の節 #projects に カード 1 枚以上 が無い']);
+    expect(sectionHtml(html, 'projects')).not.toContain('class="index-item"');
+    expect(checkHome(html)).toEqual(['「何を作ったか」の節 #projects に 作品 1 件以上 が無い']);
   });
 });

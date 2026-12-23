@@ -29,8 +29,8 @@ export const ASK_BUTTON_LABEL = 'Ask AI about this site';
 
 /**
  * 左の目次の下に並べるリンク（アイコン付き）。2026-10-06 ユーザーが見本 B を選択（logs/decisions.md）：
- * トップの表紙には置かない（表紙のすぐ下に、説明つきのリンクカードがあるため）。
- * llms.txt は人間には説明なしで伝わらないので、ここには置かず、トップの Ask AI 節とフッターに説明つきで置く
+ * トップの表紙には置かない（表紙のすぐ下に、同じリンクの一覧があるため）。
+ * llms.txt は人間には説明なしで伝わらないので、ここには置かず、フッターに説明つきで置く
  */
 export const QUICK_LINKS: readonly { label: string; href: string; icon: IconName }[] = [
   { label: 'GitHub', href: SITE.githubUrl, icon: 'code' },
@@ -47,6 +47,7 @@ export interface Section {
   more?: { href: string; label: string };
   /**
    * トップの見出しのすぐ下に出す「これは何か」の 1 行（2026-10-22 ユーザーの提案。表紙の要点 3 行の代わり）。
+   * 24 字以内・句点なし（2026-12-23。長いと `npm run check:look` が落ちる）。
    * 節の中に読み方の説明を持つ節（Writing・Ask AI）と、表紙の中にある About は持たない
    */
   lead?: string;
@@ -63,19 +64,19 @@ export const SECTIONS: readonly Section[] = [
     id: 'projects',
     label: 'Projects',
     more: { href: '/projects', label: 'すべてのプロジェクト' },
-    lead: '生活や学習のために作ったアプリと、AI の使い方の事例集です。',
+    lead: '生活や学習のアプリと、AI の事例集',
   },
   {
     id: 'tools',
     label: 'Tools',
     more: { href: '/tools', label: 'すべてのツール' },
-    lead: '開発で使うために作った Claude Code のプラグインやテンプレートです。',
+    lead: 'Claude Code で開発するための道具',
   },
   {
     id: 'systems',
     label: 'Systems',
     more: { href: '/systems', label: 'すべての仕組み' },
-    lead: 'アプリや道具を組み合わせた、開発・学習・読書の進め方です。',
+    lead: '開発・学習・読書の進め方',
   },
   { id: 'writing', label: 'Writing', more: { href: '/writing', label: 'すべての記事' } },
   { id: 'ask', label: 'Ask AI' },

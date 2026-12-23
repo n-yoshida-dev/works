@@ -1,7 +1,6 @@
 ---
 title: app-template
 kind: tool
-tagline: 開発文書のひな形・CI・Claude Code の設定を含む、自作アプリ用のテンプレートリポジトリ
 short: 自作アプリのひな形
 summary: 自作アプリを新しく始めるときのテンプレートリポジトリ。開発ドキュメントのひな形、CI、Claude Code の設定を含む。
 repo: https://github.com/n-yoshida-dev/app-template

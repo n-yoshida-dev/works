@@ -2,7 +2,7 @@
 // トップ。1 枚のページに 6 節（About / Projects / Tools / Systems / Writing / Ask AI）を縦に並べ、
 // 左の目次がその節へ移動する（SPEC.md §4）。各節は短い版で、詳しい版は各ページに残して「すべて →」で行く。
 // 先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、About の節は表紙の中に置き、外部リンクの一覧は表紙の直後に置く。
-// Projects・Tools・Systems は箱にせず線で区切った一覧にする（2026-11-10 ユーザーが案 F を選択。見た目は global.css）
+// 表紙より下は一覧ページと同じ部品で、絵と短い一言だけにする。Projects は絵のタイル、Tools と Systems は 1 行 1 件（2026-12-23）
 // （2026-10-05 ユーザーがコンペの見本 A を選択。2026-10-22 に要点 3 行を外し、各節の見出しの下の 1 行の説明に置き換えた。
 // 2026-10-23 に名前を「works」にし、一言を外した。logs/decisions.md）。
 // 文章は各コレクションの要約だけを出し、profile.md の本文は Markdown 版（/profile.md）に任せる。
@@ -10,8 +10,8 @@ import Base from '../layouts/Base.astro';
 import AskEntry from '../components/AskEntry.astro';
 import HomeSection from '../components/HomeSection.astro';
 import Icon from '../components/Icon.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SystemCard from '../components/SystemCard.astro';
+import IndexItem from '../components/IndexItem.astro';
+import SystemItem from '../components/SystemItem.astro';
 import {
   getPage,
   getFeaturedProjects,
@@ -19,7 +19,6 @@ import {
   getTools,
   getSystems,
   getArticles,
-  platformLabel,
 } from '../lib/content';
 import { articleCalendar, seriesAnchor } from '../lib/outline';
 import { SITE, SECTIONS } from '../site';
@@ -34,9 +33,6 @@ const tools = await getTools();
 const systems = await getSystems();
 const articles = await getArticles();
 const calendar = articleCalendar(articles.map((a) => a.data));
-// 掲載先が 1 つだけなら「Qiita に書いた」と名前を出す（複数になったら名前を出さない）
-const platforms = [...new Set(articles.map((a) => platformLabel[a.data.platform]))];
-const articleSource = platforms.length === 1 && platforms[0] ? `${platforms[0]} に書いた` : '';
 
 /**
  * 表紙の目次に添える件数（節の id → 件数と単位）。トップで件数を出している 4 節だけ。
@@ -103,10 +99,7 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
           <li>
             <a class="link-card" href={l.url}>
               {l.icon && <Icon name={l.icon} />}
-              <span>
-                <span class="link-label">{l.label}</span>
-                {l.note && <span class="link-note">{l.note}</span>}
-              </span>
+              <span class="link-label">{l.label}</span>
             </a>
           </li>
         ))}
@@ -115,35 +108,33 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
   </div>
 
   <HomeSection id="projects" note={projectNote}>
-    <ul class="card-grid">
+    <ul class="index-grid">
       {featured.map((p) => (
-        <ProjectCard project={p} />
+        <IndexItem project={p} />
       ))}
     </ul>
   </HomeSection>
 
   <HomeSection id="tools" note={`${tools.length} 件`}>
-    <ul class="card-grid">
+    <ul class="index-rows">
       {tools.map((p) => (
-        <ProjectCard project={p} />
+        <IndexItem project={p} />
       ))}
     </ul>
   </HomeSection>
 
   <HomeSection id="systems" note={`${systems.length} 件`}>
-    <ul class="card-grid">
+    <ul class="index-rows">
       {systems.map((s) => (
-        <SystemCard system={s} />
+        <SystemItem system={s} />
       ))}
     </ul>
   </HomeSection>
 
   <HomeSection id="writing" note={`${articles.length} 本`}>
-    <p class="section-lead">
-      {/* 本数・連載の数は見出しの件数と図が持つので、説明の文には入れない（2026-10-23 ユーザー） */}
-      {`${articleSource}技術記事を、連載ごとに並べています。`}
-      <span class="sq" aria-hidden="true"></span>
-      {' 1 つが記事 1 本で、公開した月に置いています。'}
+    {/* 図の読み方は凡例だけにする */}
+    <p class="series-key">
+      <span class="sq" aria-hidden="true"></span> 記事 1 本
     </p>
     <div class="series" style={`--months: ${calendar.months.length}`}>
       <div class="series-row series-head" aria-hidden="true">
@@ -190,22 +181,15 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
       <p class="latest">
         <span class="latest-label">最新</span>
         <a href={calendar.latest.url}>{calendar.latest.title}</a>
-        <span class="latest-meta">
-          {calendar.latest.publishedAt}・{calendar.latest.series}
-        </span>
       </p>
     )}
   </HomeSection>
 
   <HomeSection id="ask">
-    <p>あなたの AI に、このサイトと公開リポジトリを読ませて、作ったものについて質問できます。</p>
+    <p>ふだん使っている AI に、このサイトのことを質問できます。</p>
     <div class="button-row">
       <AskEntry variant="section" />
     </div>
-    <p class="llms-note">
-      AI 向けの入口：<a href="/llms.txt">llms.txt</a>（このサイトの要約を、AI
-      が読みやすい形にまとめたファイル）
-    </p>
   </HomeSection>
 
   <p class="meta">最終確認日: {profile.data.updated}</p>

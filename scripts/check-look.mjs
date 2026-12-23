@@ -5,11 +5,14 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sectionHtml } from './check-home.mjs';
 
 /** 開いた直後に見える文字数の上限（空白を除く）。2026-12-23 の最大は、詳細ページ 362 字・/ask 114 字 */
 const MAX_DETAIL = 400;
 const MAX_ASK = 150;
-/** 一覧の一言の上限。src/content.config.ts の short と同じ */
+/** トップの Ask AI 節の説明の上限。何ができるかを 1 文で言う分 */
+const MAX_ASK_LEAD = 40;
+/** 一覧の一言と、トップの節の説明の上限。src/content.config.ts の short と同じ */
 const MAX_SHORT = 24;
 
 const LIST_PAGES = ['projects.html', 'tools.html', 'systems.html'];
@@ -34,9 +37,8 @@ function visibleOf(page) {
     );
 }
 
-/** 一覧ページ：1 件は絵・題名・一言・状態だけ。ほかの文は置かない */
-function checkList(file, page) {
-  const main = mainOf(page);
+/** 作品・仕組みの並び：1 件は絵・題名・一言・状態だけ */
+function checkItems(main) {
   const problems = [];
   const items = matches(main, /<li class="index-item"[\s\S]*?<\/li>/g);
   if (items.length === 0) problems.push('作品が 1 件も並んでいない');
@@ -57,6 +59,13 @@ function checkList(file, page) {
         `${name} の文が ${n} 字ある（題名のほかは ${MAX_SHORT} 字以内の一言だけにする）`,
       );
   }
+  return problems;
+}
+
+/** 一覧ページ：作品・仕組みの並びと見出しだけ。ほかの文は置かない */
+function checkList(file, page) {
+  const main = mainOf(page);
+  const problems = checkItems(main);
   // 1 件ずつの並びと見出しを除いて残る文は、説明文が戻ったもの
   const outside = textOf(
     main
@@ -68,6 +77,43 @@ function checkList(file, page) {
     if (!main.includes('class="index-grid"')) problems.push('主なプロジェクトが絵のタイルでない');
     if (main.includes('そのほか') && !main.includes('class="index-rows"'))
       problems.push('「そのほか・実験」が 1 行 1 件でない');
+  }
+  return problems;
+}
+
+/** トップの表紙より下：Projects は絵のタイル、Tools と Systems は 1 行 1 件。文は短い 1 行だけにする */
+function checkTop(page) {
+  const problems = [];
+  const layout = { projects: 'index-grid', tools: 'index-rows', systems: 'index-rows' };
+  for (const id of ['projects', 'tools', 'systems', 'writing', 'ask']) {
+    const html = sectionHtml(page, id);
+    if (html === undefined) {
+      problems.push(`節 #${id} が無い`);
+      continue;
+    }
+    if (layout[id]) {
+      problems.push(...checkItems(html).map((p) => `#${id} の ${p}`));
+      if (!html.includes(`class="${layout[id]}"`))
+        problems.push(`#${id} の並びが ${layout[id]} でない`);
+    }
+    // 見出し・並び・記事の図・最新の記事・ボタンとメニュー・「すべて →」・最終確認日を除いて残る文は、節の説明
+    const lead = textOf(
+      html
+        .replace(/<(script|style)[\s>][\s\S]*?<\/\1>/g, '')
+        .replace(/<h2[\s\S]*?<\/h2>/g, '')
+        .replace(/<[ou]l[\s>][\s\S]*?<\/[ou]l>/g, '')
+        .replace(/<div class="series-row series-head"[\s\S]*?<\/div>/, '')
+        .replace(/<button[\s\S]*?<\/button>/g, '')
+        .replace(/<p class="(?:more-link|latest|meta)"[\s\S]*?<\/p>/g, ''),
+    );
+    const max = id === 'ask' ? MAX_ASK_LEAD : MAX_SHORT;
+    const n = [...lead].length;
+    if (n > max)
+      problems.push(`#${id} の説明が ${n} 字ある（${max} 字以内）：「${lead.slice(0, 30)}」`);
+  }
+  for (const link of matches(page, /<a class="link-card"[\s\S]*?<\/a>/g)) {
+    const extra = textOf(link.replace(/<span class="link-label">[\s\S]*?<\/span>/, ''));
+    if (extra) problems.push(`外部リンクに名前のほかの文がある：「${extra.slice(0, 30)}」`);
   }
   return problems;
 }
@@ -114,6 +160,7 @@ export function checkPage(file, page) {
   const problems = [];
   if (LIST_PAGES.includes(file)) problems.push(...checkList(file, page));
   else if (/^(projects|tools|systems)\//.test(file)) problems.push(...checkDetail(file, page));
+  else if (file === 'index.html') problems.push(...checkTop(page));
   else if (file === 'writing.html') problems.push(...checkWriting(page));
   else if (file === 'ask.html') {
     const n = lengthOf(textOf(visibleOf(page)));

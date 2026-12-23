@@ -1,6 +1,5 @@
 ---
 title: photo-prompt-builder
-tagline: 写真を AI で加工するときの英語プロンプトを、選ぶだけで組み立てる Web ツール
 short: 写真加工のプロンプトを組み立て
 summary: 思い出の写真を ChatGPT や Gemini で加工するときの英語プロンプトを、スタイルと条件を選ぶだけで組み立てる Web ツール。写真はこのツールでは扱わず、開いた先の AI のサイトで添付する。
 repo: https://github.com/n-yoshida-dev/photo-prompt-builder

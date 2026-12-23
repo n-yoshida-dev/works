@@ -10,22 +10,22 @@
 
 | コレクション | 場所 | 主な項目 | 用途 |
 |---|---|---|---|
-| `projects` | `projects/*.md` | title / kind（app・tool）/ tagline / short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
-| `systems` | `systems/*.md` | title / tagline / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
-| `pages` | `profile.md` だけ | title / description / updated / links | トップの外部リンクのカードと、Markdown 版の本文 |
+| `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
+| `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
+| `pages` | `profile.md` だけ | title / description / updated / links | トップの外部リンクと、Markdown 版の本文 |
 | `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary | Writing。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（トップの図と同じ。2026-12-22） |
 
-- `short` は一覧ページと詳細ページの題名の下に出す短い一言。句点なし・24 字以内（スキーマで確認。2026-12-23）
-- `tagline` はトップの一覧に出す一文。句点なし・60 字以内（スキーマで確認）。`summary`（1〜2 文）は詳細ページの「詳しく読む」の先頭・Markdown 版・`llms.txt` に出し、一覧には出さない。
+- `short` はトップ・一覧ページ・詳細ページの題名の下に出す短い一言。句点なし・24 字以内（スキーマで確認。2026-12-23）
+- `summary`（1〜2 文）は詳細ページの「詳しく読む」の先頭・Markdown 版・`llms.txt` に出し、トップと一覧には出さない。
   一覧のために summary を削ると AI 向けの情報が減るので、項目を分けている
 - `highlights` は詳細ページの要点。3 行まで。本文に書いた事実だけから作る。本文が 400 字を超えるエントリは必須（テストで確認）
 - `featured: false` の作品は一覧の「そのほか・実験」にまとめ、1 行 1 件の小さい形で出す（§4）
-- `vibeCoding: true` はコードを AI が書いた作品。トップの一覧・詳細ページ・Markdown 版・`llms.txt` に同じ備考を 1 行出す（一覧ページには出さない。2026-12-23）
+- `vibeCoding: true` はコードを AI が書いた作品。詳細ページ・Markdown 版・`llms.txt` に同じ備考を 1 行出す（トップと一覧ページには出さない。2026-12-23）
 - `visibility: private` の作品は存在と目的だけを書き、`repo` を書いてもリポジトリへのリンクを出さない（開くと 404 になるため。`src/lib/project-summary.ts` の `publicRepoUrl`）
-- `site` は作品の公開サイト。トップの一覧・詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
+- `site` は作品の公開サイト。詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
 - `projects.systems` は `systems` の slug を指し、壊れていないことをテストで確かめる。`systems.components` は Projects の slug か外部の名前（外部の名前も入るので検査しない）
 - `updated`（`profile.md`）は最終確認日。YAML の日付は Date として読まれるので、型で `YYYY-MM-DD` の文字列にそろえる
-- `profile.md` の型には `tagline`・`highlights` の項目が残っているが、書かない（表紙に一言と要点を置かない。`logs/decisions.md` 2026-10-22・23）
+- `profile.md` の型には `highlights` の項目が残っているが、書かない（表紙に一言と要点を置かない。`logs/decisions.md` 2026-10-22・23）
 
 ## 2. ページとルート
 
@@ -74,16 +74,16 @@
   - 開いたときに 1 回だけ、線が引かれ、文字と目次の行が下から浮かび、マスが左から現れる（CSS だけ）。`prefers-reduced-motion: reduce` では動かさない
   - PC のトップでは、左の固定目次と右下の Ask AI ボタンは表紙を過ぎてから出る。狭い画面のトップは表紙の中の目次（2 列）だけにし、上部の目次は出さない（同じ項目が二重になるため）
 - **表紙の下端の ↓** は表紙の直後（外部リンクの一覧）へのリンク。キーボードと読み上げでも使える
-- **表紙の直後に外部リンクの一覧**（`profile.md` の `links`。箱にせず上下の線で囲み、線のアイコン・名前・そこに何があるかを 1 行ずつ）。表紙には文字リンクを置かない
-- **各節は短い版**で、詳しい版のページへ「すべて →」で送る。Projects・Tools・Systems は見出しのすぐ下に「これは何か」の 1 行（`SECTIONS` の `lead`。件数は入れない）
+- **表紙の直後に外部リンクの一覧**（`profile.md` の `links`。上下の線で囲み、線のアイコンと名前だけを横に並べる。説明の `note` は Markdown 版と `llms.txt` だけに出す。2026-12-23）。表紙には文字リンクを置かない
+- **各節は短い版**で、詳しい版のページへ「すべて →」で送る。Projects・Tools・Systems は見出しのすぐ下に「これは何か」の 1 行（`SECTIONS` の `lead`。24 字以内。件数は入れない）
   - Projects：`featured` の作品を 4 件まで。見出しに「4 / 全体 件」
   - Tools・Systems：全件
-  - Writing：連載 × 公開月の図（■ 1 つが記事 1 本で、公開した月の列に置く。ビルド時に `articles.json` から作る。連載名は /writing のその連載へのリンク）と、いちばん新しい記事 1 本。説明の文に本数・連載の数は入れない
-  - Ask AI：説明の一文と入口のボタン（§3）、`llms.txt` へのリンクと「AI 向けの要約」の説明。最後に `profile.md` の最終確認日
-- **画面の幅で段階的に構成を変える**：100rem（1600px）以上はトップだけ本文を広げる。64rem 未満は上部の目次、40rem 未満はトップの一覧の行を 1 列に積む（一覧ページは 2 列のまま）。
+  - Writing：連載 × 公開月の図（■ 1 つが記事 1 本で、公開した月の列に置く。ビルド時に `articles.json` から作る。連載名は /writing のその連載へのリンク）と、いちばん新しい記事 1 本の題名。説明の文は置かず、凡例「■ 記事 1 本」だけ（2026-12-23）
+  - Ask AI：説明の一文と入口のボタン（§3）。`llms.txt` へのリンクはフッターにある。最後に `profile.md` の最終確認日
+- **画面の幅で段階的に構成を変える**：100rem（1600px）以上はトップだけ本文を広げる。64rem 未満は上部の目次、絵のタイルは 2 列のまま（100rem 以上のトップだけ 4 列）。
   トップ以外のページは本文の幅を広げない（長い文が読みにくくなるため）
-- **トップの Projects・Tools・Systems は箱にせず、線で区切った一覧**にする（1 行 1 件。PC は左に題名と期間・バッジ、右に一文・備考・リンク。2026-11-10）。外部リンクも同じく線で囲む。
-  一覧ページは絵を主役にした別の形にする（次の項）
+- **トップの表紙より下も、一覧ページと同じ部品で、線の絵・題名・`short` だけにする**（2026-12-23。それまでは一文・期間・バッジ・備考・リンクのある線の一覧）。
+  Projects は枠なしの絵のタイル、Tools と Systems は 1 行 1 件（小さい絵・題名と一言・状態・→）。表紙は変えない
 - **一覧ページ（`/projects`・`/tools`・`/systems`）の 1 件は、線の絵・題名・短い一言（`short`）だけ**。枠で囲まず 2 列に並べ、件数が奇数なら先頭を 2 列分の幅にする。
   `/projects` の「そのほか・実験」だけは、線で区切った 1 行 1 件（小さい絵・題名と一言・状態・→）にして、主なプロジェクトを目立たせる。行の全体がリンク（2026-12-23）。
   ページの説明文・技術・期間・備考・リンクは置かず、詳細ページに任せる。

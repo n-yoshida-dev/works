@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** 3 点と、それを読み取れる節か入口（SPEC.md §4。tests/home-sections.test.mjs の THREE_POINTS と同じ対応） */
+/** 3 点と、それを読み取れる節（SPEC.md §4。tests/home-sections.test.mjs の THREE_POINTS と同じ対応） */
 const THREE_POINTS = [
   {
     point: '何の人か',
@@ -19,13 +19,13 @@ const THREE_POINTS = [
     point: '何を作ったか',
     id: 'projects',
     need: '作品 1 件以上',
-    ok: (html) => (html.match(/class="band"/g) ?? []).length >= 1,
+    ok: (html) => (html.match(/class="shelf-item"/g) ?? []).length >= 1,
   },
   {
     point: 'どう開発しているか',
     id: 'systems',
     need: '説明と /systems へのリンク',
-    ok: (html) => /<a href="\/systems"/.test(html) && /class="door-lead"[^>]*>[^<]+</.test(html),
+    ok: (html) => /<a href="\/systems"/.test(html) && /class="shelf-lead"[^>]*>[^<]+</.test(html),
   },
 ];
 
@@ -43,9 +43,9 @@ function leadText(html) {
   return m ? textOf(m[1]) : '';
 }
 
-/** `<section id="…">` か `<li id="…">` から、その終わりのタグまでを取り出す（どちらも入れ子にしない）。無ければ undefined */
+/** `<section id="…">` から、その終わりのタグまでを取り出す（節は入れ子にしない）。無ければ undefined */
 export function sectionHtml(page, id) {
-  const m = page.match(new RegExp(`<(section|li)[^>]*\\sid="${id}"[^>]*>[\\s\\S]*?</\\1>`));
+  const m = page.match(new RegExp(`<section[^>]*\\sid="${id}"[^>]*>[\\s\\S]*?</section>`));
   return m?.[0];
 }
 

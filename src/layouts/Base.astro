@@ -61,7 +61,7 @@ const hasCover = Astro.slots.has('cover');
   <body>
     <slot name="cover" />
     <div class:list={['layout', hasCover && 'layout-top']}>
-      {/* 表紙のあるトップでは、表紙の目次と最後の入口が同じ役目をするので出さない（2026-12-23） */}
+      {/* 表紙のあるトップでは、表紙の目次と各段の左が同じ役目をするので出さない（2026-12-23） */}
       {!hasCover && (
         <header class="side">
           <a class="brand" href="/">

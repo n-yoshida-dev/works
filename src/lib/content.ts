@@ -41,6 +41,11 @@ export function hasDetail(p: Project): boolean {
   return (p.body ?? '').trim().length > 0;
 }
 
+/** 一覧とトップで、1 件を押したときの行き先。詳細ページの無い作品は、公開サイトかリポジトリへ直接つなぐ。どれも無ければ undefined */
+export function projectHref(p: Project): string | undefined {
+  return hasDetail(p) ? projectPath(p.id, p.data) : (p.data.site ?? publicRepoUrl(p.data));
+}
+
 /** Systems。order 順 */
 export async function getSystems(): Promise<System[]> {
   const all = await getCollection('systems');

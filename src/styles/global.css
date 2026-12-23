@@ -12,6 +12,9 @@
   --bg-subtle: #f6f8fa;
   --code-bg: #f0f2f4;
   --max-width: 52rem;
+  /* 右下の丸い Ask AI ボタンの直径と、画面の端からの距離 */
+  --fab-size: 4.25rem;
+  --fab-gap: 2rem;
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', 'Hiragino Sans',
     'Helvetica Neue', Arial, sans-serif;
@@ -244,7 +247,7 @@ main.container {
 @media (min-width: 64rem) {
   /* 右下の追従ボタン（.ask-fab）の高さ分を空け、ページ末尾までスクロールしてもフッターの文字が隠れないようにする */
   .site-footer .container {
-    padding-bottom: 5rem;
+    padding-bottom: calc(var(--fab-gap) + var(--fab-size) + 1rem);
   }
   .layout {
     display: grid;
@@ -428,25 +431,20 @@ main.container {
   display: none;
 }
 /*
-  トップの右下の Ask AI ボタン。表紙では出さず、本文と一緒に下から入ってきて右下 16px で止まる（CSS の sticky だけ。JavaScript なし）。
+  トップの右下の Ask AI ボタン。表紙では出さず、本文と一緒に下から入ってきて右下で止まる（CSS の sticky だけ。JavaScript なし）。
   高さ 0 の .fab-rail を本文の箱（.page）の末尾に置き、画面の下端に貼り付ける。.page の上端より上には動けないので、表紙を見ている間は画面の外にいる
 */
 .fab-rail {
-  --fab-height: 2.6rem;
   position: sticky;
-  bottom: calc(16px + var(--fab-height));
+  /* 1.5rem は、表紙の下の端にボタンの影がはみ出さないように下げておく分 */
+  bottom: calc(var(--fab-gap) + var(--fab-size) + 1.5rem);
   z-index: 10;
   height: 0;
 }
 .fab-rail .ask-entry-fab {
   position: absolute;
-  top: 0;
+  top: 1.5rem;
   bottom: auto;
-}
-.fab-rail .ask-fab {
-  display: inline-flex;
-  align-items: center;
-  height: var(--fab-height);
 }
 @media (min-width: 64rem) {
   .cover ~ .layout > .side {
@@ -1071,27 +1069,33 @@ h1 .badge {
 /*
   Ask AI の追従ボタン（SPEC.md §4）。外側の箱（.ask-entry-fab）を position: fixed で画面の右下に留める（JavaScript は使わない）。
   留めるのは広い画面（64rem 以上）だけ。狭い画面では本文に重なって読めなくなるので、下の @media で本文の終わりに置く。
-  影は使わず、背景色の縁取りでカードや本文の上に重なったときの境目を見せる。言葉は 1 行に収める
+  丸い形にして影を付け、画面の端から離して、本文の上に浮いて見えるようにする（2026-12-23 ユーザーの希望。影を使うのはこのボタンだけ）
 */
 .ask-entry-fab {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: var(--fab-gap);
+  bottom: var(--fab-gap);
   z-index: 10;
 }
 .ask-fab {
-  display: block;
+  display: grid;
+  place-content: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  padding: 0;
   font-family: inherit;
   cursor: pointer;
   background: var(--fg);
   color: var(--bg);
-  border: 2px solid var(--bg);
-  border-radius: 4px;
-  padding: 0.45em 1.1em;
+  border: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.2),
+    0 12px 28px rgb(0 0 0 / 0.28);
   font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1.5;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
 }
 @media (hover: hover) {
   .ask-fab:hover {
@@ -1157,8 +1161,8 @@ h1 .badge {
 */
 .ask-entry-fab .ask-menu:popover-open {
   position: fixed;
-  right: 16px;
-  bottom: calc(16px + 2.6rem);
+  right: var(--fab-gap);
+  bottom: calc(var(--fab-gap) + var(--fab-size));
 }
 .ask-entry-section .ask-menu:popover-open {
   inset: 0;

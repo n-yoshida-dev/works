@@ -1,6 +1,7 @@
 ---
 title: skill-matrix
 tagline: 学習ログを AI に読ませて理解度を判定し、マトリクスとして可視化する個人用システム
+short: 学習ログから理解度を判定
 summary: 学習ログを AI に読ませて「分野 × 詳細項目」の理解度を判定し、マトリクスとして可視化する個人用システム。自己申告ではなく根拠で理解度を決める。
 repo: https://github.com/n-yoshida-dev/skill-matrix
 site: https://n-yoshida-dev.github.io/skill-matrix/

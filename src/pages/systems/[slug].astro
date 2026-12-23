@@ -2,6 +2,7 @@
 // Systems 詳細。開いた直後に見えるのは要約・要点・構成要素だけにし、本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
 import { render, getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Flow from '../../components/Flow.astro';
 import FoldedBody from '../../components/FoldedBody.astro';
 import { hasDetail, projectPath } from '../../lib/content';
 
@@ -21,16 +22,20 @@ const related = await getCollection('projects', (p) => p.data.systems.includes(s
     <a href="/systems">Systems</a> /
   </p>
   <h1>{d.title}</h1>
-  <p class="lead">{d.summary}</p>
-  {d.components.length > 0 && (
-    <ul class="tag-list" aria-label="構成要素">
-      {d.components.map((c) => (
-        <li>{c}</li>
-      ))}
-    </ul>
-  )}
+  <p class="lead">{d.short}</p>
+  <Flow steps={d.flow} />
 
   <FoldedBody highlights={d.highlights}>
+    <div slot="before">
+      <p>{d.summary}</p>
+      {d.components.length > 0 && (
+        <ul class="tag-list" aria-label="構成要素">
+          {d.components.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      )}
+    </div>
     <Content />
   </FoldedBody>
 

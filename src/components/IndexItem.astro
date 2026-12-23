@@ -1,0 +1,39 @@
+---
+// 一覧ページ（/projects・/tools）の 1 件。図・題名・短い一言だけを置き、技術・期間・作り方は詳細ページに任せる（SPEC.md §4）。
+// 状態は、ふつう（公開・進行中）と違うときだけ出す。親は <ul class="index-grid">
+import type { Project } from '../lib/content';
+import { visibilityLabel, statusLabel, projectPath, hasDetail } from '../lib/content';
+import { FIGURES } from '../lib/figures';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const d = project.data;
+const figure = FIGURES[project.id];
+const states = [
+  d.visibility !== 'public' && visibilityLabel[d.visibility],
+  d.status !== 'active' && statusLabel[d.status],
+].filter(Boolean);
+---
+
+<li class="index-item">
+  {figure && (
+    <svg class="fig" viewBox="0 0 96 64" aria-hidden="true" focusable="false">
+      {figure.map((p) => (
+        <path class={`fig-${p.kind}`} d={p.d} />
+      ))}
+    </svg>
+  )}
+  <div class="index-text">
+    <h3>{hasDetail(project) ? <a href={projectPath(project.id, d)}>{d.title}</a> : d.title}</h3>
+    <p>{d.short}</p>
+  </div>
+  {states.length > 0 && (
+    <p class="index-state">
+      {states.map((s) => (
+        <span>{s}</span>
+      ))}
+    </p>
+  )}
+</li>

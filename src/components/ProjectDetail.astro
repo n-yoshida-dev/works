@@ -36,22 +36,25 @@ const systems = await getCollection('systems', (s) => d.systems.includes(s.id));
     <span class="badge">{visibilityLabel[d.visibility]}</span>
     <span class="badge">{statusLabel[d.status]}</span>
   </h1>
-  <p class="lead">{d.summary}</p>
+  <p class="lead">{d.short}</p>
   {d.vibeCoding && <p class="meta">{VIBE_CODING_NOTE}</p>}
   <div class="entry-links">
     {repo && <a href={repo}>GitHub リポジトリ</a>}
     {d.site && <a href={d.site}>公開サイト</a>}
     {d.period && <span class="meta">{d.period}</span>}
   </div>
-  {d.stack.length > 0 && (
-    <ul class="tag-list" aria-label="主要技術">
-      {d.stack.map((s) => (
-        <li>{s}</li>
-      ))}
-    </ul>
-  )}
 
   <FoldedBody highlights={d.highlights}>
+    <div slot="before">
+      <p>{d.summary}</p>
+      {d.stack.length > 0 && (
+        <ul class="tag-list" aria-label="主要技術">
+          {d.stack.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      )}
+    </div>
     <Content />
   </FoldedBody>
 

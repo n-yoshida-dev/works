@@ -1,6 +1,7 @@
 ---
 title: ai-use-cases
 tagline: AI に任せている作業と人間の判断の分け方を、図で紹介する事例集
+short: AI に任せた作業の事例集
 summary: ChatGPT・Claude で毎日の作業を AI に任せた事例を、概要図・人間と AI の役割分担・確認できた成果の 3 点で紹介するカタログ。仕組みの全体図から、気になる事例へ進める。
 repo: https://github.com/n-yoshida-dev/ai-use-cases
 visibility: public

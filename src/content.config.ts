@@ -36,6 +36,12 @@ const cardTagline = z
     error: 'tagline は一文にする（句点「。」を含めない）',
   });
 
+/** 一覧ページと詳細ページの題名の下に出す短い一言（SPEC.md §4）。名詞か言い切りで 24 字以内 */
+const shortLine = z
+  .string()
+  .max(24, { error: 'short は 24 字以内にする（一覧の題名の下に出す一言）' })
+  .refine((s) => !s.includes('。'), { error: 'short に句点「。」を含めない' });
+
 /** 自作アプリ・リポジトリ（Projects ページと Tools ページ。kind で分ける） */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './public-profile/projects' }),
@@ -45,6 +51,8 @@ const projects = defineCollection({
     kind: projectKind.default('app'),
     /** 一覧のカードに出す一文 */
     tagline: cardTagline,
+    /** 一覧ページと詳細ページの題名の下に出す短い一言 */
+    short: shortLine,
     /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
     summary: z.string(),
     repo: z.url().optional(),
@@ -78,11 +86,15 @@ const systems = defineCollection({
     title: z.string(),
     /** 一覧のカードに出す一文 */
     tagline: cardTagline,
+    /** 一覧ページと詳細ページの題名の下に出す短い一言 */
+    short: shortLine,
     /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
     summary: z.string(),
     order: z.number().default(100),
     /** この仕組みを構成する repo / サービス。Projects の slug か、外部名 */
     components: z.array(z.string()).default([]),
+    /** 仕組みの流れ。一覧ページと詳細ページで、矢印でつないだ図にする。3〜4 段 */
+    flow: z.array(z.string()).min(3).max(4),
     highlights: detailHighlights,
   }),
 });

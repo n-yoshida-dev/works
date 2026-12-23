@@ -14,11 +14,7 @@ const links = chatLinks(Astro.site);
   description="あなたの ChatGPT / Claude / Gemini に、このサイトと公開リポジトリを読ませて、Naoki Yoshida が作ったものについて質問するためのプロンプト。"
 >
   <h1>{ASK_BUTTON_LABEL}</h1>
-  <p class="lead">
-    このサイトに AI チャットはありません。代わりに、あなたが普段使っている AI
-    にこのサイトを読ませて質問できます。
-    下のボタンから新しいチャットを開くか、プロンプトをコピーして貼り付けてください。
-  </p>
+  <p class="lead">ふだん使っている AI に、このサイトを読ませて質問できます。</p>
 
   <div class="prompt-box">
     <div class="button-row">
@@ -45,41 +41,50 @@ const links = chatLinks(Astro.site);
         ) : null,
       )}
     </div>
-    {/* 操作（ボタン）を先に置き、長いプロンプトの全文はその下に出す。スマホでボタンが最初の画面に入るように（2026-12-21 の外部のレビュー） */}
-    <pre id="ask-prompt"><code>{prompt}</code></pre>
+    {/* 操作（ボタン）を先に置き、長いプロンプトの全文は畳む */}
+    <details class="more" id="ask-prompt-box">
+      <summary>プロンプトを見る</summary>
+      <pre id="ask-prompt"><code>{prompt}</code></pre>
+    </details>
   </div>
 
-  <h2>AI が読むもの</h2>
-  <ul class="inline-list">
-    <li>
-      <a href="/llms.txt">/llms.txt</a>
-      ：このサイトの索引。About、Projects、Tools、Systems、Writing、外部リンク
-    </li>
-    <li>
-      <a href="/llms-full.txt">/llms-full.txt</a>：主要ページの Markdown を 1 ファイルにまとめたもの
-    </li>
-    <li>
-      各ページの Markdown 版（例：<a href="/projects/orgflow.md">/projects/orgflow.md</a>
-      ）。ページ末尾のリンクから開けます
-    </li>
-    <li>
-      <a href={SITE.githubUrl}>GitHub</a> の公開リポジトリと README、ADR
-    </li>
-    <li>
-      <a href={SITE.qiitaUrl}>Qiita</a> の記事
-    </li>
-  </ul>
+  <details class="more">
+    <summary>AI が読むもの</summary>
+    <ul class="inline-list">
+      <li>
+        <a href="/llms.txt">/llms.txt</a>
+        ：このサイトの索引。About、Projects、Tools、Systems、Writing、外部リンク
+      </li>
+      <li>
+        <a href="/llms-full.txt">/llms-full.txt</a>：主要ページの Markdown を 1
+        ファイルにまとめたもの
+      </li>
+      <li>
+        各ページの Markdown 版（例：<a href="/projects/orgflow.md">/projects/orgflow.md</a>
+        ）。ページ末尾のリンクから開けます
+      </li>
+      <li>
+        <a href={SITE.githubUrl}>GitHub</a> の公開リポジトリと README、ADR
+      </li>
+      <li>
+        <a href={SITE.qiitaUrl}>Qiita</a> の記事
+      </li>
+    </ul>
+  </details>
 
-  <h2>注意</h2>
-  <ul>
-    <li>
-      最初の答えは短い概要と、次に聞くとよい質問の候補だけにするよう書いてあります。詳しいことは続けて質問してください
-    </li>
-    <li>
-      AI の回答は要約であり、一次情報は各リポジトリと記事です。判断に使う前に出典を確認してください
-    </li>
-    <li>ここに無い情報（非公開のリポジトリの中身・生活の詳細）は AI にも分かりません</li>
-  </ul>
+  <details class="more">
+    <summary>答えの確かめ方</summary>
+    <ul>
+      <li>
+        最初の答えは短い概要と、次に聞くとよい質問の候補だけにするよう書いてあります。詳しいことは続けて質問してください
+      </li>
+      <li>
+        AI
+        の回答は要約であり、一次情報は各リポジトリと記事です。判断に使う前に出典を確認してください
+      </li>
+      <li>ここに無い情報（非公開のリポジトリの中身・生活の詳細）は AI にも分かりません</li>
+    </ul>
+  </details>
 
   <script>
     // Gemini のボタンのコピー（プロンプト + サイトの全文。入口のメニューと同じ処理）
@@ -97,6 +102,8 @@ const links = chatLinks(Astro.site);
           button.textContent = button.dataset.copied ?? original;
           setTimeout(() => (button.textContent = original), 1500);
         } catch {
+          // 畳んだままでは選択が見えないので、先に開く
+          pre.closest('details')?.setAttribute('open', '');
           const range = document.createRange();
           range.selectNodeContents(pre);
           const selection = window.getSelection();

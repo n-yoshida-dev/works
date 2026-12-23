@@ -1,7 +1,7 @@
 ---
 title: ops
 short: 定型の雑務を半自動で処理
-summary: 家計・タスク・メールなど、コーディング以外の定型雑務を Claude Code と一緒に半自動で処理するモノレポ。業務ごとに手順書と作業メモを持ち、検算だけを機械に任せる。
+summary: 家計・タスク・メールなど、コーディング以外の定型の雑務を、Claude Code と一緒に半自動で片づけるためのリポジトリ。業務ごとに手順書を持ち、見落とし探しは機械に、最後の確認は人間に任せる。
 repo: https://github.com/n-yoshida-dev/ops
 visibility: private
 status: active
@@ -11,6 +11,10 @@ featured: false
 vibeCoding: true
 order: 24
 systems: [ai-assisted-development]
+highlights:
+  - 全部は自動にせず、一番つらい工程だけを自動にする
+  - 毎朝のメールの仕分けは、クラウド上で定期的に自動で動く
+  - 口座やカードの番号などの機密は、機械が止める
 ---
 
 - 業務ごとに「恒久的な手順書（README）」と「その回の作業メモ」を分け、同じ気づきが 3 回出たら手順書へ昇格させる

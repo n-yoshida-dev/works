@@ -1,13 +1,13 @@
 ---
 title: Reading System
 short: 毎週 AI が次に読む本を選び直す
-summary: アプリを作らず、ChatGPT・GitHub・GitHub Pages の組み合わせで成立させた読書の仕組み。ChatGPT のプロジェクトから登録して GitHub を正本に置き、毎週の定期タスクが自分の長期コンテキストも読んで週次レビューを書き、読む順番を決め直す。
+summary: 読書管理の Reading Log を裏側で動かす、ChatGPT と GitHub の役割分担と決まり。AI に守らせるルールと、公開する記録に書かないことをまとめている。
 order: 4
 components: [reading-log, ChatGPT Projects, personal-ai-context（非公開・参照のみ）, GitHub Pages]
 highlights:
-  - 登録から週次レビュー・コミットまで、日常の作業は ChatGPT の中で行い、閲覧は GitHub Pages に任せる
-  - 全 AI 共通のルールを 1 ファイルに持つ。書誌情報を推測で確定せず、本人の感想を勝手に要約しない
-  - ChatGPT が main に直接コミットするため、ブランチは使わず「作業前に pull、競合したら止めて報告」をルールにした
+  - 本の登録から毎週の見直しまで、日常の作業は ChatGPT の中で済む
+  - 本の情報を推測で埋めず、自分の感想を勝手に要約させない
+  - 読む本を選ぶのに使った自分の事情は、公開の記録に書き写さない
 ---
 
 ## 流れ

@@ -2,7 +2,7 @@
 title: claude-plugins
 kind: tool
 short: 自作アプリで使い回すプラグイン集
-summary: 自作アプリで使い回す Claude Code プラグイン集（非公開のマーケットプレイス）。秘密情報のコミット阻止、編集直後の型チェック、進捗表、引き継ぎ、PR フロー、マージ前の受け入れレビュー役をまとめている。
+summary: 複数の自作アプリで使い回す、Claude Code の拡張機能（プラグイン）集。秘密情報のコミットの阻止、編集直後の自動検査、作業の引き継ぎ、マージ前の点検をまとめている。
 repo: https://github.com/n-yoshida-dev/claude-plugins
 visibility: private
 status: active
@@ -12,9 +12,9 @@ vibeCoding: true
 order: 5
 systems: [ai-assisted-development]
 highlights:
-  - 複数のアプリに設定をコピーせず、直す場所を 1 か所にするために作った
-  - 中身はフック 4 つ・スキル 4 つ・エージェント 2 つ
-  - 検査ロジックはシェルスクリプトに置いて単体で試せるようにし、CI で shellcheck とプラグインの検証を通す
+  - アプリごとに設定をコピーせず、直す場所を 1 か所にするために作った
+  - 自動で動くもの（フック）4 つ、手順書（スキル）4 つ、点検役の AI 2 つ
+  - 点検役の AI が、マージの前に「完了条件」と仕様に照らして確かめる
 ---
 
 ## なぜ作ったか

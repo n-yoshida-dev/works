@@ -9,8 +9,13 @@ const item = ({ fig = FIG, short = '申請・承認の業務 API', extra = '' } 
   `<li class="index-item">${fig}<div class="index-text"><h3><a href="/x">OrgFlow</a></h3><p>${short}</p>${extra}</div><p class="index-state"><span>Private</span></p><span class="index-go">→</span></li>`;
 const projects = (first = item(), rows = 'index-rows', lead = '') =>
   `<main><h1>Projects</h1>${lead}<h2>主なプロジェクト</h2><ul class="index-grid">${first}</ul><h2>そのほか・実験</h2><ul class="${rows}">${item()}</ul></main>${FAB}`;
-const detail = (before, details = '<details class="more"><summary>詳しく読む</summary>') =>
-  `<main><h1>x</h1>${FIG}<p>${before}</p>${details}${'本'.repeat(2000)}</details></main>${FAB}`;
+/** 詳細ページの上の部分：要約・絵・要点 */
+const HEAD = `<p class="detail-summary">要約</p><div class="detail-fig">${FIG}</div><ul class="highlights detail-highlights"><li>要点</li></ul>`;
+const detail = (
+  before,
+  details = '<details class="more"><summary>詳しく読む</summary>',
+  head = HEAD,
+) => `<main><h1>x</h1>${head}<p>${before}</p>${details}${'本'.repeat(2000)}</details></main>${FAB}`;
 
 describe('一覧ページ', () => {
   it('絵・題名・一言・状態だけなら合格', () => {
@@ -44,7 +49,7 @@ describe('詳細ページと /ask', () => {
   it('本文が最初から開いている・畳まれていないと指摘する', () => {
     const open = detail('短い', '<details class="more" open><summary>詳しく読む</summary>');
     expect(checkPage('systems/a.html', open).join()).toContain('開いた直後');
-    const shortOpen = `<main><details class="more" open>短い本文</details></main>${FAB}`;
+    const shortOpen = `<main>${HEAD}<details class="more" open>短い本文</details></main>${FAB}`;
     expect(checkPage('tools/a.html', shortOpen)).toEqual([
       'tools/a.html：本文が最初から開いている',
     ]);
@@ -53,9 +58,19 @@ describe('詳細ページと /ask', () => {
     );
   });
   it('畳んだ所の見出し（詳しく読む）は見えている文字に数える', () => {
-    // 題名 1 字 + 本文 394 字 + 見出し 5 字 = 400 字
-    expect(checkPage('projects/a.html', detail('あ'.repeat(394)))).toEqual([]);
-    expect(checkPage('projects/a.html', detail('あ'.repeat(395)))).toHaveLength(1);
+    // 題名 1 字 + 要約と要点 4 字 + 本文 390 字 + 見出し 5 字 = 400 字
+    expect(checkPage('projects/a.html', detail('あ'.repeat(390)))).toEqual([]);
+    expect(checkPage('projects/a.html', detail('あ'.repeat(391)))).toHaveLength(1);
+  });
+  it('要約・絵・要点が、見える所に無いと指摘する', () => {
+    const without = (part) =>
+      checkPage('tools/a.html', detail('短い', undefined, HEAD.replace(part, ''))).join();
+    expect(without('要約')).toContain('題名の下に要約が無い');
+    expect(without(FIG)).toContain('絵が無い');
+    expect(without('<li>要点</li>')).toContain('要点が無い');
+    // 要約を畳んだ中に入れたものも、最初には見えないので指摘する
+    const folded = detail('短い', `<details class="more"><summary>詳しく読む</summary>${HEAD}`, '');
+    expect(checkPage('tools/a.html', folded).join()).toContain('題名の下に要約が無い');
   });
   it('/ask の文が長いと指摘し、ボタンが無いことは指摘しない', () => {
     expect(checkPage('ask.html', '<main><p>短い</p></main>')).toEqual([]);

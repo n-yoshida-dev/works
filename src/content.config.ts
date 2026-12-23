@@ -18,12 +18,8 @@ const projectStatus = z.enum(['active', 'paused', 'done', 'archived']);
  */
 const projectKind = z.enum(['app', 'tool']);
 
-/**
- * 詳細ページの先頭に出す要点。1 行 1 項目で 3 つまで。本文に書いてある事実だけから作る。
- * これを書いたエントリは、HTML の詳細ページで本文を「詳しく読む」に畳む（Markdown 版は全文のまま）。
- * 本文が短いエントリは書かなくてよい（本文をそのまま出す）
- */
-const detailHighlights = z.array(z.string()).min(1).max(3).optional();
+/** 詳細ページの絵の下に出す要点。1 行 1 項目で 3 つまで。本文に書いてある事実だけから作る。本文は畳むので、どの作品・仕組みにも書く */
+const detailHighlights = z.array(z.string()).min(1).max(3);
 
 /** トップ・一覧ページ・詳細ページの題名の下に出す短い一言（SPEC.md §4）。名詞か言い切りで 24 字以内 */
 const shortLine = z
@@ -40,7 +36,7 @@ const projects = defineCollection({
     kind: projectKind.default('app'),
     /** トップ・一覧ページ・詳細ページの題名の下に出す短い一言 */
     short: shortLine,
-    /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
+    /** 要約。詳細ページの題名のすぐ下・Markdown 版・llms.txt に出す 1〜2 文。開いた人が最初に読むので、初めて見る人に分かる言葉で書く */
     summary: z.string(),
     repo: z.url().optional(),
     /** 公開サイトがあれば */
@@ -73,7 +69,7 @@ const systems = defineCollection({
     title: z.string(),
     /** トップ・一覧ページ・詳細ページの題名の下に出す短い一言 */
     short: shortLine,
-    /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
+    /** 要約。詳細ページの題名のすぐ下・Markdown 版・llms.txt に出す 1〜2 文。開いた人が最初に読むので、初めて見る人に分かる言葉で書く */
     summary: z.string(),
     order: z.number().default(100),
     /** この仕組みを構成する repo / サービス。Projects の slug か、外部名 */

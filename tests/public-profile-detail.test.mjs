@@ -1,17 +1,10 @@
-// 詳細ページ（Projects / Systems）が「開いた直後に見える文字数 800 字以下」を保てることを、元の Markdown の側で確かめる。
-// 本文が長いエントリは highlights（要点 3 行）を持たせ、HTML では本文を「詳しく読む」に畳む決まり（SPEC.md §4）。
+// 詳細ページ（Projects / Tools / Systems）の上に出す要約と要点が、どの作品・仕組みにもあることを、元の Markdown の側で確かめる（SPEC.md §4）。
 import { describe, it, expect } from 'vitest';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public-profile');
-
-/**
- * 畳まずに出してよい本文の上限（文字数）。
- * 見出し・要約・リンク・技術タグで 300〜400 字を使うので、800 字から引いた残りを本文の枠にしている
- */
-const MAX_UNFOLDED_BODY = 400;
 
 /** frontmatter と本文に分ける（簡易パーサ。先頭の --- で囲んだ形しか使わない） */
 async function readEntry(file) {
@@ -21,18 +14,18 @@ async function readEntry(file) {
   return { frontmatter: m[1], body: m[2].trim() };
 }
 
-describe('詳細ページの本文の長さ', () => {
+describe('詳細ページの要約と要点', () => {
   for (const dir of ['projects', 'systems']) {
-    it(`${dir} の本文が ${MAX_UNFOLDED_BODY} 字を超えるなら highlights を持つ`, async () => {
+    it(`${dir} のどれも summary と highlights（1〜3 行）を持つ`, async () => {
       const files = (await readdir(path.join(root, dir))).filter((f) => f.endsWith('.md'));
+      expect(files.length).toBeGreaterThan(0);
       for (const f of files) {
-        const { frontmatter, body } = await readEntry(path.join(root, dir, f));
-        const length = [...body].length;
-        if (length <= MAX_UNFOLDED_BODY) continue;
-        expect(
-          /^highlights:/m.test(frontmatter),
-          `${dir}/${f} は本文が ${length} 字あるのに highlights が無い（詳細ページで本文を畳めない）`,
-        ).toBe(true);
+        const { frontmatter } = await readEntry(path.join(root, dir, f));
+        expect(frontmatter, `${dir}/${f} に summary が無い`).toMatch(/^summary: \S/m);
+        const lines = frontmatter.match(/^highlights:\n((?: {2}- .+\n?)+)/m)?.[1] ?? '';
+        const count = lines.trim().split('\n').filter(Boolean).length;
+        expect(count, `${dir}/${f} の highlights が ${count} 行`).toBeGreaterThan(0);
+        expect(count, `${dir}/${f} の highlights が ${count} 行`).toBeLessThanOrEqual(3);
       }
     });
   }

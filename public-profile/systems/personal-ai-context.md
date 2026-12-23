@@ -1,13 +1,13 @@
 ---
 title: Personal AI Context System
 short: どの AI にも同じ文脈を渡す
-summary: ChatGPT / Claude / Claude Code / Gemini を跨いで、自分に関する長期コンテキストを 1 つの非公開リポジトリ（Markdown）で管理する仕組み。各 AI のメモリに依存しない。
+summary: 自分の状況や決めたことを 1 つの非公開リポジトリにまとめ、ChatGPT・Claude・Gemini のどれにも同じ内容を読ませられるようにする仕組み。AI ごとの記憶の機能に頼らない。
 order: 2
 components: [personal-ai-context（非公開）, ChatGPT, Claude.ai, Claude Code]
 highlights:
-  - 入口・テーマ別の詳細・履歴・メタの 4 層に分け、どの AI にも同じ順序で読ませる
-  - 数字には基準日を付け、リポジトリに無い情報を AI に推測で補わせない
-  - このサイトの公開用データ（public-profile）は、非公開の正本群から公開してよい情報だけを手で抜き出したもの（自動同期しない）
+  - 入口・テーマ別の詳細・履歴・更新ルールの 4 層に分け、読ませる順序を決めている
+  - 数字には基準日を付け、書いていないことを AI に推測させない
+  - 毎週、ChatGPT がその週の会話から分かったことを書き足す
 ---
 
 ## 何を解いているか

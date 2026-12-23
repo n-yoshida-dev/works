@@ -115,7 +115,7 @@ function checkTop(page) {
   return problems;
 }
 
-/** 詳細ページ：本文は畳み、開いた直後の文字を少なく保つ */
+/** 詳細ページ：要約・絵・要点を先に見せ、本文は畳み、開いた直後の文字を少なく保つ */
 function checkDetail(file, page) {
   const problems = [];
   if (!/<details class="more"/.test(mainOf(page)))
@@ -127,8 +127,13 @@ function checkDetail(file, page) {
     problems.push(
       `開いた直後の文字が ${n} 字ある（${MAX_DETAIL} 字以内。highlights を短くするか、本文へ移す）`,
     );
-  if (file.startsWith('systems/') && !/<svg class="fig"[^>]*>\s*<path/.test(page))
-    problems.push('仕組みの絵が無い（src/lib/figures.ts に足す）');
+  const visible = visibleOf(page);
+  if (!textOf(visible.match(/<p class="detail-summary"[\s\S]*?<\/p>/)?.[0] ?? ''))
+    problems.push('題名の下に要約が無い（畳んだ中に入れず、最初に見せる）');
+  if (!/<ul class="[^"]*\bdetail-highlights\b[^"]*"[^>]*>\s*<li/.test(visible))
+    problems.push('要点が無い（highlights を書く）');
+  if (!/<div class="detail-fig"[^>]*>\s*<svg class="fig"[^>]*>\s*<path/.test(visible))
+    problems.push('絵が無い（src/lib/figures.ts に足す）');
   return problems;
 }
 

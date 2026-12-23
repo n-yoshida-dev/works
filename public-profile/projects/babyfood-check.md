@@ -1,7 +1,7 @@
 ---
 title: babyfood-check
 short: 離乳食の食材チェック
-summary: 離乳食の食材チェックの進捗を管理し、未チェックの食材を試せる市販品を検索できる Web アプリ。
+summary: 離乳食の食材をどこまで試したかを管理し、まだの食材を試せる市販品を検索できる Web アプリ。
 repo: https://github.com/n-yoshida-dev/babyfood-check
 visibility: private
 status: paused
@@ -11,6 +11,9 @@ featured: false
 vibeCoding: true
 order: 81
 systems: [ai-assisted-development]
+highlights:
+  - Go と React で、画面からデータベースまでをひととおり作る練習の題材
+  - 食品の安全に関わるため、「診断・保証ではない」という表示を必ず残す
 ---
 
 Go + React のフルスタック構成の練習題材です。食品の安全性に関わるため、

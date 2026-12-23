@@ -1,7 +1,7 @@
 ---
 title: Reading Log
 short: 次に読む 1 冊を毎週提案
-summary: GitHub を正本にし、ChatGPT から本を追加して GitHub Pages で読書状況を見る読書管理システム。毎週 ChatGPT の定期タスクが読書記録と自分の長期コンテキスト（Personal AI Context）を読み、読む順番を決め直して次の 1 冊を理由付きで提案する。
+summary: 読みたい本と読書の記録をまとめ、次に読む 1 冊を AI が毎週提案する読書管理の仕組み。本の追加は ChatGPT に頼み、読書状況は Web ページで見る。記録の正本は GitHub に置く。
 repo: https://github.com/n-yoshida-dev/reading-log
 site: https://n-yoshida-dev.github.io/reading-log/
 visibility: public
@@ -12,9 +12,9 @@ featured: true
 order: 3
 systems: [reading-system, personal-ai-context]
 highlights:
-  - アプリは作らず、GitHub と ChatGPT の組み合わせで「仕組み」だけを作った
-  - 毎週 ChatGPT が読書記録と自分の長期コンテキストを読み、読む順番を決め直して次の 1 冊を提案する
-  - 完読を目的にしない。拾い読み・中止も正常な完了とし、同時に読むのは 2 冊まで
+  - アプリは作らず、GitHub と ChatGPT の組み合わせだけで動く
+  - 毎週、読書の記録と今の自分の課題をもとに、読む順番を決め直す
+  - 拾い読みも中止も「完了」に数え、同時に読むのは 2 冊まで
 ---
 
 ## 何を作っているか

@@ -71,10 +71,6 @@ components:
     backgroundColor: "{colors.bg-subtle}"
     textColor: "{colors.fg-muted}"
     typography: "{typography.note}"
-  badge:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.fg-muted}"
-    rounded: "{rounded.pill}"
   button-primary:
     backgroundColor: "{colors.fg}"
     textColor: "{colors.bg}"
@@ -143,7 +139,7 @@ components:
   見出しの上は 2em。トップの 1 件の高さは 27rem 以上（40rem 以下は中身の高さ + 上下 2rem）
 - **右下の Ask AI ボタン**：64rem 以上では、どのページでも右下に、画面の端から 2rem 離して留める（`/ask` では出さない）。トップでは表紙の上には出さず、本文と一緒に下から入ってくる。
   64rem 未満では留めず、本文の終わりに右寄せで置く（本文の文字に重ねない。トップも同じ。2026-12-23）
-- **押す所の大きさ**：スマホ（`pointer: coarse`）では、目次・パンくず・詳細ページのリンク列の押せる範囲を、見えない面で上下 44px に広げる。文字と並びは変えない。文の途中のリンクは広げない（2026-11-11）。
+- **押す所の大きさ**：スマホ（`pointer: coarse`）では、目次・パンくず・詳細ページのボタンの押せる範囲を、見えない面で上下 44px に広げる。文字と並びは変えない。文の途中のリンクは広げない（2026-11-11）。
   表紙の目次の行と下端の ↓ は、行・箱そのものを 44px にする（線で区切られていて隣と重ならないため。2026-12-21）
 - **マウスを乗せたときの見た目**（下線・枠の色・目次の →）は `@media (hover: hover)` の中だけに書く。スマホで押したあとに残らないようにする
 
@@ -166,10 +162,11 @@ components:
 | 外部リンクの一覧 | `.link-cards` `.link-card` | トップの終わりに、線のアイコンと名前（リンク色）だけを横に並べる。1 つの高さは 44px |
 | 「そのほか・実験」の行 | `.index-rows`（`IndexItem.astro`） | 下の線で区切り（いちばん上は見出しの下線が兼ねる）、小さい絵・題名と一言・状態・→ を 1 行に並べる。行の全体がリンク。→ は薄い文字色で、いつも見せる（2026-12-23） |
 | 一覧ページの 1 件 | `.index-grid` `.index-item`（`IndexItem.astro`） | 枠で囲まない。薄い地色の面に線の絵、その下に題名と短い一言。状態はふつうと違うときだけ絵の右上に薄い文字で出す（2026-12-23） |
-| 線の絵 | `.fig`（`Figure.astro`・`src/lib/figures.ts`） | 96×64 の枠に、薄い文字色の線（1.5）と塗りの四角だけで描く。表紙の目次の ■ と同じ調子。色・影・ロゴは使わない。仕組みの詳細ページにも同じ絵を置く |
-| バッジ | `.badge` | 丸い枠と薄い文字 |
+| 線の絵 | `.fig`（`Figure.astro`・`src/lib/figures.ts`） | 96×64 の枠に、薄い文字色の線（1.5）と塗りの四角だけで描く。表紙の目次の ■ と同じ調子。色・影・ロゴは使わない。詳細ページにも同じ絵を置く |
+| 詳細ページの上の部分 | `.detail-summary` `.detail-actions` `.detail-facts` `.detail-fig` | 題名と薄い一言の下に、要約を本文の色で置く。その下に、公開サイト（塗り）と GitHub（線）のボタン、薄い小さな文字で期間・状態・作り方の 1 行、線の絵（2026-12-23） |
 | 技術タグ | `.tag-list` | 等幅の小さい文字と 4px の枠 |
-| 詳細ページの本文 | `.highlights` `.more`（`FoldedBody.astro`） | 要点 3 行を先に出し、要約・技術・本文は「詳しく読む」（`<details>`。文字色の太字）で畳む |
+| 詳細ページの本文 | `.highlights` `.more` `.more-contents`（`FoldedBody.astro`） | 要点 3 行を先に出し、技術・本文は「詳しく読む」（`<details>`。文字色の太字）で畳む。下に本文の見出しを薄い小さな文字で添える |
+| 詳細ページの関連 | `.index-rows`（`RelatedRows.astro`） | 「そのほか・実験」と同じ行。3 件まで見せ、残りは「ほか n 件」に畳む |
 | ボタン | `.button` `.button-primary` | 線だけ。塗るのは主なボタンと右下の Ask AI ボタンだけ（文字色の地 + 背景色の文字） |
 | 右下の Ask AI ボタン | `.ask-fab`（`AskEntry.astro`） | 直径 4.25rem の円に「Ask AI」を 2 行。文字色の地と影で浮いて見せる。全文の「Ask AI about this site」は `aria-label` で読み上げに渡す |
 | コピー失敗の知らせ | `.ask-notice`（`AskCopyNotice.astro`） | 画面の上の中央に出す。メニューと同じ地色・線・6px の角で、影は使わない。太字の 1 行・次にすること・全文へのリンクと「閉じる」 |

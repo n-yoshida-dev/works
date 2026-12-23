@@ -33,7 +33,7 @@
 ## 現在地
 
 - フェーズ：**公開済み（2026-10-28）。今は「公開後の改善」**。フェーズ3 まで全部終わった。仕様は `SPEC.md`、判断は `logs/decisions.md`（前身から引き継いだ判断も末尾に要約済み）
-- CI は `dist/` 全体の禁止語も見る（`npm run check:dist`）。手で回す検算は `check:articles`・`check:repos`（README「開発」）
+- CI は `dist/` 全体の禁止語（`npm run check:dist`）と、決めた見せ方が崩れていないか（`npm run check:look`。2026-12-23）も見る。手で回す検算は `check:articles`・`check:repos`（README「開発」）
 - サイトの名前は「works」、表紙は名前・持ち主の行（Naoki Yoshida / n-yoshida-dev）・目次だけ（`logs/decisions.md` 2026-10-22・23）。表紙の目次は About を除く 5 項目（2026-11-13）
 - トップの節は About / Projects / Tools / Systems / Writing / Ask AI。Projects は 9 件（主な 5 件：OrgFlow・skill-matrix・Reading Log・required-income・ai-use-cases。トップには先頭 4 件）、Tools は 3 件（claude-code-toolkit が Public、claude-plugins・app-template は 2026-12-20 から Private）。載せ方は 2026-12-20 に GitHub の片付けに合わせた（`logs/decisions.md`）
 - 見た目の決まりは `DESIGN.md`。画面を触る前に読む

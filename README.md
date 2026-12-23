@@ -87,7 +87,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 
 ## コンテンツの更新
 
-すべて `public-profile/` の編集で完結する。コードは触らない。
+`public-profile/` の編集で完結する。コードを触るのは、作品か仕組みを足すときの絵（`src/lib/figures.ts`）だけ。
 
 ### いつ更新するか
 
@@ -106,10 +106,12 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 - **プロジェクトを足す**：`public-profile/projects/<slug>.md` を作る。frontmatter の項目は `src/content.config.ts` を参照。
   `kind: tool` にすると Projects ではなく Tools に出る（プラグイン・テンプレートなど、開発に入れて使う部品。省略すると `app`）。
   `featured: true` で主要プロジェクト、`false` で 「そのほか・実験」（Tools では使わない）。本文が空なら詳細ページは作られない（一覧だけに出る）。
-  `vibeCoding: true` はコードを AI が書いた作品に付ける（カード・詳細ページ・Markdown 版・llms.txt に備考が出る）。
+  `vibeCoding: true` はコードを AI が書いた作品に付ける（トップの一覧・詳細ページ・Markdown 版・llms.txt に備考が出る）。
   `visibility: private` の作品は `repo` を書いても、サイトにはリポジトリへのリンクを出さない（開くと 404 になるため）
 - **仕組みを足す**：`public-profile/systems/<slug>.md` を作る。`order` で並び順
-- **一覧のカードの一文**：`tagline` に一文で書く（句点「。」なし・60 字以内。破ると `npm run build` が落ちる）
+- **一覧ページの一言**：`short` に 24 字以内で書く（句点なし。破ると `npm run build` が落ちる）
+- **一覧ページの絵**：`src/lib/figures.ts` に、slug を名前にした線の絵を足す（作品か仕組みを足すときだけ。無いと `npm run test` が落ちる）
+- **トップの一覧の一文**：`tagline` に一文で書く（句点「。」なし・60 字以内。破ると `npm run build` が落ちる）
 - **詳細ページの本文が長いとき**（本文 400 字超）：frontmatter に `highlights`（要点。3 行まで）を足す。書き忘れると `npm run test` が落ちる
 - **記事を足す**：`public-profile/articles.json` に 1 要素足す。`series` で連載ごとにまとまる
 - **トップの文章を直す**：`profile.md` の frontmatter の `links` だけがトップ（表紙の直後のリンクカード）に出る。本文は Markdown 版と `/llms-full.txt` に出る。

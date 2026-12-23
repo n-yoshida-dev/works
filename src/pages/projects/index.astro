@@ -1,7 +1,7 @@
 ---
 // Projects 一覧。主要プロジェクトと、その他・実験を分ける。
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import IndexItem from '../../components/IndexItem.astro';
 import { getFeaturedProjects, getOtherProjects } from '../../lib/content';
 
 const featured = await getFeaturedProjects();
@@ -13,27 +13,17 @@ const others = await getOtherProjects();
   description="自作アプリとリポジトリの一覧。何を作り、何を設計し、何を判断したかを、リポジトリへのリンクとともに示します。"
 >
   <h1>Projects</h1>
-  <p class="lead">
-    生活や学習で使うアプリと、AI の使い方の事例集の一覧です。開発で使う道具は{' '}
-    <a href="/tools">Tools</a>
-    、組み合わせ方は <a href="/systems">Systems</a> にあります。 Private
-    のものは存在と目的だけを載せています。
-  </p>
-
   <h2>主なプロジェクト</h2>
-  <ul class="card-grid">
+  <ul class="index-grid">
     {featured.map((p) => (
-      <ProjectCard project={p} />
+      <IndexItem project={p} />
     ))}
   </ul>
 
   <h2>そのほか・実験</h2>
-  <p class="meta">
-    練習・実験や自分専用のアプリです。主なプロジェクトには並べていませんが、存在だけ示しています。
-  </p>
-  <ul class="card-grid">
+  <ul class="index-grid">
     {others.map((p) => (
-      <ProjectCard project={p} />
+      <IndexItem project={p} />
     ))}
   </ul>
 </Base>

@@ -36,6 +36,12 @@ const cardTagline = z
     error: 'tagline は一文にする（句点「。」を含めない）',
   });
 
+/** 一覧ページと詳細ページの題名の下に出す短い一言（SPEC.md §4）。名詞か言い切りで 24 字以内 */
+const shortLine = z
+  .string()
+  .max(24, { error: 'short は 24 字以内にする（一覧の題名の下に出す一言）' })
+  .refine((s) => !s.includes('。'), { error: 'short に句点「。」を含めない' });
+
 /** 自作アプリ・リポジトリ（Projects ページと Tools ページ。kind で分ける） */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './public-profile/projects' }),
@@ -45,6 +51,8 @@ const projects = defineCollection({
     kind: projectKind.default('app'),
     /** 一覧のカードに出す一文 */
     tagline: cardTagline,
+    /** 一覧ページと詳細ページの題名の下に出す短い一言 */
+    short: shortLine,
     /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
     summary: z.string(),
     repo: z.url().optional(),
@@ -59,7 +67,7 @@ const projects = defineCollection({
     /** true なら一覧の上段（主要プロジェクト）に出す。false は「Other」にまとめる */
     featured: z.boolean().default(false),
     /**
-     * true ならコードを AI が書いた作品（バイブコーディング）。カード・詳細ページ・Markdown 版・llms.txt に同じ備考を 1 行出す。
+     * true ならコードを AI が書いた作品（バイブコーディング）。トップの一覧・詳細ページ・Markdown 版・llms.txt に同じ備考を 1 行出す。
      * こうした作品も作品集（Projects）として載せ、作り方を備考で明示する（logs/decisions.md 2026-10-10）
      */
     vibeCoding: z.boolean().default(false),
@@ -78,6 +86,8 @@ const systems = defineCollection({
     title: z.string(),
     /** 一覧のカードに出す一文 */
     tagline: cardTagline,
+    /** 一覧ページと詳細ページの題名の下に出す短い一言 */
+    short: shortLine,
     /** 詳細ページの冒頭・Markdown 版・llms.txt に出す 1〜2 文 */
     summary: z.string(),
     order: z.number().default(100),

@@ -749,18 +749,8 @@ main.container {
 .series-list > li:last-child {
   border-bottom: 1px solid var(--line);
 }
-/*
-  Writing の記事の一覧。日付と掲載先はどの幅でも題名の下の行に置き、記事の間を少し空ける
-  （長い題名の直後に続けると、日付の途中で折れたり「Qiita」や題名の最後の 1 字だけが次の行に落ちたりするため。2026-12-21 の外部のレビュー）
-*/
 .article-list > li + li {
   margin-top: 0.6rem;
-}
-.article-list .meta {
-  display: block;
-}
-.article-list .meta-sep {
-  display: none;
 }
 h2[id^='series-'] {
   scroll-margin-top: 1rem;
@@ -1395,4 +1385,131 @@ h1 .badge {
       margin-top: 1.4rem;
     }
   }
+}
+
+/*
+  一覧ページ（/projects・/tools・/systems）。絵・題名・短い一言だけを並べ、文は詳細ページに任せる。
+  1 件を枠で囲まず、絵の面だけに薄い地色を付ける（2026-12-23 ユーザーが 3 案から選択。logs/decisions.md）。どの幅でも 2 列
+*/
+.index-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.2rem 1.5rem;
+}
+.index-item {
+  position: relative;
+  margin: 0;
+}
+/* 件数が奇数のときは、先頭の 1 件を 2 列分の幅にして、最後に空きを作らない */
+.index-item:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.fig {
+  display: block;
+  width: 100%;
+  height: 12.5rem;
+  padding: 1.8rem;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+}
+.fig path {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fig .fig-fill {
+  fill: var(--fg-muted);
+}
+.fig .fig-dash {
+  stroke-dasharray: 3 3;
+}
+.fig .fig-solid {
+  fill: var(--bg-subtle);
+}
+.index-text {
+  padding-top: 0.7rem;
+}
+.index-text h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.index-text p {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+  word-break: auto-phrase;
+}
+.index-state {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+/* 題名のリンクの押せる範囲を、絵を含む 1 件の全体に広げる */
+.index-item h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+@media (hover: hover) {
+  .index-item:has(a:hover) .fig path {
+    stroke: var(--fg);
+  }
+  .index-item:has(a:hover) .fig .fig-fill {
+    fill: var(--fg);
+  }
+}
+@media (max-width: 40rem) {
+  .index-grid {
+    gap: 1.6rem 0.9rem;
+  }
+  .index-item .fig {
+    height: 7.2rem;
+    padding: 1.2rem 1rem 0.8rem;
+  }
+  .index-item:first-child:nth-last-child(odd) .fig {
+    height: 10rem;
+  }
+  .index-text h3 {
+    font-size: 1rem;
+  }
+  .index-text p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .index-state {
+    top: 0.3rem;
+    right: 0.5rem;
+    font-size: 0.7rem;
+  }
+}
+/* 仕組みの詳細ページの絵 */
+.detail-fig .fig {
+  height: 8.5rem;
+  padding: 1.3rem;
+}
+
+/* 記事の一覧。左に公開した月、右に題名 */
+.article-list {
+  list-style: none;
+  padding: 0;
+}
+.article-list > li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+.article-date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
 }

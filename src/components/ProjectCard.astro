@@ -1,5 +1,5 @@
 ---
-// 一覧に出すプロジェクト・ツール 1 件のカード（SPEC.md §4）。上段に期間と区分、続けて題名・一文、下端にリンクを定位置に置く。
+// トップの一覧に出すプロジェクト・ツール 1 件（SPEC.md §4）。一覧ページは IndexItem。上段に期間と区分、続けて題名・一文、下端にリンクを定位置に置く。
 // 一文は tagline。summary（1〜2 文）は詳細ページと Markdown 版に任せ、カードには出さない。
 // コードを AI が書いた作品（vibeCoding）は、一文の下に備考を 1 行添える。
 // 親は <ul class="card-grid">。
@@ -8,7 +8,6 @@ import {
   visibilityLabel,
   statusLabel,
   VIBE_CODING_NOTE,
-  cardStack,
   publicRepoUrl,
   projectPath,
   hasDetail as hasDetailPage,
@@ -16,10 +15,8 @@ import {
 
 interface Props {
   project: Project;
-  /** true なら技術タグを省略する（トップの短い一覧向け） */
-  compact?: boolean;
 }
-const { project, compact = false } = Astro.props;
+const { project } = Astro.props;
 const d = project.data;
 const hasDetail = hasDetailPage(project);
 const repo = publicRepoUrl(d);
@@ -36,13 +33,6 @@ const repo = publicRepoUrl(d);
   <h3>{hasDetail ? <a href={projectPath(project.id, d)}>{d.title}</a> : d.title}</h3>
   <p>{d.tagline}</p>
   {d.vibeCoding && <p class="card-note">{VIBE_CODING_NOTE}</p>}
-  {!compact && d.stack.length > 0 && (
-    <ul class="tag-list" aria-label="主要技術">
-      {cardStack(d.stack, hasDetail).map((s) => (
-        <li>{s}</li>
-      ))}
-    </ul>
-  )}
   {(repo || d.site) && (
     <div class="card-links">
       {repo && <a href={repo}>GitHub</a>}

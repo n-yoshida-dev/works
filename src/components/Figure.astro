@@ -1,0 +1,16 @@
+---
+// 作品・仕組みの線の絵 1 枚（形は src/lib/figures.ts）。飾りなので読み上げからは隠す（隣に必ず題名と一言がある）
+import { FIGURES } from '../lib/figures';
+
+interface Props {
+  /** 作品・仕組みの slug */
+  id: string;
+}
+const parts = FIGURES[Astro.props.id] ?? [];
+---
+
+<svg class="fig" viewBox="0 0 96 64" aria-hidden="true" focusable="false">
+  {parts.map((p) => (
+    <path class={`fig-${p.kind}`} d={p.d} />
+  ))}
+</svg>

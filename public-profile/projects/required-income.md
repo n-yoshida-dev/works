@@ -1,6 +1,7 @@
 ---
 title: required-income
 tagline: やりたいことを全部やるには年収がいくら要るかを、年ごとに計算してながめるアプリ
+short: 必要な年収を年ごとに計算
 summary: 家・車・子の大学・老後など、家族のやりたいことを入れると、それを全部やるにはいつの時点で世帯年収がいくら要るかを年ごとに出し、毎日ながめられるようにするアプリ。計算はブラウザの中だけで行い、入れた数字は外へ送らない。
 repo: https://github.com/n-yoshida-dev/required-income
 site: https://n-yoshida-dev.github.io/required-income/

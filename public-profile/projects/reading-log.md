@@ -1,6 +1,7 @@
 ---
 title: Reading Log
 tagline: 毎週 AI が読書記録と自分の長期コンテキストを読み、次に読む 1 冊を提案する読書管理システム
+short: 次に読む 1 冊を毎週提案
 summary: GitHub を正本にし、ChatGPT から本を追加して GitHub Pages で読書状況を見る読書管理システム。毎週 ChatGPT の定期タスクが読書記録と自分の長期コンテキスト（Personal AI Context）を読み、読む順番を決め直して次の 1 冊を理由付きで提案する。
 repo: https://github.com/n-yoshida-dev/reading-log
 site: https://n-yoshida-dev.github.io/reading-log/

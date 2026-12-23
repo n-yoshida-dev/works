@@ -1,6 +1,7 @@
 ---
 title: OrgFlow
 tagline: 申請・承認の業務 API（Java / Spring Boot）を自力で実装し、設計と開発基盤を学ぶ学習用リポジトリ
+short: 申請・承認の業務 API
 summary: 申請・承認フローの業務ワークフロー API（Java / Spring Boot）を題材に、設計・実装・開発基盤づくりを学ぶ学習用リポジトリ。マルチテナント・JWT 認証・権限・監査ログ・状態遷移を扱い、バイブコーディングはせず AI と壁打ちしながら自力で実装している。
 repo: https://github.com/n-yoshida-dev/orgflow
 visibility: public

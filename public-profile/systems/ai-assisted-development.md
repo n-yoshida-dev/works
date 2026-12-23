@@ -1,6 +1,7 @@
 ---
 title: AI-assisted Development Workflow
 tagline: 文書・CI・レビューで複数の自作アプリを並行して進める開発の仕組み（判断は人間、検算は機械）
+short: 判断は人間、検算は機械
 summary: Claude Code / ChatGPT / GitHub を使い、役割を分けた開発文書・CI・AI のレビューで複数の自作アプリを並行して進める開発の仕組み。判断は人間、検算は機械。
 order: 1
 components: [claude-code-toolkit, claude-plugins, app-template, orgflow, ops（非公開）, Claude Code, ChatGPT, GitHub Actions]

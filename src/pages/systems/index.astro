@@ -1,7 +1,7 @@
 ---
 // Systems 一覧。「何を作ったか」ではなく「どう組み合わせて仕組みにしているか」。
 import Base from '../../layouts/Base.astro';
-import SystemCard from '../../components/SystemCard.astro';
+import Figure from '../../components/Figure.astro';
 import { getSystems } from '../../lib/content';
 
 const systems = await getSystems();
@@ -12,16 +12,19 @@ const systems = await getSystems();
   description="自作アプリ・AI・GitHub・自作ツールをどう組み合わせて、開発・学習・生活改善を仕組み化しているか。"
 >
   <h1>Systems</h1>
-  <p class="lead">
-    <a href="/projects">Projects</a> が「何を作ったか」なら、ここは「それらをどう組み合わせて、
-    自分の開発・学習・生活改善を仕組みにしているか」です。
-    どれも単体のアプリではなく運用の仕組みで、非公開のリポジトリを含みます。ここには設計の考え方だけを書いています。
-  </p>
   {/* カードの題名（h3）の前に見出しの段をそろえる。見た目は変えず、読み上げにだけ渡す */}
   <h2 class="visually-hidden">仕組みの一覧</h2>
-  <ul class="card-grid">
+  <ul class="index-grid">
     {systems.map((s) => (
-      <SystemCard system={s} />
+      <li class="index-item">
+        <Figure id={s.id} />
+        <div class="index-text">
+          <h3>
+            <a href={`/systems/${s.id}`}>{s.data.title}</a>
+          </h3>
+          <p>{s.data.short}</p>
+        </div>
+      </li>
     ))}
   </ul>
 </Base>

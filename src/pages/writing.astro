@@ -1,9 +1,8 @@
 ---
 // Writing。技術記事へのリンクを連載ごとにまとめる（2026-10-20 に /articles から改名。logs/decisions.md）。
 import Base from '../layouts/Base.astro';
-import { getArticles, groupArticlesBySeries, platformLabel } from '../lib/content';
+import { getArticles, groupArticlesBySeries } from '../lib/content';
 import { seriesAnchor } from '../lib/outline';
-import { SITE } from '../site';
 
 const articles = await getArticles();
 const groups = groupArticlesBySeries(articles);
@@ -14,12 +13,9 @@ const groups = groupArticlesBySeries(articles);
   description="技術記事の一覧。AI と進める個人開発、毎日の作業を AI に任せる仕組み、OrgFlow の設計、Spring Boot、Spring Security と JWT 認証、マルチテナントを連載で公開しています。"
   markdownHref="/writing.md"
 >
-  <h1>Writing</h1>
-  <p class="lead">
-    個人開発の過程を学習記録として公開しています。連載も記事も、読む順（公開日の古い順）に並べています。
-    一覧は <a href={SITE.qiitaUrl}>Qiita</a> にもあります。
-  </p>
-  <p class="meta">{articles.length} 本</p>
+  <h1>
+    Writing<span class="section-note">{articles.length} 本</span>
+  </h1>
   {[...groups.entries()].map(([series, list]) => (
     <>
       {/* トップの図の連載名から飛んでくる先（seriesAnchor） */}
@@ -27,13 +23,10 @@ const groups = groupArticlesBySeries(articles);
       <ul class="article-list">
         {list.map((a) => (
           <li>
+            <time class="article-date" datetime={a.data.publishedAt}>
+              {a.data.publishedAt.slice(0, 7)}
+            </time>
             <a href={a.data.url}>{a.data.title}</a>
-            <span class="meta">
-              {/* 区切りの「—」は、日付を題名の下の行に置くので出さない（CSS の .meta-sep。HTML だけで読むときの区切り） */}
-              <span class="meta-sep"> — </span>
-              {a.data.publishedAt}
-              {platformLabel[a.data.platform] ? ` · ${platformLabel[a.data.platform]}` : ''}
-            </span>
           </li>
         ))}
       </ul>

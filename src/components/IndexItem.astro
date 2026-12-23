@@ -1,0 +1,40 @@
+---
+// 一覧ページ（/projects・/tools）の 1 件。図・題名・短い一言だけを置き、技術・期間・作り方は詳細ページに任せる（SPEC.md §4）。
+// 状態は、ふつう（公開・進行中）と違うときだけ出す。親は <ul class="index-grid">
+import type { Project } from '../lib/content';
+import {
+  visibilityLabel,
+  statusLabel,
+  projectPath,
+  publicRepoUrl,
+  hasDetail,
+} from '../lib/content';
+import Figure from './Figure.astro';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const d = project.data;
+// 詳細ページの無い作品は、公開サイトかリポジトリへ直接つなぐ
+const href = hasDetail(project) ? projectPath(project.id, d) : (d.site ?? publicRepoUrl(d));
+const states = [
+  d.visibility !== 'public' && visibilityLabel[d.visibility],
+  d.status !== 'active' && statusLabel[d.status],
+].filter(Boolean);
+---
+
+<li class="index-item">
+  <Figure id={project.id} />
+  <div class="index-text">
+    <h3>{href ? <a href={href}>{d.title}</a> : d.title}</h3>
+    <p>{d.short}</p>
+  </div>
+  {states.length > 0 && (
+    <p class="index-state">
+      {states.map((s) => (
+        <span>{s}</span>
+      ))}
+    </p>
+  )}
+</li>

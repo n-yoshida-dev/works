@@ -9,9 +9,12 @@ import { pathToFileURL } from 'node:url';
 /** 開いた直後に見える文字数の上限（空白を除く）。2026-12-23 の最大は、詳細ページ 362 字・/ask 114 字 */
 const MAX_DETAIL = 400;
 const MAX_ASK = 150;
-/** トップの表紙の下に、大きな絵で出す作品の上限。src/pages/index.astro と同じ */
-const MAX_BANDS = 5;
-/** 一覧の一言と、トップの入口の説明の上限。src/content.config.ts の short と同じ */
+/** トップの 1 段に並べる作品と記事の上限。src/pages/index.astro と同じ */
+const MAX_SHELF_ITEMS = 10;
+const MAX_SHELF_ARTICLES = 4;
+/** トップの段。この順に並べる */
+const SHELVES = ['projects', 'tools', 'systems', 'writing'];
+/** 一覧の一言と、トップの段の説明の上限。src/content.config.ts の short と同じ */
 const MAX_SHORT = 24;
 
 const LIST_PAGES = ['projects.html', 'tools.html', 'systems.html'];
@@ -50,7 +53,7 @@ function checkItems(main, itemRe = /<li class="index-item"[\s\S]*?<\/li>/g) {
     const rest = item
       .replace(/<h3[\s\S]*?<\/h3>/, '')
       .replace(/<p class="index-state"[\s\S]*?<\/p>/, '')
-      .replace(/<span class="(?:index|band)-go"[\s\S]*?<\/span>/, '');
+      .replace(/<span class="index-go"[\s\S]*?<\/span>/, '');
     const n = [...textOf(rest)].length;
     if (n === 0) problems.push(`${name} に一言が無い`);
     if (n > MAX_SHORT)
@@ -81,37 +84,53 @@ function checkList(file, page) {
 }
 
 /**
- * トップの表紙より下：主なプロジェクトを 1 件ずつ大きな絵で（絵・題名・一言だけ）、最後に 4 つの入口と外部リンク。
- * ほかの文は置かず、作品が増えてもトップは長くしない
+ * トップの表紙より下：Projects・Tools・Systems・Writing を 1 段ずつ、左に件数・名前・一言、右に中身（絵・題名・一言か、記事の題名）を並べる。
+ * ほかの文は置かない。1 件を大きく見せると、それだけしか作っていないように見えるので、全部の段と件数を必ず出す
  */
 function checkTop(page) {
   const main = mainOf(page);
-  const bands = /<article class="band"[\s\S]*?<\/article>/g;
-  const doors = /<li[^>]*class="door"[\s\S]*?<\/li>/g;
-  const problems = checkItems(main, bands);
-  const count = matches(main, bands).length;
-  if (count > MAX_BANDS)
-    problems.push(`大きな絵が ${count} 件ある（${MAX_BANDS} 件まで。ほかは一覧ページに任せる）`);
+  const shelfRe = /<section[^>]*class="shelf"[\s\S]*?<\/section>/g;
+  const itemRe = /<li class="shelf-item"[\s\S]*?<\/li>/g;
+  const articlesRe = /<ul class="shelf-articles"[\s\S]*?<\/ul>/g;
+  const problems = [];
+  const shelves = matches(main, shelfRe);
+  const ids = shelves.map((s) => s.match(/^<section[^>]*\sid="([^"]+)"/)?.[1]);
+  if (ids.join() !== SHELVES.join())
+    problems.push(`トップの段が ${ids.join('・') || '無い'}（${SHELVES.join('・')} の順に 4 段）`);
 
-  const doorItems = matches(main, doors);
-  if (doorItems.length !== 4) problems.push(`最後の入口が ${doorItems.length} つある（4 つ）`);
-  for (const door of doorItems) {
-    const lead = textOf(door.match(/<span class="door-lead"[\s\S]*?<\/span>/)?.[0] ?? '');
+  for (const [i, shelf] of shelves.entries()) {
+    const id = ids[i];
+    if (!/<span class="shelf-count"[^>]*>\s*[1-9]\d*\s*</.test(shelf))
+      problems.push(`${id} の段に件数が無い`);
+    const lead = textOf(shelf.match(/<p class="shelf-lead"[\s\S]*?<\/p>/)?.[0] ?? '');
     const n = [...lead].length;
     if (n === 0 || n > MAX_SHORT)
-      problems.push(`入口の説明が ${n} 字ある（1〜${MAX_SHORT} 字）：「${lead}」`);
+      problems.push(`${id} の段の説明が ${n} 字ある（1〜${MAX_SHORT} 字）：「${lead}」`);
+
+    if (id === 'writing') {
+      const links = matches(shelf.match(articlesRe)?.[0] ?? '', /<li[\s>]/g).length;
+      if (links === 0 || links > MAX_SHELF_ARTICLES)
+        problems.push(`記事が ${links} 本並んでいる（1〜${MAX_SHELF_ARTICLES} 本）`);
+    } else {
+      problems.push(...checkItems(shelf, itemRe).map((p) => `${id} の段：${p}`));
+      const count = matches(shelf, itemRe).length;
+      if (count > MAX_SHELF_ITEMS)
+        problems.push(
+          `${id} の段に ${count} 件ある（${MAX_SHELF_ITEMS} 件まで。ほかは一覧ページに任せる）`,
+        );
+    }
   }
 
-  // 作品・入口・外部リンクの名前・見出し・最終確認日を除いて残る文は、説明文が戻ったもの
+  // 作品・記事の題名・段の件数と説明・外部リンクの名前・見出し・最終確認日を除いて残る文は、説明文が戻ったもの
   const rest = textOf(
     main
-      .replace(bands, '')
-      .replace(doors, '')
-      .replace(/<span class="link-label"[\s\S]*?<\/span>/g, '')
+      .replace(itemRe, '')
+      .replace(articlesRe, (list) => list.replace(/<a[\s\S]*?<\/a>/g, ''))
+      .replace(/<span class="(?:shelf-count|link-label)"[\s\S]*?<\/span>/g, '')
       .replace(/<h[12][\s\S]*?<\/h[12]>/g, '')
-      .replace(/<p class="meta"[\s\S]*?<\/p>/g, ''),
+      .replace(/<p class="(?:shelf-lead|meta)"[\s\S]*?<\/p>/g, ''),
   );
-  if (rest) problems.push(`作品と入口のほかに文がある：「${rest.slice(0, 30)}」`);
+  if (rest) problems.push(`段の中身のほかに文がある：「${rest.slice(0, 30)}」`);
   return problems;
 }
 

@@ -24,7 +24,7 @@ describe('目次の 6 項目', () => {
     for (const s of SECTIONS) expect(s.label.length, `${s.id} の label`).toBeGreaterThan(0);
   });
 
-  it('トップの最後の入口に並ぶのは、説明（lead）と詳しい版のページの両方を持つ 4 項目', () => {
+  it('トップの段になるのは、説明（lead）と詳しい版のページの両方を持つ 4 項目', () => {
     expect(SECTIONS.filter((s) => s.lead).map((s) => s.id)).toEqual([
       'projects',
       'tools',

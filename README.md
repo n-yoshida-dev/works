@@ -38,19 +38,19 @@ works/
 
 ## ページ
 
-| URL                | 内容                                                                      | Markdown 版           |
-| ------------------ | ------------------------------------------------------------------------- | --------------------- |
-| `/`                | Home。表紙・主なプロジェクトの大きな絵（5 件まで）・各一覧への 4 つの入口 | `/profile.md`         |
-| `/projects`        | Projects 一覧（`kind: app`）                                              | —                     |
-| `/projects/<slug>` | Projects 詳細（本文があるものだけ）                                       | `/projects/<slug>.md` |
-| `/tools`           | Tools 一覧（`kind: tool`）                                                | —                     |
-| `/tools/<slug>`    | Tools 詳細（本文があるものだけ）                                          | `/tools/<slug>.md`    |
-| `/systems`         | Systems 一覧                                                              | —                     |
-| `/systems/<slug>`  | Systems 詳細                                                              | `/systems/<slug>.md`  |
-| `/writing`         | Writing（技術記事。連載ごと）                                             | `/writing.md`         |
-| `/ask`             | Ask AI（プロンプトのコピーと各 AI へのリンク）                            | —                     |
-| `/llms.txt`        | AI 向け索引（[llmstxt.org](https://llmstxt.org) 形式）                    | —                     |
-| `/llms-full.txt`   | 主要ページの Markdown を 1 ファイルに連結                                 | —                     |
+| URL                | 内容                                                                    | Markdown 版           |
+| ------------------ | ----------------------------------------------------------------------- | --------------------- |
+| `/`                | Home。表紙・Projects・Tools・Systems・Writing の件数と中身を並べた 4 段 | `/profile.md`         |
+| `/projects`        | Projects 一覧（`kind: app`）                                            | —                     |
+| `/projects/<slug>` | Projects 詳細（本文があるものだけ）                                     | `/projects/<slug>.md` |
+| `/tools`           | Tools 一覧（`kind: tool`）                                              | —                     |
+| `/tools/<slug>`    | Tools 詳細（本文があるものだけ）                                        | `/tools/<slug>.md`    |
+| `/systems`         | Systems 一覧                                                            | —                     |
+| `/systems/<slug>`  | Systems 詳細                                                            | `/systems/<slug>.md`  |
+| `/writing`         | Writing（技術記事。連載ごと）                                           | `/writing.md`         |
+| `/ask`             | Ask AI（プロンプトのコピーと各 AI へのリンク）                          | —                     |
+| `/llms.txt`        | AI 向け索引（[llmstxt.org](https://llmstxt.org) 形式）                  | —                     |
+| `/llms-full.txt`   | 主要ページの Markdown を 1 ファイルに連結                               | —                     |
 
 ## 開発
 
@@ -67,16 +67,16 @@ CI と同じ検査をまとめて回す：
 npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run check:home && npm run check:look && npm run check:dist
 ```
 
-| コマンド               | 内容                                                                                                                                                                                                                                                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run format:check` | Prettier（`public-profile/` の Markdown は対象外）                                                                                                                                                                                                                                                             |
-| `npm run lint`         | `public-profile/` の禁止語スキャン                                                                                                                                                                                                                                                                             |
-| `npm run typecheck`    | `astro check`（Astro / TypeScript の型検査）                                                                                                                                                                                                                                                                   |
-| `npm run test`         | Vitest                                                                                                                                                                                                                                                                                                         |
-| `npm run build`        | ビルド。frontmatter が型に合わないとここで失敗する                                                                                                                                                                                                                                                             |
-| `npm run check:home`   | ビルドしたトップに、3 点（何の人か・何を作ったか・どう開発しているか）の節が中身つきで出ているか                                                                                                                                                                                                               |
-| `npm run check:look`   | ビルドしたページが決めた見せ方（SPEC §4）を守っているか：トップの表紙より下は大きな絵が 5 件までと 4 つの入口だけ、一覧は絵・題名・24 字以内の一言だけ、詳細ページは本文を畳んで開いた直後 400 字以内、`/writing` は月と題名だけ、右下の丸い Ask AI ボタンが全ページにある、影とグラデーションを増やしていない |
-| `npm run check:dist`   | ビルド後の `dist/` 全体に、禁止語と前身のサイトのページ・リポジトリへの参照が無いか                                                                                                                                                                                                                            |
+| コマンド               | 内容                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run format:check` | Prettier（`public-profile/` の Markdown は対象外）                                                                                                                                                                                                                                                                                          |
+| `npm run lint`         | `public-profile/` の禁止語スキャン                                                                                                                                                                                                                                                                                                          |
+| `npm run typecheck`    | `astro check`（Astro / TypeScript の型検査）                                                                                                                                                                                                                                                                                                |
+| `npm run test`         | Vitest                                                                                                                                                                                                                                                                                                                                      |
+| `npm run build`        | ビルド。frontmatter が型に合わないとここで失敗する                                                                                                                                                                                                                                                                                          |
+| `npm run check:home`   | ビルドしたトップに、3 点（何の人か・何を作ったか・どう開発しているか）の節が中身つきで出ているか                                                                                                                                                                                                                                            |
+| `npm run check:look`   | ビルドしたページが決めた見せ方（SPEC §4）を守っているか：トップの表紙より下は件数と中身を並べた 4 段だけ（作品は 1 段 10 件・記事は 4 本まで）、一覧は絵・題名・24 字以内の一言だけ、詳細ページは本文を畳んで開いた直後 400 字以内、`/writing` は月と題名だけ、右下の丸い Ask AI ボタンが全ページにある、影とグラデーションを増やしていない |
+| `npm run check:dist`   | ビルド後の `dist/` 全体に、禁止語と前身のサイトのページ・リポジトリへの参照が無いか                                                                                                                                                                                                                                                         |
 
 手で回す検算（外部に問い合わせるので CI には入れない。月 1 回ほど）：
 
@@ -107,7 +107,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 
 - **プロジェクトを足す**：`public-profile/projects/<slug>.md` を作る。frontmatter の項目は `src/content.config.ts` を参照。
   `kind: tool` にすると Projects ではなく Tools に出る（プラグイン・テンプレートなど、開発に入れて使う部品。省略すると `app`）。
-  `featured: true` で主要プロジェクト（トップに大きな絵で出るのは `order` の順に 5 件まで）、`false` で 「そのほか・実験」（Tools では使わない）。本文が空なら詳細ページは作られない（一覧だけに出る）。
+  `featured: true` で主要プロジェクト（トップの Projects の段で先に並ぶ）、`false` で 「そのほか・実験」（Tools では使わない）。本文が空なら詳細ページは作られない（一覧だけに出る）。
   `vibeCoding: true` はコードを AI が書いた作品に付ける（詳細ページ・Markdown 版・llms.txt に備考が出る）。
   `visibility: private` の作品は `repo` を書いても、サイトにはリポジトリへのリンクを出さない（開くと 404 になるため）
 - **仕組みを足す**：`public-profile/systems/<slug>.md` を作る。`order` で並び順
@@ -117,7 +117,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 - **詳細ページの本文が長いとき**（本文 400 字超）：frontmatter に `highlights`（要点。3 行まで）を足す。書き忘れると `npm run test` が落ちる
 - **記事を足す**：`public-profile/articles.json` に 1 要素足す。`series` で連載ごとにまとまる
 - **トップの文章を直す**：`profile.md` の frontmatter の `links` だけがトップ（ページの終わりのリンク）に出る。画面に出るのはアイコンと名前だけで、`note` は Markdown 版と llms.txt に出る。本文は Markdown 版と `/llms-full.txt` に出る。
-  サイトの名前と持ち主は `src/site.ts` の `SITE`、最後の 4 つの入口の 1 行は同じファイルの `SECTIONS` の `lead`（24 字以内）
+  サイトの名前と持ち主は `src/site.ts` の `SITE`、トップの各段の 1 行は同じファイルの `SECTIONS` の `lead`（24 字以内）
 
 ### 文面の書き方
 

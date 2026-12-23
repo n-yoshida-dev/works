@@ -1,6 +1,6 @@
 ---
-// トップ（SPEC.md §4）。先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、その下は主なプロジェクトを 1 件ずつ大きな絵で見せる。
-// 全部の一覧は各ページ（/projects など）に任せ、最後の 4 つの入口から送る。作品が増えてもトップを長くしないため（2026-12-23。logs/decisions.md）。
+// トップ（SPEC.md §4）。先頭は画面 1 つ分の表紙（サイトの名前・持ち主・目次）で、その下は Projects・Tools・Systems・Writing を 1 段ずつ、
+// 左に件数、右に中身を小さく並べる。作った物の数と種類が一目で分かるようにするため（2026-12-23。logs/decisions.md）。
 // 表紙はユーザーが選んだ形なので変えない（2026-10-05 の見本 A。2026-10-23 に名前を「works」にし、一言を外した）。
 // 文章は短い一言だけを出し、profile.md の本文は Markdown 版（/profile.md）に任せる。
 import Base from '../layouts/Base.astro';
@@ -13,43 +13,56 @@ import {
   getTools,
   getSystems,
   getArticles,
-  projectPath,
-  hasDetail,
-  publicRepoUrl,
+  projectHref,
+  type Project,
 } from '../lib/content';
 import { SITE, SECTIONS, sectionPagePath } from '../site';
 
+/** 1 段に並べる数の上限。増えてもトップを長くしないため（scripts/check-look.mjs と同じ。残りは一覧ページで見せる） */
+const MAX_ITEMS = 10;
+const MAX_ARTICLES = 4;
+
 const profile = await getPage('profile');
-// 大きな絵で見せるのは 5 件まで。総数は切る前の件数で数える
-const allFeatured = await getFeaturedProjects();
-const featured = allFeatured.slice(0, 5);
-const projectCount = allFeatured.length + (await getOtherProjects()).length;
-
-/** 表紙の目次と最後の入口に出す件数（節の id → 件数と単位）。PC の目次では 1 件 1 マスの小さな図も並べる */
-const counts: Partial<Record<string, { n: number; unit: string }>> = {
-  projects: { n: projectCount, unit: '件' },
-  tools: { n: (await getTools()).length, unit: '件' },
-  systems: { n: (await getSystems()).length, unit: '件' },
-  writing: { n: (await getArticles()).length, unit: '本' },
-};
-
-const articles = await getArticles();
-const V = process.env.V;
-const others = await getOtherProjects();
+// 主なプロジェクトを先に、そのほか・実験を後に並べる
+const projects = [...(await getFeaturedProjects()), ...(await getOtherProjects())];
 const tools = await getTools();
 const systems = await getSystems();
-const toItem = (p: any, base?: string) => ({ id: p.id, title: p.data.title, short: p.data.short, href: base ? `${base}/${p.id}` : hasDetail(p) ? projectPath(p.id, p.data) : (p.data.site ?? publicRepoUrl(p.data)) });
-const G = {
-  projects: [...allFeatured, ...others].map((p) => toItem(p)),
-  tools: tools.map((p) => toItem(p)),
-  systems: systems.map((s) => toItem(s, '/systems')),
-} as Record<string, any[]>;
-const all = [...G.projects!, ...G.tools!, ...G.systems!];
-const main5 = G.projects!.slice(0, 5);
-const rest = all.filter((x) => !main5.includes(x));
+const articles = await getArticles();
+
+/** 表紙の目次と各段に出す件数（節の id → 件数と単位）。PC の目次では 1 件 1 マスの小さな図も並べる */
+const counts: Partial<Record<string, { n: number; unit: string }>> = {
+  projects: { n: projects.length, unit: '件' },
+  tools: { n: tools.length, unit: '件' },
+  systems: { n: systems.length, unit: '件' },
+  writing: { n: articles.length, unit: '本' },
+};
 
 /** 表紙の目次に並べる節。表紙そのものである About を除く */
 const coverSections = SECTIONS.filter((s) => s.id !== 'about');
+
+/** 絵で並べる中身（節の id → 作品・仕組み）。Writing は絵を持たないので、最新の記事の題名を並べる */
+const projectItem = (p: Project) => ({
+  id: p.id,
+  title: p.data.title,
+  short: p.data.short,
+  href: projectHref(p),
+});
+const itemsOf: Partial<
+  Record<string, { id: string; title: string; short: string; href?: string }[]>
+> = {
+  projects: projects.map(projectItem),
+  tools: tools.map(projectItem),
+  systems: systems.map((s) => ({
+    id: s.id,
+    title: s.data.title,
+    short: s.data.short,
+    href: `/systems/${s.id}`,
+  })),
+};
+const shelves = SECTIONS.filter((s) => s.lead).map((section) => ({
+  section,
+  items: itemsOf[section.id],
+}));
 ---
 
 <Base description={profile.data.description} markdownHref="/profile.md">
@@ -90,51 +103,45 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
         </ol>
       </nav>
     </div>
-    <a class="cover-down" href="#projects" aria-label="表紙の下（主なプロジェクト）へ移動">
+    <a class="cover-down" href="#projects" aria-label="表紙の下（作ったものの一覧）へ移動">
       ↓
     </a>
   </div>
 
-  {V === 'A' && (
-    <section id="projects" class="va">
-      {['projects', 'tools', 'systems'].map((k) => (
-        <div class="va-g">
-          <h2><a href={'/' + k}>{SECTIONS.find((s) => s.id === k)!.label} <span>{G[k]!.length}</span></a></h2>
-          <ul class="tiles">{G[k]!.map((x) => <li class="tile"><Figure id={x.id} /><h3><a href={x.href}>{x.title}</a></h3><p>{x.short}</p></li>)}</ul>
-        </div>
-      ))}
-      <div class="va-g"><h2><a href="/writing">Writing <span>{counts.writing!.n}</span></a></h2></div>
-    </section>
-  )}
-  {V === 'B' && (
-    <section id="projects" class="vb">
-      {coverSections.filter((s) => s.lead).map((s) => (
-        <div class="shelf">
-          <a class="shelf-head" href={sectionPagePath(s)}>
-            <span class="door-count">{counts[s.id]?.n}</span>
-            <span class="door-name">{s.label}<span aria-hidden="true">→</span></span>
-            <span class="door-lead">{s.lead}</span>
+  {/* 1 段が 1 つの節。左に件数と名前、右にその中身 */}
+  {shelves.map(({ section: s, items }) => (
+    <section id={s.id} class="shelf" aria-labelledby={`${s.id}-heading`}>
+      <div class="shelf-head">
+        <span class="shelf-count">{counts[s.id]?.n}</span>
+        <h2 id={`${s.id}-heading`}>
+          <a href={sectionPagePath(s)}>
+            {s.label}
+            <span aria-hidden="true">→</span>
           </a>
-          {G[s.id] ? (
-            <ul class="minis">{G[s.id]!.map((x) => <li class="tile"><Figure id={x.id} /><h3><a href={x.href}>{x.title}</a></h3><p>{x.short}</p></li>)}</ul>
-          ) : (
-            <ul class="arts">{articles.slice(0, 4).map((x) => <li><a href={x.data.url}>{x.data.title}</a></li>)}</ul>
-          )}
-        </div>
-      ))}
+        </h2>
+        <p class="shelf-lead">{s.lead}</p>
+      </div>
+      {items ? (
+        <ul class="shelf-items">
+          {items.slice(0, MAX_ITEMS).map((x) => (
+            <li class="shelf-item">
+              <Figure id={x.id} />
+              <h3>{x.href ? <a href={x.href}>{x.title}</a> : x.title}</h3>
+              <p>{x.short}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul class="shelf-articles">
+          {articles.slice(0, MAX_ARTICLES).map((a) => (
+            <li>
+              <a href={a.data.url}>{a.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
-  )}
-  {V === 'C' && (
-    <section id="projects" class="vc">
-      <ul class="mids">
-        {main5.map((x) => <li class="tile"><Figure id={x.id} /><h3><a href={x.href}>{x.title}</a></h3><p>{x.short}</p></li>)}
-        <li class="tile more-tile"><div class="mosaic">{rest.slice(0, 12).map((x) => <Figure id={x.id} />)}</div><h3><a href="/projects">ほかに {rest.length} 件 →</a></h3><p>Projects・Tools・Systems</p></li>
-      </ul>
-      <ul class="doors">
-        {coverSections.map((s) => s.lead && (<li class="door"><a href={sectionPagePath(s)}><span class="door-count">{counts[s.id]?.n}</span><span class="door-name">{s.label}<span>→</span></span><span class="door-lead">{s.lead}</span></a></li>))}
-      </ul>
-    </section>
-  )}
+  ))}
 
   {profile.data.links && (
     <ul class="link-cards" aria-label="外部のページ">

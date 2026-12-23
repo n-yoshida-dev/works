@@ -72,6 +72,23 @@ describe('詳細ページと /ask', () => {
     const folded = detail('短い', `<details class="more"><summary>詳しく読む</summary>${HEAD}`, '');
     expect(checkPage('tools/a.html', folded).join()).toContain('題名の下に要約が無い');
   });
+  it('絵の代わりの画面の写真は、説明と注があれば合格', () => {
+    const withScreen = (img, note = '架空の見本') =>
+      checkPage(
+        'projects/a.html',
+        detail(
+          '短い',
+          undefined,
+          HEAD.replace(
+            FIG,
+            `<figure class="detail-screen">${img}<figcaption>${note}</figcaption></figure>`,
+          ),
+        ),
+      ).join();
+    expect(withScreen('<img src="/screens/a.png" alt="画面">')).toBe('');
+    expect(withScreen('<img src="/screens/a.png" alt="">')).toContain('絵が無い');
+    expect(withScreen('<img src="/screens/a.png" alt="画面">', '')).toContain('絵が無い');
+  });
   it('/ask の文が長いと指摘し、ボタンが無いことは指摘しない', () => {
     expect(checkPage('ask.html', '<main><p>短い</p></main>')).toEqual([]);
     expect(checkPage('ask.html', `<main><p>${'あ'.repeat(151)}</p></main>`)).toHaveLength(1);

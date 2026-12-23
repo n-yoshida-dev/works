@@ -16,6 +16,17 @@ async function readSystemsRefs(file) {
 }
 
 describe('public-profile の参照整合', () => {
+  it('screen の写真のファイルがある', async () => {
+    const dir = path.join(root, 'projects');
+    for (const f of (await readdir(dir)).filter((f) => f.endsWith('.md'))) {
+      const src = (await readFile(path.join(dir, f), 'utf8')).match(
+        /^ {2}src: (\/screens\/.+)$/m,
+      )?.[1];
+      if (src)
+        await expect(readFile(path.join(root, '..', 'public', src)), f).resolves.toBeTruthy();
+    }
+  });
+
   it('projects の systems: は実在する systems を指す', async () => {
     const systems = (await readdir(path.join(root, 'systems')))
       .filter((f) => f.endsWith('.md'))

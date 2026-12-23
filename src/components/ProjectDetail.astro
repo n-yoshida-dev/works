@@ -64,7 +64,14 @@ const systems = (await getSystems()).filter((s) => d.systems.includes(s.id));
     ))}
   </p>
   <div class="detail-fig">
-    <Figure id={project.id} />
+    {d.screen ? (
+      <figure class="detail-screen">
+        <img src={d.screen.src} alt={d.screen.alt} loading="lazy" />
+        <figcaption>{d.screen.note}</figcaption>
+      </figure>
+    ) : (
+      <Figure id={project.id} />
+    )}
   </div>
   {d.roles && (
     <dl class="detail-roles">

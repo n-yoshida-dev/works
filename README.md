@@ -117,6 +117,9 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 - **トップと一覧ページの絵**：`src/lib/figures.ts` に、slug を名前にした線の絵を足す（作品か仕組みを足すときだけ。無いと `npm run test` が落ちる）
 - **詳細ページの文字の量**：開いた直後に見える文字は 400 字まで（超えると `npm run check:look` が落ちる）。落ちたら上限を上げずに、`highlights` を短くするか本文へ移す
 - **詳細ページの要約と要点**：`summary`（1〜2 文）は題名のすぐ下、`highlights`（3 行まで）は絵の下に出る。どちらもどの作品・仕組みにも書く（無いと `npm run build` が落ちる）
+- **判断と失敗を先に見せる**：`highlights` には、機能の説明より、判断したこと・失敗して直したことを優先して書く。頭に「判断：」「失敗：」を付け、詳しい経緯は本文に書く
+- **画面の写真**：`screen`（`src`・`alt`・`note`）を書くと、詳細ページで線の絵の代わりに出る。写真は `public/screens/` に置く。
+  架空のデータの画面だけを使う。自分の理解度・資格・金額・家族の写真が写る画面は使わない。`note` に架空のデータだと書く
 - **記事を足す**：`public-profile/articles.json` に 1 要素足す。`series` で連載ごとにまとまる
 - **トップの文章を直す**：`profile.md` の frontmatter の `links` だけがトップ（ページの終わりのリンク）に出る。画面に出るのはアイコンと名前だけで、`note` は Markdown 版と llms.txt に出る。本文は Markdown 版と `/llms-full.txt` に出る。
   サイトの名前と持ち主は `src/site.ts` の `SITE`、トップの各段の 1 行は同じファイルの `SECTIONS` の `lead`（24 字以内）

@@ -1442,6 +1442,23 @@ h1 + .lead {
   padding: 1.3rem;
 }
 
+/* 詳細ページの実際の画面。絵の面と同じ角にし、地色との境目が分かるように線で囲む */
+.detail-screen {
+  margin: 0;
+}
+.detail-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.detail-screen figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
 /* 記事の一覧。左に公開した月、右に題名 */
 .article-list {
   list-style: none;

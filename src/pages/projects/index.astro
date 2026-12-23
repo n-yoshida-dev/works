@@ -1,5 +1,5 @@
 ---
-// Projects 一覧。主要プロジェクトと、その他・実験を分ける。
+// Projects 一覧。主要プロジェクトは絵のタイル、その他・実験は 1 行 1 件にして、見てほしい順を形で示す。
 import Base from '../../layouts/Base.astro';
 import IndexItem from '../../components/IndexItem.astro';
 import { getFeaturedProjects, getOtherProjects } from '../../lib/content';
@@ -21,7 +21,7 @@ const others = await getOtherProjects();
   </ul>
 
   <h2>そのほか・実験</h2>
-  <ul class="index-grid">
+  <ul class="index-rows">
     {others.map((p) => (
       <IndexItem project={p} />
     ))}

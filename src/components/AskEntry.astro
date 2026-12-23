@@ -20,8 +20,18 @@ const menuId = `ask-menu-${variant}`;
     type="button"
     class:list={['ask-trigger', variant === 'fab' ? 'ask-fab' : 'button button-primary']}
     popovertarget={menuId}
+    aria-label={variant === 'fab' ? ASK_BUTTON_LABEL : undefined}
   >
-    {ASK_BUTTON_LABEL}
+    {variant === 'fab' ? (
+      <>
+        {/* 丸の中は短い言葉を 2 行で出し、全文は aria-label で読み上げに渡す */}
+        Ask
+        <br />
+        AI
+      </>
+    ) : (
+      ASK_BUTTON_LABEL
+    )}
   </button>
   <div id={menuId} class="ask-menu" popover>
     <ul class="ask-menu-panel">

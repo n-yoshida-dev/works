@@ -10,18 +10,19 @@
 
 | コレクション | 場所 | 主な項目 | 用途 |
 |---|---|---|---|
-| `projects` | `projects/*.md` | title / kind（app・tool）/ tagline / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
-| `systems` | `systems/*.md` | title / tagline / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
+| `projects` | `projects/*.md` | title / kind（app・tool）/ tagline / short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
+| `systems` | `systems/*.md` | title / tagline / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
 | `pages` | `profile.md` だけ | title / description / updated / links | トップの外部リンクのカードと、Markdown 版の本文 |
 | `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary | Writing。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（トップの図と同じ。2026-12-22） |
 
-- `tagline` は一覧のカードに出す一文。句点なし・60 字以内（スキーマで確認）。`summary`（1〜2 文）は詳細ページの冒頭・Markdown 版・`llms.txt` に出し、カードには出さない。
-  カードのために summary を削ると AI 向けの情報が減るので、項目を分けている
+- `short` は一覧ページと詳細ページの題名の下に出す短い一言。句点なし・24 字以内（スキーマで確認。2026-12-23）
+- `tagline` はトップの一覧に出す一文。句点なし・60 字以内（スキーマで確認）。`summary`（1〜2 文）は詳細ページの「詳しく読む」の先頭・Markdown 版・`llms.txt` に出し、一覧には出さない。
+  一覧のために summary を削ると AI 向けの情報が減るので、項目を分けている
 - `highlights` は詳細ページの要点。3 行まで。本文に書いた事実だけから作る。本文が 400 字を超えるエントリは必須（テストで確認）
 - `featured: false` の作品は一覧の「そのほか・実験」にまとめる
-- `vibeCoding: true` はコードを AI が書いた作品。カード・詳細ページ・Markdown 版・`llms.txt` に同じ備考を 1 行出す
+- `vibeCoding: true` はコードを AI が書いた作品。トップの一覧・詳細ページ・Markdown 版・`llms.txt` に同じ備考を 1 行出す（一覧ページには出さない。2026-12-23）
 - `visibility: private` の作品は存在と目的だけを書き、`repo` を書いてもリポジトリへのリンクを出さない（開くと 404 になるため。`src/lib/project-summary.ts` の `publicRepoUrl`）
-- `site` は作品の公開サイト。カード・詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
+- `site` は作品の公開サイト。トップの一覧・詳細ページ・Markdown 版・`llms.txt` にリンクを出す。本文が空の作品は詳細ページを作らない（一覧だけに出る）
 - `projects.systems` は `systems` の slug を指し、壊れていないことをテストで確かめる。`systems.components` は Projects の slug か外部の名前（外部の名前も入るので検査しない）
 - `updated`（`profile.md`）は最終確認日。YAML の日付は Date として読まれるので、型で `YYYY-MM-DD` の文字列にそろえる
 - `profile.md` の型には `tagline`・`highlights` の項目が残っているが、書かない（表紙に一言と要点を置かない。`logs/decisions.md` 2026-10-22・23）
@@ -79,12 +80,14 @@
   - Tools・Systems：全件
   - Writing：連載 × 公開月の図（■ 1 つが記事 1 本で、公開した月の列に置く。ビルド時に `articles.json` から作る。連載名は /writing のその連載へのリンク）と、いちばん新しい記事 1 本。説明の文に本数・連載の数は入れない
   - Ask AI：説明の一文と入口のボタン（§3）、`llms.txt` へのリンクと「AI 向けの要約」の説明。最後に `profile.md` の最終確認日
-- **画面の幅で段階的に構成を変える**：100rem（1600px）以上はトップだけ本文を広げる。64rem 未満は上部の目次、40rem 未満はカードと一覧の行を 1 列に積む。
+- **画面の幅で段階的に構成を変える**：100rem（1600px）以上はトップだけ本文を広げる。64rem 未満は上部の目次、40rem 未満はトップの一覧の行を 1 列に積む（一覧ページは 2 列のまま）。
   トップ以外のページは本文の幅を広げない（長い文が読みにくくなるため）
 - **トップの Projects・Tools・Systems は箱にせず、線で区切った一覧**にする（1 行 1 件。PC は左に題名と期間・バッジ、右に一文・備考・リンク。2026-11-10）。外部リンクも同じく線で囲む。
-  箱（カード）は一覧ページ（`/projects`・`/tools`・`/systems`）だけで使う
-- **一覧ページの 1 件は薄枠のカード**：作品・ツールは期間と状態、題名、一文（`tagline`）、AI が書いた作品は備考を 1 行、下端にリンクを定位置に置く。技術タグは `stack` の先頭 5 個まで（全部は詳細ページで見せる。2026-12-22）。仕組みは題名と一文だけ（構成要素のタグは一覧ページでだけ出す）
-- **詳細ページ**は題名・`summary`・リンク・技術を出し、`highlights` があれば要点を先に出して本文を「詳しく読む」（`<details>`）に畳む。無ければ本文をそのまま出す。
+  一覧ページは絵を主役にした別の形にする（次の項）
+- **一覧ページ（`/projects`・`/tools`・`/systems`）の 1 件は、線の絵・題名・短い一言（`short`）だけ**。枠で囲まず 2 列に並べ、件数が奇数なら先頭を 2 列分の幅にする。ページの説明文・技術・期間・備考・リンクは置かず、詳細ページに任せる。
+  状態は、ふつう（公開・進行中）と違うときだけ絵の右上に出す。絵の形は `src/lib/figures.ts`（全件にあることをテストで確かめる）。画面の写真は、理解度や金額が写り、更新のたびに古くなるので使わない（2026-12-23）
+- **`/writing`** は見出しに本数を添え、連載ごとに「公開した月・題名」を並べる。**`/ask`** は一文とボタンを先に出し、プロンプトの全文・AI が読むもの・答えの確かめ方は畳む（2026-12-23）
+- **詳細ページ**は題名・`short`・リンク（仕組みは絵）を出し、`highlights` があれば要点を続ける。`summary`・技術・本文は「詳しく読む」（`<details>`）に畳む（2026-12-23）。
   開いた直後に見える文字は 800 字以下。関連する仕組み・作品は題名だけ
 - **HTML は人間向けに短く、Markdown 版・`llms.txt` は AI 向けに詳しく**。Markdown 版には本文の全文を出す。同じ文章を両方に同じ量で出さない
 - **右下の Ask AI ボタン**は `/ask` 以外の全ページに置く（トップでは表紙の上に出さず、本文と一緒に下から入ってくる）。トップの Ask AI 節も残す。

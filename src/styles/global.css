@@ -1388,7 +1388,8 @@ h1 .badge {
 }
 
 /*
-  一覧ページ（/projects・/tools・/systems）。図・題名・短い一言だけを並べ、文は詳細ページに任せる。PC は図を上に置いたカード、狭い画面は図を左に置いた一覧
+  一覧ページ（/projects・/tools・/systems）。絵・題名・短い一言だけを並べ、文は詳細ページに任せる。
+  1 件を枠で囲まず、絵の面だけに薄い地色を付ける（2026-12-23 ユーザーが 3 案から選択。logs/decisions.md）。どの幅でも 2 列
 */
 .index-grid {
   list-style: none;
@@ -1396,22 +1397,23 @@ h1 .badge {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 2.2rem 1.5rem;
 }
 .index-item {
   position: relative;
   margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
 }
-.index-item .fig {
+/* 件数が奇数のときは、先頭の 1 件を 2 列分の幅にして、最後に空きを作らない */
+.index-item:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.fig {
   display: block;
   width: 100%;
-  height: 8.5rem;
-  padding: 1.1rem;
+  height: 12.5rem;
+  padding: 1.8rem;
   background: var(--bg-subtle);
-  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
 }
 .fig path {
   fill: none;
@@ -1426,8 +1428,11 @@ h1 .badge {
 .fig .fig-dash {
   stroke-dasharray: 3 3;
 }
+.fig .fig-solid {
+  fill: var(--bg-subtle);
+}
 .index-text {
-  padding: 0.8rem 1rem 0.9rem;
+  padding-top: 0.7rem;
 }
 .index-text h3 {
   margin: 0;
@@ -1441,74 +1446,56 @@ h1 .badge {
 }
 .index-state {
   position: absolute;
-  top: 0.5rem;
-  right: 0.75rem;
+  top: 0.6rem;
+  right: 0.8rem;
   display: flex;
   gap: 0.6rem;
   margin: 0;
   font-size: 0.8rem;
   color: var(--fg-muted);
 }
-/* 件数が奇数のときは、先頭の 1 件を 2 列分の幅にして、最後に空きを作らない */
-@media (min-width: 40.01rem) {
-  .index-item:first-child:nth-last-child(odd) {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-  }
-  .index-item:first-child:nth-last-child(odd) .fig {
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
-  .index-item:first-child:nth-last-child(odd) .index-text {
-    padding-left: 1.5rem;
-  }
-}
-/* 題名のリンクの押せる範囲を 1 件の全体に広げる */
+/* 題名のリンクの押せる範囲を、絵を含む 1 件の全体に広げる */
 .index-item h3 a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 @media (hover: hover) {
-  .index-item:has(a:hover) {
-    border-color: var(--fg-muted);
+  .index-item:has(a:hover) .fig path {
+    stroke: var(--fg);
+  }
+  .index-item:has(a:hover) .fig .fig-fill {
+    fill: var(--fg);
   }
 }
 @media (max-width: 40rem) {
   .index-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .index-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.8rem 0;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
+    gap: 1.6rem 0.9rem;
   }
   .index-item .fig {
-    flex: none;
-    width: 6rem;
-    height: 4.2rem;
-    padding: 0.4rem;
-    border: 0;
-    border-radius: 6px;
+    height: 7.2rem;
+    padding: 1.2rem 1rem 0.8rem;
   }
-  .index-text {
-    padding: 0;
+  .index-item:first-child:nth-last-child(odd) .fig {
+    height: 10rem;
+  }
+  .index-text h3 {
+    font-size: 1rem;
+  }
+  .index-text p {
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
   .index-state {
-    position: static;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
-    margin-left: auto;
-    flex: none;
+    top: 0.3rem;
+    right: 0.5rem;
+    font-size: 0.7rem;
   }
+}
+/* 仕組みの詳細ページの絵 */
+.detail-fig .fig {
+  height: 8.5rem;
+  padding: 1.3rem;
 }
 
 /* 記事の一覧。左に公開した月、右に題名 */
@@ -1525,18 +1512,4 @@ h1 .badge {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--fg-muted);
-}
-
-.fig .fig-solid {
-  fill: var(--bg-subtle);
-}
-/* 仕組みの詳細ページの絵 */
-.detail-fig .fig {
-  display: block;
-  width: 100%;
-  height: 8.5rem;
-  padding: 1.5rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }

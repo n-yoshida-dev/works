@@ -29,15 +29,22 @@ highlights:
 
 ## 現在の実装範囲（2026-10-18 時点。そのあと一時停止中）
 
-| できていること | まだのもの |
-|---|---|
-| ログイン（DB の users と BCrypt で照合）→ JWT 発行 | 申請の submit / 承認 / 差し戻しの状態遷移（submit の実装前の判断は ADR-037〜040） |
-| JWT の検証（Spring Security の OAuth2 Resource Server、署名・issuer・期限）と保護 API | アプリ層での権限チェック（スキーマと設計は済み） |
-| tenant の選択（所属確認 → `current_tenant_id` claim 入りの JWT 再発行） | 最小の画面より先のフロントエンド |
-| 所属 tenant 一覧、申請の下書き作成 API | デプロイ（AWS を想定） |
-| 例外ハンドラによる HTTP ステータスの一元管理、ログ出力 | |
-| 単体テスト（Mockito）、DB を伴うテスト（Testcontainers）、CI | |
-| ログイン → tenant 選択 → 下書き作成の最小の画面 3 つ（`web/`） | |
+**できていること**
+
+- ログイン（DB の users と BCrypt で照合）→ JWT 発行
+- JWT の検証（Spring Security の OAuth2 Resource Server、署名・issuer・期限）と保護 API
+- tenant の選択（所属確認 → `current_tenant_id` claim 入りの JWT 再発行）
+- 所属 tenant 一覧、申請の下書き作成 API
+- 例外ハンドラによる HTTP ステータスの一元管理、ログ出力
+- 単体テスト（Mockito）、DB を伴うテスト（Testcontainers）、CI
+- ログイン → tenant 選択 → 下書き作成の最小の画面 3 つ（`web/`）
+
+**まだのもの**
+
+- 申請の submit / 承認 / 差し戻しの状態遷移（submit の実装前の判断は ADR-037〜040）
+- アプリ層での権限チェック（スキーマと設計は済み）
+- 最小の画面より先のフロントエンド
+- デプロイ（AWS を想定）
 
 正確な現状は [リポジトリ](https://github.com/n-yoshida-dev/orgflow) の README と `docs/` を見てください。
 

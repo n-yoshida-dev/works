@@ -23,5 +23,7 @@ export default defineConfig({
     // /projects/orgflow のような拡張子なしの URL にする（Vercel の cleanUrls と揃える）
     format: 'file',
   },
+  // 本文のコード枠はほとんどが流れの図。色付けを使うと、明るい画面でも黒い枠になるので使わず、global.css の pre の色で出す
+  markdown: { syntaxHighlight: false },
   integrations: [sitemap()],
 });

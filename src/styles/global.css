@@ -966,6 +966,32 @@ h1 + .lead {
   max-width: 100%;
   height: auto;
 }
+/* 表の中では英単語を途中で切らない（狭い画面で「sessio／n-briefi／ng」のように折れていた）。入りきらない表は、表だけを横に動かす */
+.prose th,
+.prose td {
+  overflow-wrap: normal;
+}
+@media (max-width: 40rem) {
+  /* 流れの図は右が切れると読めないので、狭い画面では折り返す */
+  .prose pre {
+    white-space: pre-wrap;
+    font-size: 0.8rem;
+  }
+  .prose table {
+    font-size: 0.875rem;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.4em 0.5em;
+  }
+  /* 「種別」「フック」のような短い語を、1〜2 字で折り返さない */
+  .prose th {
+    white-space: nowrap;
+  }
+  .prose td:first-child {
+    word-break: keep-all;
+  }
+}
 
 /* フロー図（テキストの矢印列） */
 .flow {

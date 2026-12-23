@@ -44,9 +44,18 @@ describe('詳細ページと /ask', () => {
   it('本文が最初から開いている・畳まれていないと指摘する', () => {
     const open = detail('短い', '<details class="more" open><summary>詳しく読む</summary>');
     expect(checkPage('systems/a.html', open).join()).toContain('開いた直後');
+    const shortOpen = `<main><details class="more" open>短い本文</details></main>${FAB}`;
+    expect(checkPage('tools/a.html', shortOpen)).toEqual([
+      'tools/a.html：本文が最初から開いている',
+    ]);
     expect(checkPage('tools/a.html', `<main><p>本文</p></main>${FAB}`).join()).toContain(
       '畳まれて',
     );
+  });
+  it('畳んだ所の見出し（詳しく読む）は見えている文字に数える', () => {
+    // 題名 1 字 + 本文 394 字 + 見出し 5 字 = 400 字
+    expect(checkPage('projects/a.html', detail('あ'.repeat(394)))).toEqual([]);
+    expect(checkPage('projects/a.html', detail('あ'.repeat(395)))).toHaveLength(1);
   });
   it('/ask の文が長いと指摘し、ボタンが無いことは指摘しない', () => {
     expect(checkPage('ask.html', '<main><p>短い</p></main>')).toEqual([]);

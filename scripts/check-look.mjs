@@ -6,7 +6,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** 開いた直後に見える文字数の上限（空白を除く）。2026-12-23 の最大は、詳細ページ 357 字・/ask 92 字 */
+/** 開いた直後に見える文字数の上限（空白を除く）。2026-12-23 の最大は、詳細ページ 362 字・/ask 114 字 */
 const MAX_DETAIL = 400;
 const MAX_ASK = 150;
 /** 一覧の一言の上限。src/content.config.ts の short と同じ */
@@ -24,11 +24,14 @@ const lengthOf = (text) => [...text.replace(/\s/g, '')].length;
 const mainOf = (page) => page.match(/<main[\s>][\s\S]*?<\/main>/)?.[0] ?? '';
 const matches = (html, re) => [...html.matchAll(re)].map((m) => m[0]);
 
-/** 開いた直後に見える本文。畳んだ中身とスクリプトを除く（最初から開いた details は残る） */
+/** 開いた直後に見える本文。畳んだ中身とスクリプトを除く（畳んだ所の見出しと、最初から開いた details は残る） */
 function visibleOf(page) {
   return mainOf(page)
     .replace(/<(script|style)[\s>][\s\S]*?<\/\1>/g, '')
-    .replace(/<details(?![^>]*\sopen)[^>]*>[\s\S]*?<\/details>/g, '');
+    .replace(
+      /<details(?![^>]*\sopen)[^>]*>([\s\S]*?)<\/details>/g,
+      (_, body) => (body.match(/<summary[\s\S]*?<\/summary>/) ?? [''])[0],
+    );
 }
 
 /** 一覧ページ：1 件は絵・題名・一言・状態だけ。ほかの文は置かない */
@@ -74,6 +77,8 @@ function checkDetail(file, page) {
   const problems = [];
   if (!/<details class="more"/.test(mainOf(page)))
     problems.push('本文が「詳しく読む」に畳まれていない');
+  // 本文が短いと文字数では気付けないので、開いた details そのものを止める
+  if (/<details[^>]*\sopen/.test(mainOf(page))) problems.push('本文が最初から開いている');
   const n = lengthOf(textOf(visibleOf(page)));
   if (n > MAX_DETAIL)
     problems.push(

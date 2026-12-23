@@ -117,7 +117,7 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
   <HomeSection id="projects" note={projectNote}>
     <ul class="card-grid">
       {featured.map((p) => (
-        <ProjectCard project={p} compact />
+        <ProjectCard project={p} />
       ))}
     </ul>
   </HomeSection>
@@ -125,7 +125,7 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
   <HomeSection id="tools" note={`${tools.length} 件`}>
     <ul class="card-grid">
       {tools.map((p) => (
-        <ProjectCard project={p} compact />
+        <ProjectCard project={p} />
       ))}
     </ul>
   </HomeSection>
@@ -133,7 +133,7 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
   <HomeSection id="systems" note={`${systems.length} 件`}>
     <ul class="card-grid">
       {systems.map((s) => (
-        <SystemCard system={s} compact />
+        <SystemCard system={s} />
       ))}
     </ul>
   </HomeSection>

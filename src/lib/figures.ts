@@ -1,8 +1,8 @@
-// 一覧ページ（/projects・/tools）で作品ごとに添える小さな線の図。何をする作品かを、文を読まずに見分けるためのもの。
+// 一覧ページ（/projects・/tools・/systems）と仕組みの詳細ページに添える小さな線の絵。何をする物かを、文を読まずに見分けるためのもの。
 // 表紙の目次の ■ と同じく、線と小さな四角だけで描く。どれも 96×64 の枠に描き、色は持たない（塗りは CSS の .fig）。
-// 画面の写真を使わないのは、作品の画面に理解度や金額などが写り、更新のたびに古くなるため
+// 作品の画面の写真を使わないのは、作品の画面に理解度や金額などが写り、更新のたびに古くなるため
 
-/** 図の部品。line は線だけ、fill は塗り、dash は破線 */
+/** 図の部品。line は線だけ、fill は塗り、dash は破線、solid は地の色で塗って下の線を隠す */
 export interface FigurePart {
   d: string;
   kind: 'line' | 'fill' | 'dash' | 'solid';
@@ -18,7 +18,7 @@ const solid = (d: string): FigurePart => ({ d, kind: 'solid' });
 /** 四角の path */
 const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;
 
-/** 作品の slug → 図。無い作品は図を出さない */
+/** 作品・仕組みの slug → 絵。足し忘れは tests/figures.test.mjs が止める */
 export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
   /** 申請書が承認へ進む */
   orgflow: [
@@ -130,31 +130,4 @@ export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
     line('M69 46a26 24 0 0 1-45-6M23 50l1-10 10 1'),
     fill('M48 26c-3-3-7-3-11-3v17c4 0 8 0 11 3 3-3 7-3 11-3v-17c-4 0-8 0-11 3z'),
   ],
-};
-
-/** 仕組みの場面に並べる絵 1 つ。48×48 の枠に描く */
-const DOC = [line(box(10, 6, 28, 36)), line('M16 15h16M16 23h16M16 31h9')];
-const PERSON = [line('M24 6a8 8 0 1 0 0 16a8 8 0 1 0 0-16z'), line('M8 42v-3a16 12 0 0 1 32 0v3z')];
-const CODE = [line(box(4, 8, 40, 32)), line('M4 16h40M16 23l-5 5 5 5M32 23l5 5-5 5M26 22l-4 12')];
-const CHECK = [line('M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36z'), line('M15 24l7 7 11-13')];
-const CHAT = [line('M5 8h38v26H22l-9 8v-8H5z'), line('M13 17h22M13 25h14')];
-const LENS = [line('M20 6a14 14 0 1 0 0 28a14 14 0 1 0 0-28z'), line('M30 30l12 12')];
-const STAIRS = [fill('M6 42v-9h12v-9h12v-9h12v27z')];
-const SHELF = [
-  line('M4 42h40'),
-  line(box(8, 14, 8, 28)),
-  line(box(16, 8, 10, 34)),
-  line(box(26, 18, 8, 24)),
-  line(box(34, 12, 7, 30)),
-];
-const CALENDAR = [line(box(6, 9, 36, 33)), line('M6 19h36M15 5v8M33 5v8'), fill(box(27, 29, 8, 7))];
-const BOOK = [fill('M24 14c-5-4-11-4-18-4v26c7 0 13 0 18 4 5-4 11-4 18-4v-26c-7 0-13 0-18 4z')];
-const CHATS = [line('M4 5h22v15H14l-5 5v-5H4z'), line('M22 26h22v13h-5v5l-5-5H22z')];
-
-/** 仕組みの slug → 左から右へ並べる絵 */
-export const SCENES: Readonly<Record<string, readonly (readonly FigurePart[])[]>> = {
-  'ai-assisted-development': [DOC, CODE, CHECK, PERSON],
-  'personal-ai-context': [PERSON, DOC, CHATS],
-  'learning-system': [DOC, LENS, STAIRS],
-  'reading-system': [CHAT, SHELF, CALENDAR, BOOK],
 };

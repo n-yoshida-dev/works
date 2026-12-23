@@ -749,18 +749,8 @@ main.container {
 .series-list > li:last-child {
   border-bottom: 1px solid var(--line);
 }
-/*
-  Writing の記事の一覧。日付と掲載先はどの幅でも題名の下の行に置き、記事の間を少し空ける
-  （長い題名の直後に続けると、日付の途中で折れたり「Qiita」や題名の最後の 1 字だけが次の行に落ちたりするため。2026-12-21 の外部のレビュー）
-*/
 .article-list > li + li {
   margin-top: 0.6rem;
-}
-.article-list .meta {
-  display: block;
-}
-.article-list .meta-sep {
-  display: none;
 }
 h2[id^='series-'] {
   scroll-margin-top: 1rem;
@@ -1398,7 +1388,7 @@ h1 .badge {
 }
 
 /*
-  一覧ページ（/projects・/tools）。図・題名・短い一言だけを並べ、文は詳細ページに任せる。PC は図を上に置いたカード、狭い画面は図を左に置いた一覧
+  一覧ページ（/projects・/tools・/systems）。図・題名・短い一言だけを並べ、文は詳細ページに任せる。PC は図を上に置いたカード、狭い画面は図を左に置いた一覧
 */
 .index-grid {
   list-style: none;
@@ -1439,13 +1429,11 @@ h1 .badge {
 .index-text {
   padding: 0.8rem 1rem 0.9rem;
 }
-.index-text h3,
-.system-list h3 {
+.index-text h3 {
   margin: 0;
   font-size: 1.15rem;
 }
-.index-text p,
-.system-list p {
+.index-text p {
   margin: 0.1rem 0 0;
   font-size: 0.95rem;
   color: var(--fg-muted);
@@ -1523,62 +1511,7 @@ h1 .badge {
   }
 }
 
-/* 仕組みの一覧。題名と一言の下に、流れの図を置く */
-.system-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-.system-list > li {
-  margin: 0;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line);
-}
-/* 流れの図。段を枠で囲み、間を矢印でつなぐ。狭い画面でも横に並べ、流れが一目で入るようにする */
-.steps {
-  list-style: none;
-  display: flex;
-  gap: 1.8rem;
-  margin: 0.9rem 0 0;
-  padding: 0;
-}
-.steps > li {
-  position: relative;
-  flex: 1;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  min-height: 3.4rem;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  font-size: 0.95rem;
-  line-height: 1.4;
-  text-align: center;
-  word-break: auto-phrase;
-}
-.steps > li + li::before {
-  content: '→' / '';
-  position: absolute;
-  right: 100%;
-  width: 1.8rem;
-  color: var(--fg-muted);
-}
-@media (max-width: 40rem) {
-  .steps {
-    gap: 1.1rem;
-  }
-  .steps > li {
-    padding: 0.35rem 0.2rem;
-    font-size: 0.8rem;
-  }
-  .steps > li + li::before {
-    width: 1.1rem;
-    font-size: 0.8rem;
-  }
-}
+/* 記事の一覧。左に公開した月、右に題名 */
 .article-list {
   list-style: none;
   padding: 0;
@@ -1597,13 +1530,7 @@ h1 .badge {
 .fig .fig-solid {
   fill: var(--bg-subtle);
 }
-.index-grid.wide {
-  grid-template-columns: minmax(0, 1fr);
-}
-.index-grid.wide .fig {
-  height: 7rem;
-  padding: 1.5rem;
-}
+/* 仕組みの詳細ページの絵 */
 .detail-fig .fig {
   display: block;
   width: 100%;
@@ -1612,24 +1539,4 @@ h1 .badge {
   background: var(--bg-subtle);
   border: 1px solid var(--line);
   border-radius: 8px;
-}
-@media (max-width: 40rem) {
-  .index-grid.wide {
-    gap: 0.9rem;
-  }
-  .index-grid.wide .index-item {
-    display: block;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  .index-grid.wide .fig {
-    width: 100%;
-    height: 5rem;
-    padding: 1.1rem;
-    border-radius: 0;
-  }
-  .index-grid.wide .index-text {
-    padding: 0.7rem 0.9rem;
-  }
 }

@@ -93,8 +93,6 @@ const systems = defineCollection({
     order: z.number().default(100),
     /** この仕組みを構成する repo / サービス。Projects の slug か、外部名 */
     components: z.array(z.string()).default([]),
-    /** 仕組みの流れ。一覧ページと詳細ページで、矢印でつないだ図にする。3〜4 段 */
-    flow: z.array(z.string()).min(3).max(4),
     highlights: detailHighlights,
   }),
 });

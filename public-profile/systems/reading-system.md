@@ -2,7 +2,6 @@
 title: Reading System
 tagline: ChatGPT から登録し、GitHub を正本にして、毎週 AI が次に読む本を選び直す読書の仕組み
 short: 毎週 AI が次に読む本を選び直す
-flow: [ChatGPT で登録, GitHub に保存, 毎週選び直す, 次の 1 冊]
 summary: アプリを作らず、ChatGPT・GitHub・GitHub Pages の組み合わせで成立させた読書の仕組み。ChatGPT のプロジェクトから登録して GitHub を正本に置き、毎週の定期タスクが自分の長期コンテキストも読んで週次レビューを書き、読む順番を決め直す。
 order: 4
 components: [reading-log, ChatGPT Projects, personal-ai-context（非公開・参照のみ）, GitHub Pages]

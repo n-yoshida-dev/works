@@ -1,8 +1,8 @@
 ---
-// Systems 詳細。開いた直後に見えるのは要約・要点・構成要素だけにし、本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
+// Systems 詳細。開いた直後に見えるのは一言・絵・要点だけにし、本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
 import { render, getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SystemFigure from '../../components/SystemFigure.astro';
+import Figure from '../../components/Figure.astro';
 import FoldedBody from '../../components/FoldedBody.astro';
 import { hasDetail, projectPath } from '../../lib/content';
 
@@ -24,7 +24,7 @@ const related = await getCollection('projects', (p) => p.data.systems.includes(s
   <h1>{d.title}</h1>
   <p class="lead">{d.short}</p>
   <div class="detail-fig">
-    <SystemFigure id={system.id} />
+    <Figure id={system.id} />
   </div>
 
   <FoldedBody highlights={d.highlights}>

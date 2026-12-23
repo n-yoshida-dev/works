@@ -14,6 +14,8 @@ import {
   getSystems,
   getArticles,
   projectPath,
+  hasDetail,
+  publicRepoUrl,
 } from '../lib/content';
 import { SITE, SECTIONS, sectionPagePath } from '../site';
 
@@ -30,6 +32,21 @@ const counts: Partial<Record<string, { n: number; unit: string }>> = {
   systems: { n: (await getSystems()).length, unit: '件' },
   writing: { n: (await getArticles()).length, unit: '本' },
 };
+
+const articles = await getArticles();
+const V = process.env.V;
+const others = await getOtherProjects();
+const tools = await getTools();
+const systems = await getSystems();
+const toItem = (p: any, base?: string) => ({ id: p.id, title: p.data.title, short: p.data.short, href: base ? `${base}/${p.id}` : hasDetail(p) ? projectPath(p.id, p.data) : (p.data.site ?? publicRepoUrl(p.data)) });
+const G = {
+  projects: [...allFeatured, ...others].map((p) => toItem(p)),
+  tools: tools.map((p) => toItem(p)),
+  systems: systems.map((s) => toItem(s, '/systems')),
+} as Record<string, any[]>;
+const all = [...G.projects!, ...G.tools!, ...G.systems!];
+const main5 = G.projects!.slice(0, 5);
+const rest = all.filter((x) => !main5.includes(x));
 
 /** 表紙の目次に並べる節。表紙そのものである About を除く */
 const coverSections = SECTIONS.filter((s) => s.id !== 'about');
@@ -78,48 +95,46 @@ const coverSections = SECTIONS.filter((s) => s.id !== 'about');
     </a>
   </div>
 
-  <section id="projects" aria-labelledby="projects-heading">
-    {/* 絵と題名だけで分かるので、見出しは読み上げにだけ渡す */}
-    <h2 id="projects-heading" class="visually-hidden">
-      主なプロジェクト
-    </h2>
-    {featured.map((p) => (
-      <article class="band">
-        <div class="band-text">
-          <h3>
-            <a href={projectPath(p.id, p.data)}>{p.data.title}</a>
-          </h3>
-          <p>
-            {p.data.short}
-            <span class="band-go" aria-hidden="true">
-              →
-            </span>
-          </p>
+  {V === 'A' && (
+    <section id="projects" class="va">
+      {['projects', 'tools', 'systems'].map((k) => (
+        <div class="va-g">
+          <h2><a href={'/' + k}>{SECTIONS.find((s) => s.id === k)!.label} <span>{G[k]!.length}</span></a></h2>
+          <ul class="tiles">{G[k]!.map((x) => <li class="tile"><Figure id={x.id} /><h3><a href={x.href}>{x.title}</a></h3><p>{x.short}</p></li>)}</ul>
         </div>
-        <Figure id={p.id} />
-      </article>
-    ))}
-  </section>
-
-  <nav aria-label="すべての一覧">
-    <ul class="doors">
-      {coverSections.map(
-        (s) =>
-          s.lead && (
-            <li id={s.id === 'projects' ? undefined : s.id} class="door">
-              <a href={sectionPagePath(s)}>
-                <span class="door-count">{counts[s.id]?.n}</span>
-                <span class="door-name">
-                  {s.label}
-                  <span aria-hidden="true">→</span>
-                </span>
-                <span class="door-lead">{s.lead}</span>
-              </a>
-            </li>
-          ),
-      )}
-    </ul>
-  </nav>
+      ))}
+      <div class="va-g"><h2><a href="/writing">Writing <span>{counts.writing!.n}</span></a></h2></div>
+    </section>
+  )}
+  {V === 'B' && (
+    <section id="projects" class="vb">
+      {coverSections.filter((s) => s.lead).map((s) => (
+        <div class="shelf">
+          <a class="shelf-head" href={sectionPagePath(s)}>
+            <span class="door-count">{counts[s.id]?.n}</span>
+            <span class="door-name">{s.label}<span aria-hidden="true">→</span></span>
+            <span class="door-lead">{s.lead}</span>
+          </a>
+          {G[s.id] ? (
+            <ul class="minis">{G[s.id]!.map((x) => <li class="tile"><Figure id={x.id} /><h3><a href={x.href}>{x.title}</a></h3><p>{x.short}</p></li>)}</ul>
+          ) : (
+            <ul class="arts">{articles.slice(0, 4).map((x) => <li><a href={x.data.url}>{x.data.title}</a></li>)}</ul>
+          )}
+        </div>
+      ))}
+    </section>
+  )}
+  {V === 'C' && (
+    <section id="projects" class="vc">
+      <ul class="mids">
+        {main5.map((x) => <li class="tile"><Figure id={x.id} /><h3><a href={x.href}>{x.title}</a></h3><p>{x.short}</p></li>)}
+        <li class="tile more-tile"><div class="mosaic">{rest.slice(0, 12).map((x) => <Figure id={x.id} />)}</div><h3><a href="/projects">ほかに {rest.length} 件 →</a></h3><p>Projects・Tools・Systems</p></li>
+      </ul>
+      <ul class="doors">
+        {coverSections.map((s) => s.lead && (<li class="door"><a href={sectionPagePath(s)}><span class="door-count">{counts[s.id]?.n}</span><span class="door-name">{s.label}<span>→</span></span><span class="door-lead">{s.lead}</span></a></li>))}
+      </ul>
+    </section>
+  )}
 
   {profile.data.links && (
     <ul class="link-cards" aria-label="外部のページ">

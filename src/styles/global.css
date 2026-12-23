@@ -1411,3 +1411,47 @@ h1 .badge {
   font-size: 0.8rem;
   color: var(--fg-muted);
 }
+
+/* 案の比較 */
+.tile{position:relative;margin:0;list-style:none}
+.tile h3{margin:.55rem 0 0;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.tile h3 a{color:var(--fg)}
+.tile h3 a::after{content:'';position:absolute;inset:0}
+.tile p{margin:.1rem 0 0;font-size:.85rem;color:var(--fg-muted);word-break:auto-phrase;line-height:1.5}
+.tile .fig{height:8.5rem;padding:1.3rem}
+.tile .fig path{stroke:var(--fg)}
+.tile .fig .fig-fill{fill:var(--fg)}
+.tiles,.minis,.mids,.arts{margin:0;padding:0;list-style:none;display:grid}
+.va-g{padding:2.4rem 0;border-bottom:1px solid var(--line)}
+.va h2{margin:0 0 1.2rem;border:0;padding:0;font-size:1.7rem;letter-spacing:-.02em}
+.va-g:last-child h2{margin:0}
+.va h2 a{color:var(--fg)}
+.va h2 span{color:var(--fg-muted);font-weight:400;margin-left:.3rem}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .9rem}
+.shelf{padding:2rem 0;border-bottom:1px solid var(--line);display:grid;gap:1.4rem}
+.shelf-head{color:var(--fg)}
+.minis{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem .8rem}
+.minis .fig{height:5rem;padding:.8rem}
+.minis h3{font-size:.8rem;font-weight:600}
+.arts li{margin:0;border-top:1px solid var(--line)}
+.arts li:first-child{border:0}
+.arts a{display:block;padding:.7rem 0;color:var(--fg);font-size:.95rem}
+.mids{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem .9rem;padding:2rem 0;border-bottom:1px solid var(--line)}
+.mids .fig{height:7.2rem;padding:1rem}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);height:7.2rem;gap:.25rem;background:var(--bg-subtle);border-radius:8px;padding:.6rem;align-content:center}
+.mosaic .fig{height:1.7rem;padding:0;background:none}
+@media(min-width:40.01rem){
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.4rem}
+.mids{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 1.6rem;padding:3.5rem 0}
+.mids .fig{height:12.5rem;padding:1.9rem}
+.mids h3{font-size:1.3rem}.mids p{font-size:.95rem}
+.mosaic{height:12.5rem;padding:1.2rem}.mosaic .fig{height:3rem}
+.shelf{grid-template-columns:14rem minmax(0,1fr);gap:3.5rem;padding:2.8rem 0}
+.minis{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem 1.2rem}
+.minis .fig{height:6.2rem;padding:1rem}
+.minis h3{font-size:.9rem}
+}
+
+.mids .mosaic .fig{height:1.7rem;padding:0}
+@media(min-width:40.01rem){.mids .mosaic .fig{height:2.6rem}.mosaic{gap:.7rem}.minis p{font-size:.8rem}}
+@media(max-width:40rem){.minis p{display:none}}

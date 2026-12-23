@@ -10,6 +10,10 @@ period: 2026-08 〜
 stack: [Go, TypeScript, React, Vite, JSON, GitHub Actions, GitHub Pages]
 featured: true
 vibeCoding: true
+screen:
+  src: /screens/skill-matrix.png
+  alt: 分野ごとの学習の順番と、項目ごとの理解度の段を並べた画面
+  note: 実際の画面。データは架空の学習者の見本
 roles:
   decided: 自分専用に絞ること、公開のしかた、画面の見せ方
   ai: コード、学習ログからの理解度の判定
@@ -17,9 +21,9 @@ roles:
 order: 2
 systems: [learning-system, ai-assisted-development]
 highlights:
-  - 理解度は 0（未着手）〜5 の 6 段階
-  - AI の判定をそのまま信用せず、決めたルールで機械が二重に検査する
-  - 2026-10 に公開。理解度の表と判定のデータをだれでも見られる
+  - 失敗：6 週間で 24 件作っても、画面が 0 件だった
+  - 判断：自分専用に絞り、18 日後に公開した
+  - AI の判定は、決めたルールで機械が検査する
 ---
 
 ## 解きたい課題

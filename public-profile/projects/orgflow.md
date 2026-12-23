@@ -13,7 +13,7 @@ systems: [ai-assisted-development, learning-system]
 highlights:
   - 「何を・なぜ決めたか」の記録（ADR）を 40 本公開
   - ログインから申請の下書きまで動く。申請の提出より先は一時停止中
-  - 作る過程を Qiita に連載
+  - 判断：会社ごとのデータの境界は、DB の制約で守る
 ---
 
 ## 何を作っているか

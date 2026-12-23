@@ -151,8 +151,14 @@ function checkDetail(file, page) {
     problems.push('題名の下に要約が無い（畳んだ中に入れず、最初に見せる）');
   if (!/<ul class="[^"]*\bdetail-highlights\b[^"]*"[^>]*>\s*<li/.test(visible))
     problems.push('要点が無い（highlights を書く）');
-  if (!/<div class="detail-fig"[^>]*>\s*<svg class="fig"[^>]*>\s*<path/.test(visible))
-    problems.push('絵が無い（src/lib/figures.ts に足す）');
+  // 線の絵か、説明（alt）と注を添えた実際の画面のどちらかを置く
+  if (
+    !/<div class="detail-fig"[^>]*>\s*<svg class="fig"[^>]*>\s*<path/.test(visible) &&
+    !/<div class="detail-fig"[^>]*>\s*<figure class="detail-screen"[^>]*>\s*<img(?=[^>]*\ssrc="\/screens\/)(?=[^>]*\salt="[^"]+")[^>]*>\s*<figcaption[^>]*>[^<]+</.test(
+      visible,
+    )
+  )
+    problems.push('絵が無い（src/lib/figures.ts に足す。画面の写真なら alt と注を付ける）');
   return problems;
 }
 

@@ -54,6 +54,16 @@ const projects = defineCollection({
      * roles を書いた作品では、詳細ページと Markdown 版はこの 1 行の代わりに roles を出す
      */
     vibeCoding: z.boolean().default(false),
+    /** 実際の画面の写真。詳細ページで線の絵の代わりに出す。架空のデータの画面だけを使う（README「コンテンツの更新」） */
+    screen: z
+      .object({
+        /** public/ からのパス */
+        src: z.string().startsWith('/screens/'),
+        alt: z.string(),
+        /** 写真の下に添える 1 行。何のデータの画面かを書く */
+        note: z.string(),
+      })
+      .optional(),
     /** 作品ごとの分担。開発の記録で確かめられることだけを書き、確かめられない作品には書かない */
     roles: z
       .object({

@@ -5,9 +5,9 @@ summary: Claude Code・ChatGPT・GitHub を使い、複数の自作アプリを�
 order: 1
 components: [claude-code-toolkit, claude-plugins, app-template, orgflow, ops（非公開）, Claude Code, ChatGPT, GitHub Actions]
 highlights:
-  - 会話が変わっても同じ議論を繰り返さないよう、1 アプリに 6 種の文書を置く
-  - マージの前に、AI のレビュー役が変更を「完了条件」と照らし合わせる
-  - 失敗から直したことも 4 つ載せている
+  - 失敗：画面が 0 件のまま 24 件作った → 使う人が触る面を先に作る
+  - 失敗：引き継ぎが 23 行から 397 行に → 現在地だけを書く
+  - 失敗：検査の前にマージした → PR と検査待ちの手順を分ける
 ---
 
 ## 何を解いているか

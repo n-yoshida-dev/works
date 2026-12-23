@@ -49,6 +49,9 @@ jobs:
       - name: トップに 3 点（何の人か・何を作ったか・どう開発しているか）が中身つきで出ているか
         run: npm run check:home
 
+      - name: 一覧・詳細ページが決めた見せ方（絵と短い一言・本文は畳む）を守っているか
+        run: npm run check:look
+
       - name: ビルド後の dist 全体（HTML・Markdown 版・llms・サイトマップ）に公開してはいけない情報が無いか
         run: npm run check:dist
 

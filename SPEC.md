@@ -98,7 +98,8 @@
 
 ## 5. 検査
 
-CI（`.github/workflows/ci.yml`）：`format:check` → `lint`（`public-profile/` の禁止語スキャン）→ `typecheck` → `test` → `build` → `check:home`（ビルドしたトップに「何の人か・何を作ったか・どう開発しているか」の節が中身つきで出ているか）→ `check:dist`（ビルド後の `dist/` 全体の禁止語スキャン）→ AI 向けファイルの存在確認。別のジョブで秘密情報の混入を検査する。
+CI（`.github/workflows/ci.yml`）：`format:check` → `lint`（`public-profile/` の禁止語スキャン）→ `typecheck` → `test` → `build` → `check:home`（ビルドしたトップに「何の人か・何を作ったか・どう開発しているか」の節が中身つきで出ているか）→ `check:look`（ビルドしたページが §4 の見せ方を守っているか。2026-12-23）→ `check:dist`（ビルド後の `dist/` 全体の禁止語スキャン）→ AI 向けファイルの存在確認。別のジョブで秘密情報の混入を検査する。
 
+- `check:look` が落ちたら、上限や規則をゆるめずに中身を直す。見せ方を変えると決めたときだけ、この文書と `scripts/check-look.mjs` を同じ PR で直す
 - 禁止語のパターンは `scripts/public-profile-rules.json`。ヒットは書き直しで解消し、許可リストを作らない
 - 手で回す検算（CI には入れない）：`check:articles`（Qiita と `articles.json`）・`check:repos`（`visibility` と GitHub）。使い方は `README.md`

@@ -25,6 +25,7 @@ works/
 │   ├── public-profile-rules.json  ← 禁止語パターンと理由
 │   ├── generate-og.mjs            ← OGP 画像の生成（public/og.png）
 │   ├── check-home.mjs             ← ビルドしたトップに 3 点が中身つきで出ているかの検査
+│   ├── check-look.mjs             ← ビルド後のページが決めた見せ方を守っているか（npm run check:look）
 │   ├── check-dist.mjs             ← ビルド後の dist/ 全体の禁止語スキャン（npm run check:dist）
 │   ├── check-articles.mjs         ← Qiita と articles.json の突き合わせ（手で回す。CI には入れない）
 │   └── check-repos.mjs            ← repo の公開状態と GitHub の突き合わせ（手で回す。CI には入れない）
@@ -63,18 +64,19 @@ npm run preview      # ビルド結果の確認。AI エージェントから起
 CI と同じ検査をまとめて回す：
 
 ```bash
-npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run check:home && npm run check:dist
+npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run check:home && npm run check:look && npm run check:dist
 ```
 
-| コマンド               | 内容                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------ |
-| `npm run format:check` | Prettier（`public-profile/` の Markdown は対象外）                                               |
-| `npm run lint`         | `public-profile/` の禁止語スキャン                                                               |
-| `npm run typecheck`    | `astro check`（Astro / TypeScript の型検査）                                                     |
-| `npm run test`         | Vitest                                                                                           |
-| `npm run build`        | ビルド。frontmatter が型に合わないとここで失敗する                                               |
-| `npm run check:home`   | ビルドしたトップに、3 点（何の人か・何を作ったか・どう開発しているか）の節が中身つきで出ているか |
-| `npm run check:dist`   | ビルド後の `dist/` 全体に、禁止語と前身のサイトのページ・リポジトリへの参照が無いか              |
+| コマンド               | 内容                                                                                                                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run format:check` | Prettier（`public-profile/` の Markdown は対象外）                                                                                                                                                                                                   |
+| `npm run lint`         | `public-profile/` の禁止語スキャン                                                                                                                                                                                                                   |
+| `npm run typecheck`    | `astro check`（Astro / TypeScript の型検査）                                                                                                                                                                                                         |
+| `npm run test`         | Vitest                                                                                                                                                                                                                                               |
+| `npm run build`        | ビルド。frontmatter が型に合わないとここで失敗する                                                                                                                                                                                                   |
+| `npm run check:home`   | ビルドしたトップに、3 点（何の人か・何を作ったか・どう開発しているか）の節が中身つきで出ているか                                                                                                                                                     |
+| `npm run check:look`   | ビルドしたページが決めた見せ方（SPEC §4）を守っているか：一覧は絵・題名・24 字以内の一言だけ、詳細ページは本文を畳んで開いた直後 400 字以内、`/writing` は月と題名だけ、右下の丸い Ask AI ボタンが全ページにある、影とグラデーションを増やしていない |
+| `npm run check:dist`   | ビルド後の `dist/` 全体に、禁止語と前身のサイトのページ・リポジトリへの参照が無いか                                                                                                                                                                  |
 
 手で回す検算（外部に問い合わせるので CI には入れない。月 1 回ほど）：
 
@@ -111,6 +113,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 - **仕組みを足す**：`public-profile/systems/<slug>.md` を作る。`order` で並び順
 - **一覧ページの一言**：`short` に 24 字以内で書く（句点なし。破ると `npm run build` が落ちる）
 - **一覧ページの絵**：`src/lib/figures.ts` に、slug を名前にした線の絵を足す（作品か仕組みを足すときだけ。無いと `npm run test` が落ちる）
+- **詳細ページの文字の量**：開いた直後に見える文字は 400 字まで（超えると `npm run check:look` が落ちる）。落ちたら上限を上げずに、`highlights` を短くするか本文へ移す
 - **トップの一覧の一文**：`tagline` に一文で書く（句点「。」なし・60 字以内。破ると `npm run build` が落ちる）
 - **詳細ページの本文が長いとき**（本文 400 字超）：frontmatter に `highlights`（要点。3 行まで）を足す。書き忘れると `npm run test` が落ちる
 - **記事を足す**：`public-profile/articles.json` に 1 要素足す。`series` で連載ごとにまとまる

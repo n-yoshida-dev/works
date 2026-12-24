@@ -6,18 +6,23 @@ import '../styles/global.css';
 import AskCopyNotice from '../components/AskCopyNotice.astro';
 import AskEntry from '../components/AskEntry.astro';
 import Icon from '../components/Icon.astro';
+import { breadcrumbJsonLd, jsonLdText, pageTitle, websiteJsonLd, type Crumb } from '../lib/seo';
 import { SITE, SECTIONS, QUICK_LINKS, sectionIdForPath, sectionPagePath } from '../site';
 
 interface Props {
   /** ページ固有のタイトル。トップは省略してサイト名だけにする */
   title?: string;
+  /** 題名に添える「何のページか」の一言。検索結果とタブに出る（画面の見出しには出ない） */
+  titleLead?: string;
   description?: string;
   /** このページの Markdown 版があれば、その URL（AI・人間向けの導線として出す） */
   markdownHref?: string;
+  /** 詳細ページのパンくず（一覧 → このページ）。検索エンジン向けの構造化データに使う */
+  crumbs?: readonly Crumb[];
 }
 
-const { title, description = SITE.description, markdownHref } = Astro.props;
-const fullTitle = title ? `${title} — ${SITE.name}` : SITE.title;
+const { title, titleLead, description = SITE.description, markdownHref, crumbs } = Astro.props;
+const fullTitle = title ? pageTitle(SITE.name, title, titleLead) : SITE.homeTitle;
 /**
  * 公開 URL の形にそろえたパス。`build.format: 'file'` のため、ビルド時の Astro.url.pathname は
  * `/projects.html` `/index.html` のように拡張子付きになる（公開 URL は拡張子なし。astro.config.mjs）
@@ -28,6 +33,11 @@ const currentPath =
     .replace(/\/index$/, '')
     .replace(/\/$/, '') || '/';
 const canonical = new URL(currentPath, Astro.site);
+/** 構造化データ。トップはサイトの名前、詳細ページはパンくず。ほかのページは持たない */
+const siteUrl = Astro.site ?? Astro.url;
+const jsonLd = !title
+  ? websiteJsonLd(siteUrl, SITE.name, description)
+  : crumbs && breadcrumbJsonLd(siteUrl, crumbs);
 const ogImage = new URL('/og.png', Astro.site);
 /** 詳しい版のページを見ているとき、その節の目次項目を強調する */
 const currentSection = sectionIdForPath(currentPath);
@@ -57,6 +67,7 @@ const hasCover = Astro.slots.has('cover');
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLdText(jsonLd)} />}
   </head>
   <body>
     <slot name="cover" />

@@ -18,7 +18,16 @@ const { Content, headings } = await render(system);
 const related = await getCollection('projects', (p) => p.data.systems.includes(system.id));
 ---
 
-<Base title={d.title} description={d.summary} markdownHref={`/systems/${system.id}.md`}>
+<Base
+  title={d.title}
+  titleLead={d.short}
+  description={d.summary}
+  markdownHref={`/systems/${system.id}.md`}
+  crumbs={[
+    { name: 'Systems', path: '/systems' },
+    { name: d.title, path: `/systems/${system.id}` },
+  ]}
+>
   <p class="meta">
     <a href="/systems">Systems</a> /
   </p>

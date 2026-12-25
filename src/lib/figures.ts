@@ -58,6 +58,14 @@ export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
   ],
   /** 年ごとに要る額の段と、今の見込みの線 */
   'required-income': [line('M10 54h76'), line('M10 40h18v-12h16v-14h16v10h26'), dash('M10 34h76')],
+  /** 荷台にカゴを載せた自転車 */
+  'bike-look-3d': [
+    line('M26 32a11 11 0 1 0 0 22a11 11 0 1 0 0-22z'),
+    line('M70 32a11 11 0 1 0 0 22a11 11 0 1 0 0-22z'),
+    line('M26 43h20l16-20h-22zM46 43l-8-24M33 19h10M70 43l-10-28h8'),
+    line('M16 27h20'),
+    fill('M12 14h20l-3 11h-14z'),
+  ],
   /** 人（丸）と AI（四角）の分担 */
   'ai-use-cases': [
     line('M26 20a12 12 0 1 0 0 24a12 12 0 1 0 0-24z'),

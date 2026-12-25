@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import IndexItem from '../../components/IndexItem.astro';
 import { getFeaturedProjects, getOtherProjects } from '../../lib/content';
+import { sectionLead } from '../../site';
 
 const featured = await getFeaturedProjects();
 const others = await getOtherProjects();
@@ -10,6 +11,7 @@ const others = await getOtherProjects();
 
 <Base
   title="Projects"
+  titleLead={sectionLead('projects')}
   description="自作アプリとリポジトリの一覧。何を作り、何を設計し、何を判断したかを、リポジトリへのリンクとともに示します。"
 >
   <h1>Projects</h1>

@@ -23,7 +23,7 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 11    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：2 件（回答済み 14 件） / Waiting: 2 open, 14 answered
+回答待ち：1 件（回答済み 15 件） / Waiting: 1 open, 15 answered
 保留（合計に含めない）：4 件（済み 0 件） / On hold (not in total): 4 open, 0 done
 公開後（合計に含めない）：1 件（済み 36 件） / After release (not in total): 1 open, 36 done
 

@@ -7,8 +7,10 @@ export const SITE = {
    * 本名を題名にせず「works」にし、持ち主は表紙の名前の下に小さく添える（2026-10-23 ユーザーがコンペの後に決めた。logs/decisions.md）
    */
   name: 'works',
-  /** <title> の末尾と OGP の site_name */
+  /** OGP の site_name */
   title: 'works',
+  /** トップの <title>。「works」だけでは検索結果で何のサイトか分からないので、一言を添える */
+  homeTitle: 'works — 自作アプリと、AI と開発する道具・仕組みの記録',
   /** 持ち主の名前。表紙の名前の下の行・フッターの著作権表示・AI への依頼文に出す */
   owner: 'Naoki Yoshida',
   // 職種の言葉は入れない。作っているものだけを書く（logs/decisions.md 2026-10-20「About の一言から仕事の年数を外す」）
@@ -98,4 +100,9 @@ export function sectionIdForPath(pathname: string): string | undefined {
   return SECTIONS.find(
     (s) => s.more && (path === s.more.href || path.startsWith(s.more.href + '/')),
   )?.id;
+}
+
+/** 節の「これは何か」の 1 行。一覧ページの <title> に添える */
+export function sectionLead(id: string): string | undefined {
+  return SECTIONS.find((s) => s.id === id)?.lead;
 }

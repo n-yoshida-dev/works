@@ -20,7 +20,7 @@
   一覧のために summary を削ると AI 向けの情報が減るので、項目を分けている
 - `highlights` は詳細ページの要点。どの作品・仕組みにも書く（無いとビルドが落ちる）。3 行まで。本文に書いた事実だけから作る
   判断したこと・失敗して直したことを、機能の説明より優先する（2026-12-23）
-- `screen` は実際の画面の写真。架空のデータの画面がある作品だけが持ち、詳細ページで線の絵の代わりに出す（2026-12-23）
+- `screen` は実際の画面の写真。架空のデータの画面か、人のデータが出ない画面のある作品だけが持ち、詳細ページで線の絵の代わりに出す（2026-12-23。人のデータが出ない画面は 2026-12-25）
 - `featured: false` の作品は一覧の「そのほか・実験」にまとめ、1 行 1 件の小さい形で出す（§4）
 - `vibeCoding: true` はコードを AI が書いた作品。詳細ページ・Markdown 版・`llms.txt` に、自分と AI の分担を同じ 1 行で出す（トップと一覧ページには出さない。2026-12-23）
 - `roles` は作品ごとの分担（自分で決めたこと・AI に任せたこと・自分で確かめたこと）。判断の記録で確かめられる作品だけが持ち、詳細ページと Markdown 版では上の 1 行の代わりに出す（2026-12-23）
@@ -47,8 +47,11 @@
 - ページはこれだけ。仕事の内容や技術の到達度を扱うページは持たない（`PLAN.md`「やらないこと」）
 - URL は拡張子・末尾のスラッシュなし（`trailingSlash: 'never'`、`build.format: 'file'`、Vercel の `cleanUrls`）
 - Markdown 版のある HTML ページ（トップ・各詳細・`/writing`）は、`<link rel="alternate" type="text/markdown">` とフッターのリンクで Markdown 版を指す
+- **検索結果に出る題名（`<title>` と OGP の題名）**は「名前：一言 — works」（例：OrgFlow：申請・承認の業務 API — works）。一言は詳細ページなら `short`、一覧ページなら `SECTIONS` の `lead` を使い、別に書かない。
+  トップは `src/site.ts` の `homeTitle`、`/ask` は題名だけ。画面の見出しには出さない（2026-12-25）
+- 検索エンジン向けの構造化データ（JSON-LD）は、トップにサイトの名前（WebSite）、詳細ページにパンくず（BreadcrumbList）だけを置く。`robots.txt` はビルドのときに作り、サイトマップの絶対 URL を書く（`src/lib/seo.ts`。2026-12-25）
 - 絶対 URL は `Astro.site`（`SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → localhost の順）から組み立てる
-- サイトの名前は「works」、持ち主は「Naoki Yoshida」（`src/site.ts` の `SITE`）。タブの題名の末尾と OGP の site_name は名前、フッターの著作権表示と Ask AI の依頼文は持ち主
+- サイトの名前は「works」、持ち主は「Naoki Yoshida」（`src/site.ts` の `SITE`）。タブの題名の末尾（トップでは先頭）と OGP の site_name は名前、フッターの著作権表示と Ask AI の依頼文は持ち主
 
 ## 3. Ask AI
 

@@ -38,7 +38,16 @@ const { Content, headings } = await render(project);
 const systems = (await getSystems()).filter((s) => d.systems.includes(s.id));
 ---
 
-<Base title={d.title} description={d.summary} markdownHref={`${path}.md`}>
+<Base
+  title={d.title}
+  titleLead={d.short}
+  description={d.summary}
+  markdownHref={`${path}.md`}
+  crumbs={[
+    { name: parent.label, path: parent.href },
+    { name: d.title, path },
+  ]}
+>
   <p class="meta">
     <a href={parent.href}>{parent.label}</a> /
   </p>

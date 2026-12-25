@@ -3,12 +3,14 @@
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
 import { getSystems } from '../../lib/content';
+import { sectionLead } from '../../site';
 
 const systems = await getSystems();
 ---
 
 <Base
   title="Systems"
+  titleLead={sectionLead('systems')}
   description="自作アプリ・AI・GitHub・自作ツールをどう組み合わせて、開発・学習・生活改善を仕組み化しているか。"
 >
   <h1>Systems</h1>

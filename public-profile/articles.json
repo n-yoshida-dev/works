@@ -26,7 +26,8 @@
     "publishedAt": "2026-04-09",
     "tags": ["ER図", "データモデリング", "DBML"],
     "series": "OrgFlow の設計",
-    "summary": "ER 図から書き始めて詰まり、データモデリングを経て物理 ER にたどり着くまで"
+    "summary": "ER 図から書き始めて詰まり、データモデリングを経て物理 ER にたどり着くまで",
+    "projects": ["orgflow"]
   },
   {
     "id": "openapi-before-yaml",
@@ -36,7 +37,8 @@
     "publishedAt": "2026-04-24",
     "tags": ["OpenAPI", "REST API", "API設計"],
     "series": "OrgFlow の設計",
-    "summary": "OpenAPI を書き始める前に必要な準備（業務操作一覧・API 群・path 候補・エラー設計）"
+    "summary": "OpenAPI を書き始める前に必要な準備（業務操作一覧・API 群・path 候補・エラー設計）",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-boot-valid-422",
@@ -72,7 +74,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-05",
     "tags": ["Java", "SpringSecurity", "BCrypt", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-data-jpa-user-entity-pitfalls",
@@ -99,7 +102,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-11",
     "tags": ["Java", "SpringBoot", "Optional", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "authentication-failed-exception-401-handler",
@@ -108,7 +112,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-11",
     "tags": ["Java", "SpringBoot", "ExceptionHandler", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-boot-jwt-bearer-claim-signature-terms",
@@ -117,7 +122,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-16",
     "tags": ["Java", "SpringSecurity", "JWT", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-security-jwt-encoder-login-access-token",
@@ -126,7 +132,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-22",
     "tags": ["Java", "SpringSecurity", "JWT", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-boot-jwt-bearer-resource-server",
@@ -135,7 +142,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-22",
     "tags": ["Java", "SpringSecurity", "JWT", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-security-jwt-issuer-validation",
@@ -144,7 +152,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-23",
     "tags": ["Java", "SpringSecurity", "JWT", "OAuth2"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-security-jwt-userid-extract",
@@ -153,7 +162,8 @@
     "platform": "qiita",
     "publishedAt": "2026-05-30",
     "tags": ["Java", "SpringSecurity", "JWT", "認証"],
-    "series": "Spring Security と JWT 認証"
+    "series": "Spring Security と JWT 認証",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-boot-jwt-tenant-select-api",
@@ -162,7 +172,8 @@
     "platform": "qiita",
     "publishedAt": "2026-06-11",
     "tags": ["Java", "SpringSecurity", "JWT", "マルチテナント"],
-    "series": "マルチテナント"
+    "series": "マルチテナント",
+    "projects": ["orgflow"]
   },
   {
     "id": "orgflow-current-tenant-jwt",
@@ -171,7 +182,8 @@
     "platform": "qiita",
     "publishedAt": "2026-06-16",
     "tags": ["Java", "SpringSecurity", "JWT", "マルチテナント"],
-    "series": "マルチテナント"
+    "series": "マルチテナント",
+    "projects": ["orgflow"]
   },
   {
     "id": "spring-tenant-service-type-conversion",
@@ -180,7 +192,8 @@
     "platform": "qiita",
     "publishedAt": "2026-06-22",
     "tags": ["Java", "SpringBoot", "SpringDataJPA", "DTO"],
-    "series": "マルチテナント"
+    "series": "マルチテナント",
+    "projects": ["orgflow"]
   },
   {
     "id": "java-stream-map-methodref-lambda",
@@ -189,7 +202,8 @@
     "platform": "qiita",
     "publishedAt": "2026-06-25",
     "tags": ["Java", "Stream", "ラムダ式"],
-    "series": "マルチテナント"
+    "series": "マルチテナント",
+    "projects": ["orgflow"]
   },
   {
     "id": "gmail-ai-triage-todoist",
@@ -199,7 +213,8 @@
     "publishedAt": "2026-10-23",
     "tags": ["Gmail", "Todoist", "ChatGPT", "自動化", "生成AI"],
     "series": "毎日の作業を AI に任せる",
-    "summary": "Gmail の新着メールを毎朝 ChatGPT に仕分けさせ、対応が要るものを Todoist のタスクにしてスマホに通知する仕組み"
+    "summary": "Gmail の新着メールを毎朝 ChatGPT に仕分けさせ、対応が要るものを Todoist のタスクにしてスマホに通知する仕組み",
+    "projects": ["mail-triage"]
   },
   {
     "id": "todoist-inbox-chatgpt-daily",
@@ -219,6 +234,7 @@
     "publishedAt": "2026-11-13",
     "tags": ["ClaudeCode", "Claude", "個人開発", "タスク管理", "生成AI"],
     "series": "AI と進める個人開発",
-    "summary": "TODO.md のチェックボックスを見出しごとに数えて進捗表にし、セッションの最初に Claude が見せるプラグイン todo-progress"
+    "summary": "TODO.md のチェックボックスを見出しごとに数えて進捗表にし、セッションの最初に Claude が見せるプラグイン todo-progress",
+    "projects": ["claude-code-toolkit"]
   }
 ]

@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { groupArticlesBySeries, seriesAnchor } from '../src/lib/outline.ts';
+import { articlesOfProject, groupArticlesBySeries, seriesAnchor } from '../src/lib/outline.ts';
 
 describe('連載の見出しの id（連載ごとの直接リンクの行き先）', () => {
   it('空白をハイフンにし、前後の空白を落とす。日本語はそのまま残す', () => {
@@ -40,5 +40,21 @@ describe('/writing の連載の並び', async () => {
       },
     ]);
     expect([...made.keys()]).toEqual(['S', 'その他']);
+  });
+});
+
+describe('作品ごとの記事', () => {
+  it('その作品を扱う記事だけを、古い順に取り出す', () => {
+    const article = (title, publishedAt, projects) => ({ data: { title, publishedAt, projects } });
+    const list = articlesOfProject(
+      [
+        article('新しい', '2026-02-01', ['a', 'b']),
+        article('別の作品', '2026-01-15', ['b']),
+        article('古い', '2026-01-01', ['a']),
+        article('作品なし', '2026-01-20', []),
+      ],
+      'a',
+    );
+    expect(list.map((x) => x.data.title)).toEqual(['古い', '新しい']);
   });
 });

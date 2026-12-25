@@ -69,6 +69,16 @@ describe('public-profile の参照整合', () => {
     }
   });
 
+  it('articles.json の projects は、実在する作品を指す', async () => {
+    const articles = JSON.parse(await readFile(path.join(root, 'articles.json'), 'utf8'));
+    const projects = (await readdir(path.join(root, 'projects'))).map((f) =>
+      f.replace(/\.md$/, ''),
+    );
+    for (const a of articles)
+      for (const p of a.projects ?? [])
+        expect(projects, `${a.id} の projects: "${p}" の作品が無い`).toContain(p);
+  });
+
   it('articles.json の id と url は重複しない', async () => {
     const articles = JSON.parse(await readFile(path.join(root, 'articles.json'), 'utf8'));
     const ids = articles.map((a) => a.id);

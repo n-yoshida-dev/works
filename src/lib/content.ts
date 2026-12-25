@@ -1,7 +1,7 @@
 // public-profile のデータを取り出す・Markdown 文字列に組み立てる、ページ横断の共通処理。
 // ページ側にロジックを持たせず、ここに集めておく（HTML と Markdown 版が同じ取り出し方を使うため）。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { groupArticlesBySeries } from './outline';
+import { articlesOfProject, groupArticlesBySeries } from './outline';
 import { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows } from './project-summary';
 
 export type Project = CollectionEntry<'projects'>;
@@ -100,13 +100,13 @@ export const statusLabel: Record<Project['data']['status'], string> = {
 export { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows };
 
 // 連載ごとのまとめ方の正本は outline.ts（トップの図と同じ並びにするため）
-export { groupArticlesBySeries };
+export { articlesOfProject, groupArticlesBySeries };
 
 /**
  * プロジェクト 1 件を AI が読みやすい Markdown にする。
  * frontmatter の要点を冒頭に箇条書きで出し、本文をそのまま続ける。
  */
-export function projectToMarkdown(p: Project, site: URL | undefined): string {
+export function projectToMarkdown(p: Project, site: URL | undefined, articles: Article[]): string {
   const d = p.data;
   const lines = [
     `# ${d.title}`,
@@ -129,6 +129,11 @@ export function projectToMarkdown(p: Project, site: URL | undefined): string {
     );
   }
   lines.push('', p.body ?? '');
+  const related = articlesOfProject(articles, p.id);
+  if (related.length) {
+    lines.push('', '## この作品の記事', '');
+    for (const a of related) lines.push(`- ${a.data.publishedAt} [${a.data.title}](${a.data.url})`);
+  }
   return lines.join('\n').trimEnd() + '\n';
 }
 

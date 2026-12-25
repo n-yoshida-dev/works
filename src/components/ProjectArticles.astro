@@ -1,0 +1,27 @@
+---
+// 詳細ページの「この作品の記事」。articles.json の projects にこの作品がある記事を、/writing と同じ形（公開した月・題名）で並べる。
+// 開いた直後の文字を増やさないため、本数だけを見せて畳む。記事が無い作品には何も出さない
+import { articlesOfProject, getArticles } from '../lib/content';
+
+interface Props {
+  projectId: string;
+}
+const { projectId } = Astro.props;
+const articles = articlesOfProject(await getArticles(), projectId);
+---
+
+{articles.length > 0 && (
+  <details class="more">
+    <summary>この作品の記事 {articles.length} 本</summary>
+    <ul class="article-list">
+      {articles.map((a) => (
+        <li>
+          <time class="article-date" datetime={a.data.publishedAt}>
+            {a.data.publishedAt.slice(0, 7)}
+          </time>
+          <a href={a.data.url}>{a.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}

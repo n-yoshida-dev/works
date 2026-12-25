@@ -121,7 +121,9 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 - **自己紹介と代表作**：`profile.md` の `intro`（3 行・100 字まで）と `picks`（作品か仕組みの slug を 3 つ）。トップの表紙のすぐ下に出る
 - **画面の写真**：`screen`（`src`・`alt`・`note`）を書くと、詳細ページで線の絵の代わりに出る。写真は `public/screens/` に置く。
   架空のデータの画面か、人のデータが出ない画面だけを使う。自分の理解度・資格・金額・家族の写真が写る画面は使わない。`note` に架空のデータだと書く（人のデータが出ない画面なら、何の画面かだけを書く）
-- **記事を足す**：`public-profile/articles.json` に 1 要素足す。`series` で連載ごとにまとまる
+- **記事を足す**：`public-profile/articles.json` に 1 要素足す。`series` で連載ごとにまとまる。
+  作品を扱う記事なら `projects` にその作品の slug を書く（例：`"projects": ["orgflow"]`）。その作品の詳細ページと Markdown 版に「この作品の記事」として出る。
+  無い作品の slug を書くと `npm run test` が落ちる
 - **トップの文章を直す**：`profile.md` の frontmatter の `links` だけがトップ（ページの終わりのリンク）に出る。画面に出るのはアイコンと名前だけで、`note` は Markdown 版と llms.txt に出る。本文は Markdown 版と `/llms-full.txt` に出る。
   サイトの名前と持ち主は `src/site.ts` の `SITE`、トップの各段の 1 行は同じファイルの `SECTIONS` の `lead`（24 字以内）
 

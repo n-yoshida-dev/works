@@ -140,6 +140,8 @@ const articles = defineCollection({
     /** 記事群のまとまり（連載名）。一覧で見出しにする */
     series: z.string().optional(),
     summary: z.string().optional(),
+    /** この記事が扱う作品（projects の slug）。書くと、その作品の詳細ページと Markdown 版に記事へのリンクが出る */
+    projects: z.array(z.string()).default([]),
   }),
 });
 

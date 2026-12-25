@@ -23,9 +23,9 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 11    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：1 件（回答済み 12 件） / Waiting: 1 open, 12 answered
+回答待ち：1 件（回答済み 14 件） / Waiting: 1 open, 14 answered
 保留（合計に含めない）：5 件（済み 0 件） / On hold (not in total): 5 open, 0 done
-公開後（合計に含めない）：1 件（済み 33 件） / After release (not in total): 1 open, 33 done
+公開後（合計に含めない）：1 件（済み 34 件） / After release (not in total): 1 open, 34 done
 
 前回の区切り（2026-12-25）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-12-25): done +0, tasks +0
 ```
@@ -49,6 +49,7 @@
 - 詳細ページはどれも、要約・絵・要点を先に見せ、本文は畳む（2026-12-23。`logs/decisions.md`）
 - 2026-12-21 に外部の AI 2 つ（Astra：見た目と使いやすさ、Neon：文面）のレビューを受け、決まりを変えずに直せる所を直した。決まりを変える指摘 8 件は `TODO.md`「公開後」。うち Gemini のコピー失敗の知らせは 2026-12-22 に入れ、残りの 7 件も同じ日に本人の OK をもらって入れた（`logs/decisions.md` 2026-12-22）
 - 検索向けの情報（題名の一言・構造化データ・`robots.txt`）は `src/lib/seo.ts` が作る（2026-12-25。`SPEC.md` §2）
+- 作品のページの「この作品の記事」は、`articles.json` の `projects` に作品の slug を書くと出る（2026-12-25）
 - 確認待ちは `TODO.md`。Qiita のプロフィールに URL を載せるかは本人の任意（`TODO.md`「公開後」）
 
 ## 次セッションで最初にやること

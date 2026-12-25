@@ -18,18 +18,19 @@ export const GET: APIRoute = async ({ site }) => {
   const parts: string[] = [`# ${SITE.name} — full text`, '', `> ${SITE.description}`, ''];
 
   parts.push('---', '', pageToMarkdown(await getPage('profile')));
+  const articles = await getArticles();
   const entries = [
     ...(await getFeaturedProjects()),
     ...(await getOtherProjects()),
     ...(await getTools()),
   ];
   for (const p of entries) {
-    parts.push('---', '', projectToMarkdown(p, site));
+    parts.push('---', '', projectToMarkdown(p, site, articles));
   }
   for (const s of await getSystems()) {
     parts.push('---', '', systemToMarkdown(s));
   }
-  parts.push('---', '', articlesToMarkdown(await getArticles()));
+  parts.push('---', '', articlesToMarkdown(articles));
 
   return new Response(parts.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

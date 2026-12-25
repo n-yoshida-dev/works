@@ -169,7 +169,7 @@ components:
 | 詳細ページの実際の画面 | `.detail-screen` | 線の絵の代わりに置く写真。幅いっぱい、1px の線と 8px の角。下に薄い小さな 1 行で、架空のデータだと添える（人のデータが出ない画面なら、何の画面かを書く）（2026-12-23） |
 | 詳細ページの分担 | `.detail-roles` | 絵の下に 3 行。左に薄い小さな見出し（10rem）、右に中身。行は細い線で区切る。40rem 以下は縦に積む（2026-12-23） |
 | 技術タグ | `.tag-list` | 等幅の小さい文字と 4px の枠 |
-| 詳細ページの本文 | `.highlights` `.more` `.more-contents`（`FoldedBody.astro`） | 要点 3 行を先に出し、技術・本文は「詳しく読む」（`<details>`。文字色の太字）で畳む。下に本文の見出しを薄い小さな文字で添える |
+| 詳細ページの本文 | `.highlights` `.more` `.more-contents`（`FoldedBody.astro`） | 要点 3 行を先に出し、技術・本文は「詳しく読む」（`<details>`。文字色の太字）で畳む。下に本文の見出しを薄い小さな文字で添える。「この作品の記事 n 本」（`ProjectArticles.astro`）も同じ畳み方（2026-12-25） |
 | 詳細ページの関連 | `.index-rows`（`RelatedRows.astro`） | 「そのほか・実験」と同じ行。3 件まで見せ、残りは「ほか n 件」に畳む |
 | ボタン | `.button` `.button-primary` | 線だけ。塗るのは主なボタンだけ（文字色の地 + 背景色の文字） |
 | 右下の Ask AI ボタン | `.ask-fab`（`AskEntry.astro`） | 直径 3.25rem の円に「Ask AI」を 2 行。地色と線、薄い影で、作品より目立たないように浮かせる（2026-12-23）。全文の「Ask AI about this site」は `aria-label` で読み上げに渡す |

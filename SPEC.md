@@ -13,7 +13,7 @@
 | `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / screen / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
 | `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
 | `pages` | `profile.md` だけ | title / description / updated / intro / picks / links | トップの自己紹介・代表作・外部リンクと、Markdown 版の本文 |
-| `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary / projects | Writing。`projects` は記事が扱う作品の slug で、その作品の詳細ページにも出す（2026-12-25）。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（2026-12-22） |
+| `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary / projects | Writing。`projects` は記事が扱う作品の slug で、その作品の詳細ページにも出す（2026-12-25）。`platform: note` の記事は作品の詳細ページにだけ出し、記事一覧・トップ・本数には入れない（2026-12-25）。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（2026-12-22） |
 
 - `short` はトップ・一覧ページ・詳細ページの題名の下に出す短い一言。句点なし・24 字以内（スキーマで確認。2026-12-23）
 - `summary`（1〜2 文）は要約。詳細ページの題名と `short` のすぐ下・Markdown 版・`llms.txt` に出し、トップと一覧には出さない。開いた人が最初に読むので、初めて見る人に分かる言葉で書く（2026-12-23）。

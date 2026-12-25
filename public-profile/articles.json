@@ -236,5 +236,32 @@
     "series": "AI と進める個人開発",
     "summary": "TODO.md のチェックボックスを見出しごとに数えて進捗表にし、セッションの最初に Claude が見せるプラグイン todo-progress",
     "projects": ["claude-code-toolkit"]
+  },
+  {
+    "id": "reading-log-next-book",
+    "title": "私が次に読むべき本を AI が選ぶ読書管理の仕組みを作った",
+    "url": "https://qiita.com/n-yoshida-dev/items/5316cdcc607cb28c99fc",
+    "platform": "qiita",
+    "publishedAt": "2026-11-22",
+    "tags": ["ChatGPT", "GitHub", "GitHubPages", "読書", "生成AI"],
+    "series": "毎日の作業を AI に任せる",
+    "summary": "ChatGPT に話しかけて読書の記録を GitHub に残し、次に読む 1 冊を毎週選ばせる仕組み",
+    "projects": ["reading-log"]
+  },
+  {
+    "id": "note-mail-triage",
+    "title": "メールを見ない私が、AI で大事なメールを見逃さなくなった話",
+    "url": "https://note.com/yoshida_shida/n/n3985c46f3d16",
+    "platform": "note",
+    "publishedAt": "2026-11-04",
+    "projects": ["mail-triage"]
+  },
+  {
+    "id": "note-reading-log",
+    "title": "積んだ本から、次に読む 1 冊を毎週 AI が選んでくれる話",
+    "url": "https://note.com/yoshida_shida/n/n3bf83bd603e6",
+    "platform": "note",
+    "publishedAt": "2026-11-22",
+    "projects": ["reading-log"]
   }
 ]

@@ -4,7 +4,12 @@ import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { articlesOfProject, groupArticlesBySeries, seriesAnchor } from '../src/lib/outline.ts';
+import {
+  articlesOfProject,
+  groupArticlesBySeries,
+  listedArticles,
+  seriesAnchor,
+} from '../src/lib/outline.ts';
 
 describe('連載の見出しの id（連載ごとの直接リンクの行き先）', () => {
   it('空白をハイフンにし、前後の空白を落とす。日本語はそのまま残す', () => {
@@ -56,5 +61,14 @@ describe('作品ごとの記事', () => {
       'a',
     );
     expect(list.map((x) => x.data.title)).toEqual(['古い', '新しい']);
+  });
+});
+
+describe('記事一覧に載せる記事', () => {
+  it('note の記事だけを外し、並びは変えない', () => {
+    const list = listedArticles(
+      ['qiita', 'note', 'zenn'].map((platform) => ({ data: { platform } })),
+    );
+    expect(list.map((a) => a.data.platform)).toEqual(['qiita', 'zenn']);
   });
 });

@@ -1,7 +1,7 @@
 // public-profile のデータを取り出す・Markdown 文字列に組み立てる、ページ横断の共通処理。
 // ページ側にロジックを持たせず、ここに集めておく（HTML と Markdown 版が同じ取り出し方を使うため）。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { articlesOfProject, groupArticlesBySeries } from './outline';
+import { articlesOfProject, groupArticlesBySeries, listedArticles } from './outline';
 import { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows } from './project-summary';
 
 export type Project = CollectionEntry<'projects'>;
@@ -52,10 +52,15 @@ export async function getSystems(): Promise<System[]> {
   return all.sort(byOrder);
 }
 
-/** 記事。新しい順 */
+/** 記事の全部。新しい順。作品の詳細ページで使う（記事一覧には getListedArticles） */
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection('articles');
   return all.sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+}
+
+/** 記事一覧に載せる記事（note を除く）。新しい順 */
+export async function getListedArticles(): Promise<Article[]> {
+  return listedArticles(await getArticles());
 }
 
 /** public-profile 直下のページ（今は profile だけ）。無ければビルドを失敗させる（書き忘れを黙って通さない） */
@@ -100,7 +105,7 @@ export const statusLabel: Record<Project['data']['status'], string> = {
 export { AI_CODED_NOTE, publicRepoUrl, projectPath, roleRows };
 
 // 連載ごとのまとめ方の正本は outline.ts（トップの図と同じ並びにするため）
-export { articlesOfProject, groupArticlesBySeries };
+export { articlesOfProject, groupArticlesBySeries, listedArticles };
 
 /**
  * プロジェクト 1 件を AI が読みやすい Markdown にする。

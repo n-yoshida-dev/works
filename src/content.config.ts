@@ -128,7 +128,7 @@ const pages = defineCollection({
   }),
 });
 
-/** 技術記事（Writing ページ）。手で書く JSON で、Qiita との食い違いは npm run check:articles で確かめる */
+/** 記事。Writing ページに載せる技術記事と、作品のページにだけ出す note の記事（platform: note は projects が必須。tests で確かめる）。手で書く JSON で、Qiita との食い違いは npm run check:articles で確かめる */
 const articles = defineCollection({
   loader: file('./public-profile/articles.json'),
   schema: z.object({

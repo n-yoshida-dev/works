@@ -79,6 +79,12 @@ describe('public-profile の参照整合', () => {
         expect(projects, `${a.id} の projects: "${p}" の作品が無い`).toContain(p);
   });
 
+  it('note の記事は、どれかの作品につながっている（つながないと、どこにも出ない）', async () => {
+    const articles = JSON.parse(await readFile(path.join(root, 'articles.json'), 'utf8'));
+    for (const a of articles.filter((x) => x.platform === 'note'))
+      expect(a.projects ?? [], `${a.id} に projects が無い`).not.toHaveLength(0);
+  });
+
   it('articles.json の id と url は重複しない', async () => {
     const articles = JSON.parse(await readFile(path.join(root, 'articles.json'), 'utf8'));
     const ids = articles.map((a) => a.id);

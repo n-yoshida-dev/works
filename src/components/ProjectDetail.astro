@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Figure from './Figure.astro';
 import FoldedBody from './FoldedBody.astro';
+import ProjectArticles from './ProjectArticles.astro';
 import RelatedRows from './RelatedRows.astro';
 import {
   getSystems,
@@ -94,6 +95,8 @@ const systems = (await getSystems()).filter((s) => d.systems.includes(s.id));
     )}
     <Content />
   </FoldedBody>
+
+  <ProjectArticles projectId={project.id} />
 
   <RelatedRows
     heading="関連する仕組み"

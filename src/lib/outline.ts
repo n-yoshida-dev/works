@@ -9,6 +9,16 @@ export interface SeriesArticle {
   series?: string;
 }
 
+/** その作品を扱う記事を、古い順（読む順）に取り出す */
+export function articlesOfProject<T extends { data: { publishedAt: string; projects: string[] } }>(
+  articles: T[],
+  projectId: string,
+): T[] {
+  return articles
+    .filter((a) => a.data.projects.includes(projectId))
+    .sort((a, b) => a.data.publishedAt.localeCompare(b.data.publishedAt));
+}
+
 /** 連載の無い記事をまとめる名前 */
 const NO_SERIES = 'その他';
 

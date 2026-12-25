@@ -8,6 +8,7 @@ import {
   getSystems,
   getPage,
   getArticles,
+  listedArticles,
   projectToMarkdown,
   systemToMarkdown,
   pageToMarkdown,
@@ -30,7 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
   for (const s of await getSystems()) {
     parts.push('---', '', systemToMarkdown(s));
   }
-  parts.push('---', '', articlesToMarkdown(articles));
+  parts.push('---', '', articlesToMarkdown(listedArticles(articles)));
 
   return new Response(parts.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

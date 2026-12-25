@@ -12,7 +12,7 @@ import {
   getOtherProjects,
   getTools,
   getSystems,
-  getArticles,
+  getListedArticles,
   projectHref,
   type Project,
 } from '../lib/content';
@@ -27,7 +27,7 @@ const profile = await getPage('profile');
 const projects = [...(await getFeaturedProjects()), ...(await getOtherProjects())];
 const tools = await getTools();
 const systems = await getSystems();
-const articles = await getArticles();
+const articles = await getListedArticles();
 
 /** 表紙の目次と各段に出す件数（節の id → 件数と単位）。PC の目次では 1 件 1 マスの小さな図も並べる */
 const counts: Partial<Record<string, { n: number; unit: string }>> = {

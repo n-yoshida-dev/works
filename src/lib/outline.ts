@@ -19,6 +19,14 @@ export function articlesOfProject<T extends { data: { publishedAt: string; proje
     .sort((a, b) => a.data.publishedAt.localeCompare(b.data.publishedAt));
 }
 
+/**
+ * 記事一覧（/writing・トップの Writing・llms.txt の本数）に載せる記事だけを取り出す。
+ * note の記事は、扱う作品の詳細ページにだけ出す（logs/decisions.md 2026-12-25）
+ */
+export function listedArticles<T extends { data: { platform: string } }>(articles: T[]): T[] {
+  return articles.filter((a) => a.data.platform !== 'note');
+}
+
 /** 連載の無い記事をまとめる名前 */
 const NO_SERIES = 'その他';
 

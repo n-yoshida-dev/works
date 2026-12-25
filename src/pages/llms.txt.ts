@@ -8,7 +8,7 @@ import {
   getTools,
   getSystems,
   getPage,
-  getArticles,
+  getListedArticles,
   hasDetail,
   projectPath,
   type Project,
@@ -30,7 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
   const others = await getOtherProjects();
   const tools = await getTools();
   const systems = await getSystems();
-  const articles = await getArticles();
+  const articles = await getListedArticles();
 
   const lines: string[] = [
     `# ${SITE.name}`,

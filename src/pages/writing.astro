@@ -1,11 +1,11 @@
 ---
 // Writing。技術記事へのリンクを連載ごとにまとめる（2026-10-20 に /articles から改名。logs/decisions.md）。
 import Base from '../layouts/Base.astro';
-import { getArticles, groupArticlesBySeries } from '../lib/content';
+import { getListedArticles, groupArticlesBySeries } from '../lib/content';
 import { seriesAnchor } from '../lib/outline';
 import { sectionLead } from '../site';
 
-const articles = await getArticles();
+const articles = await getListedArticles();
 const groups = groupArticlesBySeries(articles);
 ---
 

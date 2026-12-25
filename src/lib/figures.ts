@@ -58,6 +58,16 @@ export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
   ],
   /** 年ごとに要る額の段と、今の見込みの線 */
   'required-income': [line('M10 54h76'), line('M10 40h18v-12h16v-14h16v10h26'), dash('M10 34h76')],
+  /** 月の順の線に並ぶ買い物の札。次に買う物だけを塗る */
+  itsukao: [
+    line('M20 8v48'),
+    fill(box(16, 12, 8, 8)),
+    line(box(16, 28, 8, 8)),
+    line(box(16, 44, 8, 8)),
+    fill(box(34, 9, 46, 14)),
+    line(box(34, 27, 36, 10)),
+    line(box(34, 43, 36, 10)),
+  ],
   /** 荷台にカゴを載せた自転車 */
   'bike-look-3d': [
     line('M26 32a11 11 0 1 0 0 22a11 11 0 1 0 0-22z'),

@@ -18,7 +18,7 @@ const ANSWER_RULES = `Keep your first answer short:
   (each under about 30 Japanese characters).
 Give details only when I ask a follow-up question.
 
-Write the name as "Naoki Yoshida". Do not guess how it is written in Japanese.
+Write the name as "Yoshida". Do not guess how it is written in Japanese.
 Do not infer anything that is not stated in those sources.
 Do not use anything you remember from earlier conversations with me.
 Mention only works described in those sources, by the names used there.

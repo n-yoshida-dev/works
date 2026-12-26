@@ -5,7 +5,7 @@ import { checkHome, sectionHtml } from '../scripts/check-home.mjs';
 
 /** 3 点を持つトップの HTML。引数で中身を差し替える */
 function page({ about, projects, systems } = {}) {
-  return `<section id="about">${about ?? '<h1>works</h1><p class="lead" data-astro-cid-x>Naoki Yoshida / n-yoshida-dev</p>'}</section>
+  return `<section id="about">${about ?? '<h1>works</h1><p class="lead" data-astro-cid-x>Yoshida / n-yoshida-dev</p>'}</section>
   <main>
     <section id="projects"><h2>Projects</h2>${projects ?? '<li class="shelf-item">OrgFlow</li>'}</section>
     <section id="systems">${systems ?? '<a href="/systems">Systems</a><p class="shelf-lead">開発の進め方</p>'}</section>

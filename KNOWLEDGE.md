@@ -69,7 +69,7 @@ look.mjs の `shoot` でそのままトップを撮ると、表紙の開く動�
 
 ### 2026-10-23：表紙の持ち主の行は `class="lead"` のまま使い、名前は `SITE.name` と `SITE.owner` に分けた（T8）
 
-サイトの名前を「works」にしたので、本名は `src/site.ts` の新しい `SITE.owner` に分けた。表紙の名前の下の行・フッターの著作権表示・Ask AI の依頼文（「what Naoki Yoshida makes」）は `owner` を使う。
+サイトの名前を「works」にしたので、本名は `src/site.ts` の新しい `SITE.owner` に分けた。表紙の名前の下の行・フッターの著作権表示・Ask AI の依頼文（「what Yoshida makes」）は `owner` を使う。
 タブ・OGP・左の目次・llms.txt の見出しは `name` / `title`（works）。OG 画像の `scripts/generate-og.mjs` は Node から `site.ts`（TypeScript）を読めないので、同じ値を直書きしている（変えるときは両方）。
 表紙の持ち主の行は、前の一言と同じ `<p class="lead">` に置いた。`scripts/check-home.mjs` が「名前（h1）と、その下の lead の段落」で「何の人か」の節を確かめているため、検査の仕組みを変えずに済む。
 

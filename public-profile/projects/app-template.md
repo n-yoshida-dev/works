@@ -5,6 +5,7 @@ short: 自作アプリのひな形
 summary: 自作アプリを新しく始めるときに使う、ひな形のリポジトリ。開発の文書・自動検査（CI）・Claude Code の設定が最初から入っている。
 repo: https://github.com/n-yoshida-dev/app-template
 visibility: private
+audience: self
 status: active
 period: 2026-09 〜
 stack: [GitHub template, GitHub Actions]

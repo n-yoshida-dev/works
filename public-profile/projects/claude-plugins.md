@@ -5,6 +5,7 @@ short: 自作アプリで使い回すプラグイン集
 summary: 複数の自作アプリで使い回す、Claude Code の拡張機能（プラグイン）集。秘密情報のコミットの阻止、編集直後の自動検査、作業の引き継ぎ、マージ前の点検をまとめている。
 repo: https://github.com/n-yoshida-dev/claude-plugins
 visibility: private
+audience: self
 status: active
 period: 2026-08 〜
 stack: [Shell, Claude Code plugin, GitHub Actions, shellcheck]

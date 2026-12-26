@@ -4,6 +4,7 @@ short: 離乳食の食材チェック
 summary: 離乳食の食材をどこまで試したかを管理し、まだの食材を試せる市販品を検索できる Web アプリ。
 repo: https://github.com/n-yoshida-dev/babyfood-check
 visibility: private
+audience: self
 status: paused
 period: 2026-08
 stack: [Go, React, TypeScript, PostgreSQL, Docker Compose]

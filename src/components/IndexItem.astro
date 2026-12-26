@@ -1,8 +1,8 @@
 ---
 // 一覧ページ（/projects・/tools）の 1 件。図・題名・短い一言だけを置き、技術・期間・作り方は詳細ページに任せる（SPEC.md §4）。
-// 状態は、ふつう（公開・進行中）と違うときだけ出す。親は <ul class="index-grid">（絵のタイル）か <ul class="index-rows">（1 行 1 件）
+// 使える物かの札（誰でも使える・自分用など）は全部に出し、状態はふつう（進行中）と違うときだけ添える。親は <ul class="index-grid">（絵のタイル）か <ul class="index-rows">（1 行 1 件）
 import type { Project } from '../lib/content';
-import { visibilityLabel, statusLabel, projectHref } from '../lib/content';
+import { audienceLabel, statusLabel, projectHref } from '../lib/content';
 import Figure from './Figure.astro';
 
 interface Props {
@@ -11,10 +11,9 @@ interface Props {
 const { project } = Astro.props;
 const d = project.data;
 const href = projectHref(project);
-const states = [
-  d.visibility !== 'public' && visibilityLabel[d.visibility],
-  d.status !== 'active' && statusLabel[d.status],
-].filter(Boolean);
+const states = [audienceLabel[d.audience], d.status !== 'active' && statusLabel[d.status]].filter(
+  Boolean,
+);
 ---
 
 <li class="index-item">

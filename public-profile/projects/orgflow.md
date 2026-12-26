@@ -4,6 +4,7 @@ short: 申請・承認の業務 API
 summary: 会社の申請・承認の業務を扱う API（Java / Spring Boot）。複数の会社で共有してもデータが混ざらない仕組みや、権限・承認の流れを題材に、AI に相談しながら自力で設計・実装している学習用の作品。
 repo: https://github.com/n-yoshida-dev/orgflow
 visibility: public
+audience: study
 status: paused
 period: 2026-03 〜
 stack: [Java 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Flyway, OpenAPI, Testcontainers, Docker Compose, GitHub Actions, React]

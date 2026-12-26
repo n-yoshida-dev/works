@@ -4,6 +4,7 @@ short: AI に任せた作業の事例集
 summary: メールの仕分けや記事の執筆など、毎日の作業を ChatGPT と Claude に任せた事例を集めたカタログ。事例ごとに、仕組みの図・AI と人間の役割分担・確認できた成果を紹介する。
 repo: https://github.com/n-yoshida-dev/ai-use-cases
 visibility: public
+audience: read
 status: active
 period: 2026-10 〜
 stack: [Markdown, HTML, Python, GitHub]

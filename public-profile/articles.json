@@ -213,7 +213,7 @@
     "publishedAt": "2026-10-23",
     "tags": ["Gmail", "Todoist", "ChatGPT", "自動化", "生成AI"],
     "series": "毎日の作業を AI に任せる",
-    "summary": "Gmail の新着メールを毎朝 ChatGPT に仕分けさせ、対応が要るものを Todoist のタスクにしてスマホに通知する仕組み",
+    "summary": "Gmail の新着メールを毎朝 ChatGPT に仕分けさせ、対応が必要なものを Todoist のタスクにしてスマホに通知する仕組み",
     "projects": ["mail-triage"]
   },
   {

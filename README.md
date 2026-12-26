@@ -1,6 +1,6 @@
 # works
 
-[Naoki Yoshida](https://github.com/n-yoshida-dev) の制作活動ハブ。
+[Yoshida](https://github.com/n-yoshida-dev) の制作活動ハブ。
 自作アプリ（Projects）、開発に入れて使う部品（Tools）、AI・GitHub・自作ツールを組み合わせた開発・学習・知識管理の仕組み（Systems）、技術記事（Writing）を紹介する静的サイト。
 AI がこのサイトを調べるための入口（`/llms.txt`、各ページの Markdown 版、Ask AI ページ）も持つ。
 

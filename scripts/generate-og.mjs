@@ -11,7 +11,7 @@ const out = path.join(here, '..', 'public', 'og.png');
 
 // サイトの名前と、その下に小さく添える持ち主（表紙と同じ組み方。logs/decisions.md 2026-10-23）。値は src/site.ts の SITE と同じ
 const name = 'works';
-const owner = 'Naoki Yoshida / n-yoshida-dev';
+const owner = 'Yoshida / n-yoshida-dev';
 // 職種の言葉は入れず、作っているものだけを書く（logs/decisions.md 2026-10-20）。3 行目はトップの節の名前と同じ
 const line1 = 'Personal apps, tools for AI-assisted development,';
 const line2 = 'and the systems behind them.';

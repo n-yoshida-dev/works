@@ -1,6 +1,6 @@
 ---
 name: works
-description: Naoki Yoshida の制作活動ハブ。自作アプリ・開発支援ツール・開発と学習の仕組み・技術記事を紹介する静的サイト。見た目は「GitHub や技術文書と並べて違和感のない、線で区切った静かな紙面」
+description: Yoshida の制作活動ハブ。自作アプリ・開発支援ツール・開発と学習の仕組み・技術記事を紹介する静的サイト。見た目は「GitHub や技術文書と並べて違和感のない、線で区切った静かな紙面」
 version: alpha
 colors:
   fg: "#1f2328"
@@ -94,7 +94,7 @@ components:
   ひと目で AI が作ったと分かる見た目、ぎらついた見た目（グラデーション・光るカード・3D・ロゴの羅列のような SaaS 風）
 - **手本の画面**：GitHub と技術文書（CSS 冒頭の方針「GitHub や技術文書と並べて違和感がない見た目」）
 - **このサイトだけの見どころ 1 つ**：トップの表紙（開いた直後の 1 画面に、サイトの名前・持ち主の行・目次だけを置き、目次の行が浮かんで線が引かれて開く）
-- **題名**：サイトの名前は「works」。表紙では名前の下に小さく「Naoki Yoshida / n-yoshida-dev」を添える。名前の下に一言は置かない（`logs/decisions.md` 2026-10-23。コンペの記録は `docs/design-candidates/2026-10-23-site-name/`）
+- **題名**：サイトの名前は「works」。表紙では名前の下に小さく「Yoshida / n-yoshida-dev」を添える。名前の下に一言は置かない（`logs/decisions.md` 2026-10-23。コンペの記録は `docs/design-candidates/2026-10-23-site-name/`）
 
 ## Colors
 

@@ -34,7 +34,7 @@
 
 - フェーズ：**公開済み（2026-10-28）。今は「公開後の改善」**。フェーズ3 まで全部終わった。仕様は `SPEC.md`、判断は `logs/decisions.md`（前身から引き継いだ判断も末尾に要約済み）
 - CI は `dist/` 全体の禁止語（`npm run check:dist`）と、決めた見せ方が崩れていないか（`npm run check:look`。2026-12-23）も見る。手で回す検算は `check:articles`・`check:repos`（README「開発」）
-- サイトの名前は「works」、表紙は名前・持ち主の行（Naoki Yoshida / n-yoshida-dev）・目次だけ（`logs/decisions.md` 2026-10-22・23）。表紙の目次は About を除く 5 項目（2026-11-13）
+- サイトの名前は「works」、表紙は名前・持ち主の行（Yoshida / n-yoshida-dev）・目次だけ（`logs/decisions.md` 2026-10-22・23）。表紙の目次は About を除く 5 項目（2026-11-13）
 - トップの節は About / Projects / Tools / Systems / Writing / Ask AI。Projects は 12 件（主な 8 件：OrgFlow・skill-matrix・メールの仕分け・Reading Log・required-income・いつかお・bike-look-3d・ai-use-cases。トップの段では先頭に並ぶ。段は 10 件までなので、最後の babyfood-check と home-site-finder は一覧ページだけに出る）、Tools は 3 件（claude-code-toolkit が Public、claude-plugins・app-template は 2026-12-20 から Private）。載せ方は 2026-12-20 に GitHub の片付けに合わせた（`logs/decisions.md`）
 - 見た目の決まりは `DESIGN.md`。画面を触る前に読む
 - 計画の全体は ops の `業務/成果物公開/docs/2026-10-20-制作活動ハブとキャリアプロフィールの分離計画.md` 4 節。このリポジトリの分（T6〜T15）は済んだ。T16（旧 Vercel を works へ転送）は 2026-10-29 にやめた（本人の判断。旧サイトはまだ誰にも見られていないので転送は要らない）。

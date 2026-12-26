@@ -11,6 +11,10 @@ stack: [Java 21, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL, Flyw
 featured: true
 order: 1
 systems: [ai-assisted-development, learning-system]
+screen:
+  src: /screens/orgflow.webp
+  alt: 自分の部門への申請は下書きになり、所属していない部門への申請は 422 で断られる、API のやり取り 2 組
+  note: API の見本。値は架空
 highlights:
   - 設計判断の記録（ADR）を 40 本公開
   - ログインから申請の下書きまで動く。その先は一時停止中

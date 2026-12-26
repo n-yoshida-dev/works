@@ -168,6 +168,14 @@ const shelves = SECTIONS.filter((s) => s.lead).map((section) => ({
           ))}
         </ul>
       )}
+      {/* 載せきれない段だけ、残りがあることと全部の件数を示す（2026-12-26） */}
+      {(counts[s.id]?.n ?? 0) > (items ? MAX_ITEMS : MAX_ARTICLES) && (
+        <p class="shelf-all">
+          <a href={sectionPagePath(s)}>
+            すべて見る（{counts[s.id]?.n} {counts[s.id]?.unit}）
+          </a>
+        </p>
+      )}
     </section>
   ))}
 

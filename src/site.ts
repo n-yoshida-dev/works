@@ -45,6 +45,8 @@ export interface Section {
   id: string;
   /** 目次とトップの段に出す名前 */
   label: string;
+  /** 左の目次で名前に添える日本語。英語の名前だけでは違いが分からないため（2026-12-26） */
+  hint: string;
   /** 詳しい版のページ。About（表紙そのもの）と Ask AI は持たない */
   more?: { href: string };
   /**
@@ -59,27 +61,36 @@ export interface Section {
  * Projects は使うもの、Tools は入れるもの、Systems は読むもの（logs/decisions.md 2026-10-20）
  */
 export const SECTIONS: readonly Section[] = [
-  { id: 'about', label: 'About' },
+  { id: 'about', label: 'About', hint: '自己紹介' },
   {
     id: 'projects',
     label: 'Projects',
+    hint: '作ったもの',
     more: { href: '/projects' },
     lead: '生活や学習のアプリと、AI の事例集',
   },
   {
     id: 'tools',
     label: 'Tools',
+    hint: '開発の道具',
     more: { href: '/tools' },
     lead: 'Claude Code の開発道具',
   },
   {
     id: 'systems',
     label: 'Systems',
+    hint: '進め方の仕組み',
     more: { href: '/systems' },
     lead: '開発・学習・読書の進め方',
   },
-  { id: 'writing', label: 'Writing', more: { href: '/writing' }, lead: '連載している技術記事' },
-  { id: 'ask', label: 'Ask AI' },
+  {
+    id: 'writing',
+    label: 'Writing',
+    hint: '技術記事',
+    more: { href: '/writing' },
+    lead: '連載している技術記事',
+  },
+  { id: 'ask', label: 'Ask AI', hint: 'AI に聞く' },
 ] as const;
 
 /**
@@ -102,7 +113,7 @@ export function sectionIdForPath(pathname: string): string | undefined {
   )?.id;
 }
 
-/** 節の「これは何か」の 1 行。一覧ページの <title> に添える */
+/** 節の「これは何か」の 1 行。一覧ページの題名の下と <title> に添える */
 export function sectionLead(id: string): string | undefined {
   return SECTIONS.find((s) => s.id === id)?.lead;
 }

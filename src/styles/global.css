@@ -205,6 +205,10 @@ hr {
   color: var(--fg);
   font-weight: 600;
 }
+/* 名前に添える日本語。狭い画面では目次が 1 行に収まらなくなるので出さず、各ページの題名の下の 1 行に任せる */
+.nav-hint {
+  display: none;
+}
 .side-links {
   display: flex;
   flex-wrap: wrap;
@@ -272,6 +276,18 @@ main.container {
     gap: 0.35rem;
     margin-top: 1.5rem;
     font-size: 1rem;
+  }
+  .side nav a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .nav-hint {
+    display: inline;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--fg-muted);
   }
   .side-links {
     flex-direction: column;
@@ -1201,6 +1217,13 @@ h1 + .lead {
   color: var(--fg-muted);
   word-break: auto-phrase;
 }
+/* 段の中身の下に置く、一覧ページへのリンク */
+.shelf-all {
+  grid-column: -2 / -1;
+  margin: 0;
+  text-align: right;
+  font-size: 0.95rem;
+}
 .shelf-items,
 .shelf-articles {
   margin: 0;
@@ -1319,6 +1342,7 @@ h1 + .lead {
   .meta a,
   .detail-actions a,
   .more-contents a,
+  .shelf-all a,
   .ask-notice a,
   .ask-notice button,
   .more > summary {
@@ -1330,6 +1354,7 @@ h1 + .lead {
   .meta a::after,
   .detail-actions a::after,
   .more-contents a::after,
+  .shelf-all a::after,
   .ask-notice a::after,
   .ask-notice button::after,
   .more > summary::after {

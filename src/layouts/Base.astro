@@ -85,6 +85,7 @@ const hasCover = Astro.slots.has('cover');
                 aria-current={currentSection === s.id ? 'true' : undefined}
               >
                 {s.label}
+                <span class="nav-hint">{s.hint}</span>
               </a>
             ))}
           </nav>

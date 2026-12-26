@@ -4,7 +4,7 @@
 自作アプリ（Projects）、開発に入れて使う部品（Tools）、AI・GitHub・自作ツールを組み合わせた開発・学習・知識管理の仕組み（Systems）、技術記事（Writing）を紹介する静的サイト。
 AI がこのサイトを調べるための入口（`/llms.txt`、各ページの Markdown 版、Ask AI ページ）も持つ。
 
-公開 URL：まだ無い（Vercel の新しいプロジェクトを作ってから載せる）
+公開 URL：https://n-yoshida.dev
 
 ## 構成
 
@@ -34,7 +34,7 @@ works/
 ```
 
 技術：[Astro](https://astro.build)（静的出力）+ TypeScript + 素の CSS。ライブラリは最小限にし、JavaScript は Ask AI のプロンプトのコピーだけ。
-ホスティングは Vercel（`vercel.json` は URL の末尾スラッシュを揃えるためだけにある）。
+ホスティングは Vercel（`vercel.json` は、URL の末尾スラッシュを揃える設定と、古い URL からの転送）。
 
 ## ページ
 

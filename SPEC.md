@@ -53,6 +53,7 @@
   トップは `src/site.ts` の `homeTitle`、`/ask` は題名だけ。画面の見出しには出さない（2026-12-25）
 - 検索エンジン向けの構造化データ（JSON-LD）は、トップにサイトの名前（WebSite）、詳細ページにパンくず（BreadcrumbList）だけを置く。`robots.txt` はビルドのときに作り、サイトマップの絶対 URL を書く（`src/lib/seo.ts`。2026-12-25）
 - 絶対 URL は `Astro.site`（`SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → localhost の順）から組み立てる
+- 本番の URL は `https://n-yoshida.dev`。前の `n-yoshida-works.vercel.app` に来た人は、同じパスの新しい URL へ恒久の転送（308）で送る（`vercel.json`。2026-12-26）
 - サイトの名前は「works」、持ち主は「Naoki Yoshida」（`src/site.ts` の `SITE`）。タブの題名の末尾（トップでは先頭）と OGP の site_name は名前、フッターの著作権表示と Ask AI の依頼文は持ち主
 
 ## 3. Ask AI

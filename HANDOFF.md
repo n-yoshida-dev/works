@@ -15,7 +15,7 @@
 ## 進捗
 
 ```
-進捗（TODO.md より自動集計・2026-12-25） / Progress from TODO.md
+進捗（TODO.md より自動集計・2026-12-26） / Progress from TODO.md
 
                      完了率  残り/全体  フェーズ   (done %, open/total, phase)
 ████████████████████  100%     0 / 1     フェーズ1：初期化
@@ -23,11 +23,11 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 11    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：1 件（回答済み 16 件） / Waiting: 1 open, 16 answered
-保留（合計に含めない）：4 件（済み 0 件） / On hold (not in total): 4 open, 0 done
+回答待ち：2 件（回答済み 16 件） / Waiting: 2 open, 16 answered
+保留（合計に含めない）：3 件（済み 0 件） / On hold (not in total): 3 open, 0 done
 公開後（合計に含めない）：1 件（済み 36 件） / After release (not in total): 1 open, 36 done
 
-前回の区切り（2026-12-25）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-12-25): done +0, tasks +0
+前回の区切り（2026-12-26）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-12-26): done +0, tasks +0
 ```
 
 ## 現在地
@@ -40,8 +40,8 @@
 - 計画の全体は ops の `業務/成果物公開/docs/2026-10-20-制作活動ハブとキャリアプロフィールの分離計画.md` 4 節。このリポジトリの分（T6〜T15）は済んだ。T16（旧 Vercel を works へ転送）は 2026-10-29 にやめた（本人の判断。旧サイトはまだ誰にも見られていないので転送は要らない）。
   T17 も同じ日に済んだ（本人が旧 Vercel プロジェクトを削除し、portfolio を Archive にした）。計画の残りは無い
 - リポジトリは Public（2026-10-25 に本人が切り替え）
-- 本番は https://n-yoshida-works.vercel.app （2026-10-28 に本人がドメインを足した。最初の `works-eta-rosy.vercel.app` も開ける。Vercel のプロジェクト名は `works`。`logs/decisions.md` 2026-10-28）。main へのマージで自動でデプロイされる。デプロイごとの URL はログインが要るので、確かめるのは本番のドメイン
-- `llms.txt` のリンク・canonical・OGP・サイトマップは新しい URL を指している（Vercel が新しいドメインを本番の URL として渡すので、環境変数 `SITE_URL` は要らなかった）
+- 本番は https://n-yoshida.dev （2026-12-26 に本人が決めた。`logs/decisions.md`）。ドメインの管理は Cloudflare、置き場所は Vercel（プロジェクト名は `works`）。前の `n-yoshida-works.vercel.app` は同じパスへ転送する（`vercel.json`）。main へのマージで自動でデプロイされる。デプロイごとの URL はログインが要るので、確かめるのは本番のドメイン
+- `llms.txt` のリンク・canonical・OGP・サイトマップは、Vercel が渡す本番の URL を指す（環境変数 `SITE_URL` は要らない）
 - GitHub の homepage 欄・ops の成果物公開の工程 8 と成果物台帳（A-14）は本番の URL を指す（T15）。プラグインや記事を公開したら、ops の工程 8 からこのリポジトリに PR が来る
 - 前身のサイトの文書（`../portfolio`。非公開の保存用）は読んでよいが写さない。ふだんは読まなくてよい
 - 進め方：ユーザーの判断が要らない作業は、PR ごとに止まらず続けて進める（2026-10-23 本人が、判断の要らない作業は自動で進めてよいとした）
@@ -55,6 +55,6 @@
 
 ## 次セッションで最初にやること
 
-1. `TODO.md`「確認待ち」の W13（Google の検索への登録）の答えが来ていれば、もらった 1 行を `src/layouts/Base.astro` の `<head>` に入れる。ほかは本人の任意の 1 件（Qiita のプロフィールに URL を載せるか）と、条件つきの保留（H1〜H4）だけ。条件に当たる物が出ていないかを見る
+1. `TODO.md`「確認待ち」の W13（Google の検索への登録）の答えが来ていれば、もらった 1 行を `src/layouts/Base.astro` の `<head>` に入れる。ほかは本人の任意の 1 件（Qiita のプロフィールに URL を載せるか）と、条件つきの保留（H1・H3・H4）だけ。条件に当たる物が出ていないかを見る
 
 `TODO.md` の先頭と一致させる。書くのは最初の一手だけで、一覧は `TODO.md` が持つ。

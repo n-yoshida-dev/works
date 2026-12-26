@@ -1,5 +1,6 @@
 ---
 // 詳細ページ（Projects / Tools / Systems）の本文。要点（highlights）を先に出し、本文は長さによらず「詳しく読む」で畳む。
+// slot="evidence" には、要点を確かめられる記録へのリンクを渡す（要点のすぐ下に出す）。
 // slot="before" には、本文の前に置く細かい情報（技術タグなど）を渡す。
 // <details> は開閉を HTML だけで行う標準の要素。開いた中身が見える所まで動かすのだけを、短い JavaScript（src/scripts/open-detail.ts）で足す。
 interface Props {
@@ -22,6 +23,7 @@ const sections = headings
     <li>{h}</li>
   ))}
 </ul>
+<slot name="evidence" />
 {/* 見出しのリンクは <summary> の中に置かない。中に置くと、文字を押したときに移動せず閉じてしまう */}
 {sections.length > 0 && (
   <nav class="more-contents" aria-label="本文の見出し">

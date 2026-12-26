@@ -71,6 +71,12 @@ const projects = defineCollection({
         note: z.string(),
       })
       .optional(),
+    /** 要点を確かめられる記録（判断・コード・テスト）へのリンク。要点のすぐ下に出す。行番号がずれないよう、コミットを固定した URL を書く */
+    evidence: z
+      .array(z.object({ label: z.string().max(5), text: z.string().max(30), url: z.url() }))
+      .min(1)
+      .max(3)
+      .optional(),
     /** 作品ごとの分担。開発の記録で確かめられることだけを書き、確かめられない作品には書かない */
     roles: z
       .object({

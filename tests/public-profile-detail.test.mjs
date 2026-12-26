@@ -56,3 +56,17 @@ describe('使える物かの札（audience）', () => {
     expect(anyone.length).toBeGreaterThan(0);
   });
 });
+
+describe('要点を確かめられる記録（evidence）', () => {
+  it('GitHub のファイルへのリンクは、コミットを固定した URL にする（行番号がずれないように）', async () => {
+    const dir = path.join(root, 'projects');
+    const urls = [];
+    for (const f of (await readdir(dir)).filter((n) => n.endsWith('.md'))) {
+      const { frontmatter } = await readEntry(path.join(dir, f));
+      const block = frontmatter.match(/^evidence:\n((?: {2,}.+\n?)+)/m)?.[1] ?? '';
+      urls.push(...[...block.matchAll(/url: (\S+)/g)].map((m) => m[1]));
+    }
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(url).toMatch(/\/blob\/[0-9a-f]{40}\//);
+  });
+});

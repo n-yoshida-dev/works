@@ -137,6 +137,7 @@ export function projectToMarkdown(p: Project, site: URL | undefined, articles: A
   if (d.stack.length) lines.push(`- 技術: ${d.stack.join(', ')}`);
   if (d.roles) lines.push(...roleRows(d.roles).map((r) => `- ${r.label}: ${r.text}`));
   else if (d.vibeCoding) lines.push(`- 分担: ${AI_CODED_NOTE}`);
+  if (d.evidence) lines.push(...d.evidence.map((e) => `- ${e.label}: [${e.text}](${e.url})`));
   if (d.systems.length) {
     lines.push(
       `- 関連する仕組み: ${d.systems.map((s) => absoluteUrl(`/systems/${s}.md`, site)).join(', ')}`,

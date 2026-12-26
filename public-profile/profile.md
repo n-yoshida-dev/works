@@ -1,6 +1,6 @@
 ---
 title: About
-description: 生活や学習で使うアプリ、AI と開発するための道具と仕組み、技術記事を公開している Naoki Yoshida のサイト。
+description: 生活や学習で使うアプリ、AI と開発するための道具と仕組み、技術記事を公開している Yoshida のサイト。
 updated: 2026-12-23
 intro:
   - 生活や学習で使うアプリと仕組みを、AI と一緒に作っています。

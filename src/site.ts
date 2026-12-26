@@ -12,7 +12,7 @@ export const SITE = {
   /** トップの <title>。「works」だけでは検索結果で何のサイトか分からないので、一言を添える */
   homeTitle: 'works — 自作アプリと、AI と開発する道具・仕組みの記録',
   /** 持ち主の名前。表紙の名前の下の行・フッターの著作権表示・AI への依頼文に出す */
-  owner: 'Naoki Yoshida',
+  owner: 'Yoshida',
   // 職種の言葉は入れない。作っているものだけを書く（logs/decisions.md 2026-10-20「About の一言から仕事の年数を外す」）
   description:
     'Personal apps, tools for AI-assisted development, and the systems behind them. 生活や学習で使うアプリと、AI と開発するための道具・仕組み、その記録の技術記事を公開しています。',

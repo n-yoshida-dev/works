@@ -52,7 +52,7 @@ describe('dist の禁止語スキャン', () => {
   it('Markdown 版にだけ書いたキャリア系の語を、ファイル名とまわりの文字つきで検出する', async () => {
     const dir = await makeDist('career-md', {
       ...CLEAN,
-      'profile.md': '# Naoki Yoshida\n\nこれまでの経歴は次のとおり。\n',
+      'profile.md': '# Yoshida\n\nこれまでの経歴は次のとおり。\n',
     });
     const hits = await scanDist(dir, await loadDistRules());
     expect(hits).toHaveLength(1);

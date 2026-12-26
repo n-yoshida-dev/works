@@ -10,6 +10,10 @@ stack: [Gmail, Todoist, Markdown]
 featured: true
 order: 2.5
 systems: [ai-assisted-development]
+screen:
+  src: /screens/mail-triage.webp
+  alt: 4 通のメールを要対応・要確認・不要に分け、要対応の 1 通をタスクに登録した見本
+  note: 仕分けの見本。メールは架空で、実際の画面ではない
 highlights:
   - 判断：AI は仕分けと登録まで。削除と返信は自分でする
   - 判断：基準は文書 1 か所に置き、AI を替えても使う

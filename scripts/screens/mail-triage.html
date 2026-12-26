@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- メールの仕分けの見本（public/screens/mail-triage.webp の元）。実際のメールは人の情報が写るので、架空のメールで作る -->
+<html lang="ja">
+  <meta charset="utf-8" />
+  <title>メールの仕分けの見本</title>
+  <style>
+    body {
+      margin: 0;
+      width: 720px;
+      box-sizing: border-box;
+      padding: 28px 32px;
+      background: #fff;
+      color: #1f2328;
+      font:
+        20px/1.45 'Segoe UI',
+        'Yu Gothic UI',
+        sans-serif;
+    }
+    .mail {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      align-items: center;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid #d1d9e0;
+    }
+    small {
+      display: block;
+      font-size: 17px;
+      color: #59636e;
+    }
+    .tag {
+      text-align: center;
+      font-size: 19px;
+      padding: 5px 0;
+      border: 2px solid #59636e;
+      border-radius: 6px;
+    }
+    .do {
+      background: #1f2328;
+      border-color: #1f2328;
+      color: #fff;
+    }
+    .no {
+      border-color: transparent;
+      color: #59636e;
+    }
+    .skip {
+      color: #59636e;
+    }
+    .task {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 14px;
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: #f6f8fa;
+    }
+    .box {
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
+      border: 2px solid #1f2328;
+      border-radius: 5px;
+    }
+  </style>
+  <div class="mail">
+    <div><small>見本マンション管理</small>設備点検の日を選んでください（1/15 まで）</div>
+    <div class="tag do">要対応</div>
+  </div>
+  <div class="mail">
+    <div><small>見本でんき</small>4 月からの料金の見直しについて</div>
+    <div class="tag">要確認</div>
+  </div>
+  <div class="mail skip">
+    <div><small>見本ストア</small>週末だけのセールのお知らせ</div>
+    <div class="tag no">不要</div>
+  </div>
+  <div class="mail skip">
+    <div><small>見本アプリ</small>新しい機能のご紹介</div>
+    <div class="tag no">不要</div>
+  </div>
+  <div class="task">
+    <span class="box"></span>
+    <div><small>登録したタスク</small>設備点検の日を返信する（期限 1/15）</div>
+  </div>
+</html>

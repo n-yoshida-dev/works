@@ -127,7 +127,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
   無い作品の slug を書くと `npm run test` が落ちる。
   note の記事は `platform` を `note` にし、`projects` を必ず書く。作品のページにだけ出て、記事一覧とトップには出ない。作品を扱わない note の記事は足さない
 - **トップの文章を直す**：`profile.md` の frontmatter の `links` だけがトップ（ページの終わりのリンク）に出る。画面に出るのはアイコンと名前だけで、`note` は Markdown 版と llms.txt に出る。本文は Markdown 版と `/llms-full.txt` に出る。
-  サイトの名前と持ち主は `src/site.ts` の `SITE`、トップの各段の 1 行は同じファイルの `SECTIONS` の `lead`（24 字以内）
+  サイトの名前と持ち主は `src/site.ts` の `SITE`、トップの各段の 1 行は同じファイルの `SECTIONS` の `lead`（24 字以内。一覧ページの題名の下にも出る）。左の目次に添える日本語は `hint`（8 字以内）
 
 ### 文面の書き方
 

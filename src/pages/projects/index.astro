@@ -15,6 +15,7 @@ const others = await getOtherProjects();
   description="自作アプリとリポジトリの一覧。何を作り、何を設計し、何を判断したかを、リポジトリへのリンクとともに示します。"
 >
   <h1>Projects</h1>
+  <p class="lead">{sectionLead('projects')}</p>
   <h2>主なプロジェクト</h2>
   <ul class="index-grid">
     {featured.map((p) => (

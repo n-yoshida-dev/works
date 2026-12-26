@@ -66,13 +66,21 @@ function checkItems(main, itemRe = /<li class="index-item"[\s\S]*?<\/li>/g) {
   return problems;
 }
 
-/** 一覧ページ：作品・仕組みの並びと見出しだけ。ほかの文は置かない */
+/** 題名の下の「これは何か」の 1 行（src/site.ts の lead）。一覧ページと /writing に 1 つだけ置く */
+const LEAD = /<p class="lead"[\s\S]*?<\/p>/;
+function checkLead(main) {
+  const n = [...textOf(main.match(LEAD)?.[0] ?? '')].length;
+  return n === 0 || n > MAX_SHORT ? [`題名の下の説明が ${n} 字ある（1〜${MAX_SHORT} 字）`] : [];
+}
+
+/** 一覧ページ：見出し・1 行の説明・作品や仕組みの並びだけ。ほかの文は置かない */
 function checkList(file, page) {
   const main = mainOf(page);
-  const problems = checkItems(main);
+  const problems = [...checkLead(main), ...checkItems(main)];
   // 1 件ずつの並びと見出しを除いて残る文は、説明文が戻ったもの
   const outside = textOf(
     main
+      .replace(LEAD, '')
       .replace(/<li class="index-item"[\s\S]*?<\/li>/g, '')
       .replace(/<h[12][\s\S]*?<\/h[12]>/g, ''),
   );
@@ -83,6 +91,14 @@ function checkList(file, page) {
       problems.push('「そのほか・実験」が 1 行 1 件でない');
   }
   return problems;
+}
+
+/** 段に載せきれない件数があれば「すべて見る（n 件）」を置く。件数と並びの数が食い違って見えるため（2026-12-26） */
+function checkAll(id, shelf, shown, problems) {
+  const total = Number(shelf.match(/<span class="shelf-count"[^>]*>\s*(\d+)/)?.[1] ?? 0);
+  const all = textOf(shelf.match(/<p class="shelf-all"[\s\S]*?<\/p>/)?.[0] ?? '');
+  if (total > shown && !all.includes(String(total)))
+    problems.push(`${id} の段に、残りを見る「すべて見る（${total}）」が無い`);
 }
 
 /**
@@ -130,11 +146,13 @@ function checkTop(page) {
 
     if (id === 'writing') {
       const links = matches(shelf.match(articlesRe)?.[0] ?? '', /<li[\s>]/g).length;
+      checkAll(id, shelf, links, problems);
       if (links === 0 || links > MAX_SHELF_ARTICLES)
         problems.push(`記事が ${links} 本並んでいる（1〜${MAX_SHELF_ARTICLES} 本）`);
     } else {
       problems.push(...checkItems(shelf, itemRe).map((p) => `${id} の段：${p}`));
       const count = matches(shelf, itemRe).length;
+      checkAll(id, shelf, count, problems);
       if (count > MAX_SHELF_ITEMS)
         problems.push(
           `${id} の段に ${count} 件ある（${MAX_SHELF_ITEMS} 件まで。ほかは一覧ページに任せる）`,
@@ -150,7 +168,7 @@ function checkTop(page) {
       .replace(articlesRe, (list) => list.replace(/<a[\s\S]*?<\/a>/g, ''))
       .replace(/<span class="(?:shelf-count|link-label)"[\s\S]*?<\/span>/g, '')
       .replace(/<h[12][\s\S]*?<\/h[12]>/g, '')
-      .replace(/<p class="(?:shelf-lead|meta)"[\s\S]*?<\/p>/g, ''),
+      .replace(/<p class="(?:shelf-lead|shelf-all|meta)"[\s\S]*?<\/p>/g, ''),
   );
   if (rest) problems.push(`段の中身のほかに文がある：「${rest.slice(0, 30)}」`);
   return problems;
@@ -191,10 +209,10 @@ function checkDetail(file, page) {
   return problems;
 }
 
-/** /writing：公開した月と題名だけ */
+/** /writing：1 行の説明と、公開した月・題名だけ */
 function checkWriting(page) {
   const main = mainOf(page);
-  const problems = [];
+  const problems = checkLead(main);
   const items = matches(main, /<li[\s>][\s\S]*?<\/li>/g);
   if (items.length === 0) problems.push('記事が 1 本も並んでいない');
   for (const item of items) {
@@ -202,7 +220,10 @@ function checkWriting(page) {
     if (rest) problems.push(`記事の行に月と題名のほかの文がある：「${rest.slice(0, 30)}」`);
   }
   const outside = textOf(
-    main.replace(/<li[\s>][\s\S]*?<\/li>/g, '').replace(/<h[12][\s\S]*?<\/h[12]>/g, ''),
+    main
+      .replace(LEAD, '')
+      .replace(/<li[\s>][\s\S]*?<\/li>/g, '')
+      .replace(/<h[12][\s\S]*?<\/h[12]>/g, ''),
   );
   if (outside) problems.push(`見出しと一覧のほかに文がある：「${outside.slice(0, 30)}」`);
   return problems;

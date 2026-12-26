@@ -21,7 +21,12 @@ const THREE_POINTS = {
 describe('目次の 6 項目', () => {
   it('SECTIONS が SPEC の 6 節をこの順に持つ', () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(EXPECTED);
-    for (const s of SECTIONS) expect(s.label.length, `${s.id} の label`).toBeGreaterThan(0);
+    for (const s of SECTIONS) {
+      expect(s.label.length, `${s.id} の label`).toBeGreaterThan(0);
+      // 左の目次の 16rem に、名前と並べて 1 行で収まる長さにする
+      expect(s.hint.length, `${s.id} の hint`).toBeGreaterThan(0);
+      expect(s.hint.length, `${s.id} の hint`).toBeLessThanOrEqual(8);
+    }
   });
 
   it('トップの段になるのは、説明（lead）と詳しい版のページの両方を持つ 4 項目', () => {

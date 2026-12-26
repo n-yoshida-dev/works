@@ -7,8 +7,10 @@ const FAB = '<button class="ask-trigger ask-fab">Ask<br>AI</button>';
 const FIG = '<svg class="fig" viewBox="0 0 96 64"><path d="M0 0"></path></svg>';
 const item = ({ fig = FIG, short = '申請・承認の業務 API', extra = '' } = {}) =>
   `<li class="index-item">${fig}<div class="index-text"><h3><a href="/x">OrgFlow</a></h3><p>${short}</p>${extra}</div><p class="index-state"><span>自分用</span></p><span class="index-go">→</span></li>`;
-const projects = (first = item(), rows = 'index-rows', lead = '') =>
-  `<main><h1>Projects</h1>${lead}<h2>主なプロジェクト</h2><ul class="index-grid">${first}</ul><h2>そのほか・実験</h2><ul class="${rows}">${item()}</ul></main>${FAB}`;
+/** 題名の下の「これは何か」の 1 行 */
+const LEAD = '<p class="lead">生活や学習のアプリ</p>';
+const projects = (first = item(), rows = 'index-rows', extra = '', lead = LEAD) =>
+  `<main><h1>Projects</h1>${lead}${extra}<h2>主なプロジェクト</h2><ul class="index-grid">${first}</ul><h2>そのほか・実験</h2><ul class="${rows}">${item()}</ul></main>${FAB}`;
 /** 詳細ページの上の部分：要約・絵・要点 */
 const HEAD = `<p class="detail-summary">要約</p><div class="detail-fig">${FIG}</div><ul class="highlights detail-highlights"><li>要点</li></ul>`;
 const detail = (
@@ -36,8 +38,13 @@ describe('一覧ページ', () => {
       'projects.html：「そのほか・実験」が 1 行 1 件でない',
     ]);
   });
+  it('題名の下の 1 行の説明が無い・長いと指摘する', () => {
+    const lead = (html) => checkPage('projects.html', projects(item(), 'index-rows', '', html));
+    expect(lead('').join()).toContain('題名の下の説明が 0 字');
+    expect(lead(`<p class="lead">${'あ'.repeat(25)}</p>`).join()).toContain('25 字');
+  });
   it('1 件も並んでいなければ指摘する', () => {
-    expect(checkPage('tools.html', `<main><h1>Tools</h1></main>${FAB}`)).toHaveLength(1);
+    expect(checkPage('tools.html', `<main><h1>Tools</h1>${LEAD}</main>${FAB}`)).toHaveLength(1);
   });
 });
 
@@ -105,7 +112,7 @@ describe('詳細ページと /ask', () => {
 
 describe('/writing とボタン', () => {
   const row = (extra = '') =>
-    `<main><h1>Writing</h1><ul><li><time>2026-03</time><a href="x">題名</a>${extra}</li></ul></main>${FAB}`;
+    `<main><h1>Writing</h1>${LEAD}<ul><li><time>2026-03</time><a href="x">題名</a>${extra}</li></ul></main>${FAB}`;
   it('月と題名のほかの文を指摘する', () => {
     expect(checkPage('writing.html', row())).toEqual([]);
     expect(checkPage('writing.html', row('<p>要約</p>'))).toHaveLength(1);
@@ -122,7 +129,11 @@ describe('トップの表紙より下', () => {
     `<li class="shelf-item">${fig}<h3><a href="/x">OrgFlow</a></h3><p>${short}</p>${extra}</li>`;
   const pick = tile().replace('shelf-item', 'pick');
   const article = '<li><a href="https://example.com">題名</a></li>';
-  const shelf = (id, body, { lead = '短い説明', count = '9' } = {}) =>
+  const shelf = (
+    id,
+    body,
+    { lead = '短い説明', count = String(body.split('<li').length - 1) } = {},
+  ) =>
     `<section id="${id}" class="shelf"><div class="shelf-head"><span class="shelf-count">${count}</span><h2><a href="/${id}">${id}<span>→</span></a></h2><p class="shelf-lead">${lead}</p></div>${body}</section>`;
   const top = ({
     tiles = tile(),
@@ -162,6 +173,14 @@ describe('トップの表紙より下', () => {
     expect(check({ ids: ['tools'] })).toContain('トップの段が projects・tools・writing');
     expect(check({ head: { count: '' } })).toContain('projects の段に件数が無い');
     expect(check({ head: { lead: 'あ'.repeat(25) } })).toContain('説明が 25 字');
+  });
+  it('並べきれない件数があるのに「すべて見る」が無い・件数が違うと指摘する', () => {
+    const all = (n) =>
+      `</ul><p class="shelf-all"><a href="/projects">すべて見る（${n} 件）</a></p><ul>`;
+    const head = { count: '12' };
+    expect(check({ head })).toContain('「すべて見る（12）」が無い');
+    expect(check({ head, tiles: tile() + all(11) })).toContain('「すべて見る（12）」が無い');
+    expect(check({ head, tiles: tile() + all(12) })).toBe('');
   });
   it('説明文や、記事の要約が戻ると指摘する', () => {
     expect(check({ extra: '<p>このサイトの説明</p>' })).toContain('段の中身のほかに文がある');

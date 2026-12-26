@@ -18,6 +18,7 @@ const groups = groupArticlesBySeries(articles);
   <h1>
     Writing<span class="section-note">{articles.length} 本</span>
   </h1>
+  <p class="lead">{sectionLead('writing')}</p>
   {[...groups.entries()].map(([series, list]) => (
     <>
       {/* トップの図の連載名から飛んでくる先（seriesAnchor） */}

@@ -1,7 +1,7 @@
 ---
 title: OrgFlow
 short: 申請・承認の業務 API
-summary: 会社の申請・承認の業務を扱う API（Java / Spring Boot）。複数の会社で共有してもデータが混ざらない仕組みや、権限・承認の流れを題材に、AI に相談しながら自力で設計・実装している学習用の作品。
+summary: 会社の申請・承認を扱う API（Java / Spring Boot）。複数の会社で共有してもデータが混ざらない仕組みと、権限・承認の流れを、AI に相談しながら自力で設計・実装している。
 repo: https://github.com/n-yoshida-dev/orgflow
 visibility: public
 audience: study
@@ -12,9 +12,19 @@ featured: true
 order: 1
 systems: [ai-assisted-development, learning-system]
 highlights:
-  - 「何を・なぜ決めたか」の記録（ADR）を 40 本公開
-  - ログインから申請の下書きまで動く。申請の提出より先は一時停止中
+  - 設計判断の記録（ADR）を 40 本公開
+  - ログインから申請の下書きまで動く。その先は一時停止中
   - 判断：会社ごとのデータの境界は、DB の制約で守る
+evidence:
+  - label: 判断
+    text: tenant_id で会社ごとに分ける
+    url: https://github.com/n-yoshida-dev/orgflow/blob/bd079621c6ece45f70e53d56cea1b9615341ad97/docs/adr/ADR-015-shared-db%E5%89%8D%E6%8F%90%E3%81%A7tenant_id%E3%81%AB%E3%82%88%E3%82%8A%E5%88%86%E9%9B%A2%E3%81%99%E3%82%8B.md
+  - label: コード
+    text: 他社の部門への申請は DB が拒む
+    url: https://github.com/n-yoshida-dev/orgflow/blob/bd079621c6ece45f70e53d56cea1b9615341ad97/api/src/main/resources/db/migration/V6__create_requests_and_audit_logs.sql#L35-L36
+  - label: テスト
+    text: 所属外の部門への申請を断る
+    url: https://github.com/n-yoshida-dev/orgflow/blob/bd079621c6ece45f70e53d56cea1b9615341ad97/api/src/test/java/com/yoshida/orgflow/service/RequestServiceTest.java#L87-L106
 ---
 
 ## 何を作っているか

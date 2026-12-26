@@ -97,6 +97,18 @@ const systems = (await getSystems()).filter((s) => d.systems.includes(s.id));
   )}
 
   <FoldedBody highlights={d.highlights} headings={headings}>
+    {d.evidence && (
+      <dl slot="evidence" class="detail-roles" aria-label="要点を確かめられる記録">
+        {d.evidence.map((e) => (
+          <div>
+            <dt>{e.label}</dt>
+            <dd>
+              <a href={e.url}>{e.text}</a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
     {d.stack.length > 0 && (
       <ul slot="before" class="tag-list" aria-label="主要技術">
         {d.stack.map((s) => (

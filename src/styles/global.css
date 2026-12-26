@@ -717,7 +717,7 @@ h1 + .lead {
   gap: 0.1rem 1.1rem;
 }
 
-/* 詳細ページの分担（自分で決めたこと・AI に任せたこと・自分で確かめたこと）。左に見出し、右に中身を、細い線で区切って並べる */
+/* 詳細ページの分担（自分で決めたこと・AI に任せたこと・自分で確かめたこと）と、要点を確かめられる記録（判断・コード・テスト）。左に見出し、右に中身を、細い線で区切って並べる */
 .detail-roles {
   margin: 1.25rem 0 0;
   border-top: 1px solid var(--line);
@@ -1342,6 +1342,7 @@ h1 + .lead {
   .meta a,
   .detail-actions a,
   .more-contents a,
+  .detail-roles a,
   .shelf-all a,
   .ask-notice a,
   .ask-notice button,
@@ -1354,6 +1355,7 @@ h1 + .lead {
   .meta a::after,
   .detail-actions a::after,
   .more-contents a::after,
+  .detail-roles a::after,
   .shelf-all a::after,
   .ask-notice a::after,
   .ask-notice button::after,

@@ -12,7 +12,7 @@ featured: true
 vibeCoding: true
 roles:
   decided: 何を見せるアプリにするか、画面の案、暮らしの前提
-  ai: コード、計算、税率などの制度の調べ
+  ai: コード、計算、税率などの制度の調査
   checked: 画面の言葉と使い方、仮に置いた値
 order: 4
 systems: [ai-assisted-development]

@@ -5,6 +5,7 @@ short: Claude Code プラグインの公開版
 summary: 個人開発で毎日使っている Claude Code の拡張機能（プラグイン）を、ほかの人も導入できる形にした公開のプラグイン集。最初の 1 つは、TODO.md から進捗表を作る todo-progress。
 repo: https://github.com/n-yoshida-dev/claude-code-toolkit
 visibility: public
+audience: anyone
 status: active
 period: 2026-10 〜
 stack: [Shell, Claude Code plugin, GitHub Actions, shellcheck]

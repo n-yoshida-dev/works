@@ -5,6 +5,7 @@ summary: 読みたい本と読書の記録をまとめ、次に読む 1 冊を A
 repo: https://github.com/n-yoshida-dev/reading-log
 site: https://n-yoshida-dev.github.io/reading-log/
 visibility: public
+audience: self
 status: active
 period: 2026-08 〜
 stack: [Markdown, Jekyll, GitHub Pages, ChatGPT Projects]

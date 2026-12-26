@@ -84,6 +84,14 @@ export const visibilityLabel: Record<Project['data']['visibility'], string> = {
   archived: 'Archive',
 };
 
+/** 見た人が使える物かの札。一覧と詳細ページに出す */
+export const audienceLabel: Record<Project['data']['audience'], string> = {
+  anyone: '誰でも使える',
+  read: '誰でも読める',
+  self: '自分用',
+  study: '学習用',
+};
+
 /** 記事の掲載先の表示名。other は名前を出さない（Writing ページとトップの Writing 節で使う） */
 export const platformLabel: Record<Article['data']['platform'], string> = {
   qiita: 'Qiita',
@@ -118,7 +126,8 @@ export function projectToMarkdown(p: Project, site: URL | undefined, articles: A
     '',
     d.summary,
     '',
-    `- 公開状態: ${visibilityLabel[d.visibility]}`,
+    `- 使える人: ${audienceLabel[d.audience]}`,
+    `- リポジトリの公開状態: ${visibilityLabel[d.visibility]}`,
     `- 状態: ${statusLabel[d.status]}`,
   ];
   if (d.period) lines.push(`- 期間: ${d.period}`);

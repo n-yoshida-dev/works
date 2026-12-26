@@ -5,6 +5,7 @@ summary: 自転車に実在のカゴやバッグを付け替えて、付けた�
 repo: https://github.com/n-yoshida-dev/bike-look-3d
 site: https://bike-look-3d.yoshida-apps.workers.dev/
 visibility: private
+audience: anyone
 status: active
 period: 2026-12 〜
 stack: [React, TypeScript, Three.js, React Three Fiber, Blender, Python, Vite, Cloudflare Workers]

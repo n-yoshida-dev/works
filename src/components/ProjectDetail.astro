@@ -9,6 +9,7 @@ import ProjectArticles from './ProjectArticles.astro';
 import RelatedRows from './RelatedRows.astro';
 import {
   getSystems,
+  audienceLabel,
   statusLabel,
   AI_CODED_NOTE,
   publicRepoUrl,
@@ -27,8 +28,9 @@ const path = projectPath(project.id, d);
 const parent =
   d.kind === 'tool' ? { href: '/tools', label: 'Tools' } : { href: '/projects', label: 'Projects' };
 const repo = publicRepoUrl(d);
-/** 期間・状態・分担の 1 行（作品ごとの分担があれば、下の表に任せる）。リポジトリのリンクが無い理由（非公開）もここで分かるようにする */
+/** 使える人・期間・状態・分担の 1 行（作品ごとの分担があれば、下の表に任せる）。リポジトリのリンクが無い理由（非公開）もここで分かるようにする */
 const facts = [
+  audienceLabel[d.audience],
   d.period,
   statusLabel[d.status],
   d.visibility === 'private' && 'リポジトリは非公開',

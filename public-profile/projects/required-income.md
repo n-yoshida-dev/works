@@ -5,6 +5,7 @@ summary: 家・車・子の大学・老後など、家族のやりたいこと�
 repo: https://github.com/n-yoshida-dev/required-income
 site: https://n-yoshida-dev.github.io/required-income/
 visibility: public
+audience: anyone
 status: active
 period: 2026-08 〜
 stack: [React, TypeScript, Vite, React Router, Zod, Vitest, Playwright, GitHub Pages]

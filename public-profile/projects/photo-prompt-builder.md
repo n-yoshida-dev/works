@@ -5,6 +5,7 @@ summary: 思い出の写真を ChatGPT や Gemini で加工するための英語
 repo: https://github.com/n-yoshida-dev/photo-prompt-builder
 site: https://n-yoshida-dev.github.io/photo-prompt-builder/
 visibility: public
+audience: anyone
 status: active
 period: 2026-09 〜
 stack: [React, TypeScript, Vite, Vitest, GitHub Pages]

@@ -6,7 +6,7 @@ import { checkPage, checkCss } from '../scripts/check-look.mjs';
 const FAB = '<button class="ask-trigger ask-fab">Ask<br>AI</button>';
 const FIG = '<svg class="fig" viewBox="0 0 96 64"><path d="M0 0"></path></svg>';
 const item = ({ fig = FIG, short = '申請・承認の業務 API', extra = '' } = {}) =>
-  `<li class="index-item">${fig}<div class="index-text"><h3><a href="/x">OrgFlow</a></h3><p>${short}</p>${extra}</div><p class="index-state"><span>Private</span></p><span class="index-go">→</span></li>`;
+  `<li class="index-item">${fig}<div class="index-text"><h3><a href="/x">OrgFlow</a></h3><p>${short}</p>${extra}</div><p class="index-state"><span>自分用</span></p><span class="index-go">→</span></li>`;
 const projects = (first = item(), rows = 'index-rows', lead = '') =>
   `<main><h1>Projects</h1>${lead}<h2>主なプロジェクト</h2><ul class="index-grid">${first}</ul><h2>そのほか・実験</h2><ul class="${rows}">${item()}</ul></main>${FAB}`;
 /** 詳細ページの上の部分：要約・絵・要点 */

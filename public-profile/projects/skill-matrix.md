@@ -5,6 +5,7 @@ summary: 学習の記録を AI が読み、分野ごとの理解度を判定し�
 repo: https://github.com/n-yoshida-dev/skill-matrix
 site: https://n-yoshida-dev.github.io/skill-matrix/
 visibility: public
+audience: self
 status: active
 period: 2026-08 〜
 stack: [Go, TypeScript, React, Vite, JSON, GitHub Actions, GitHub Pages]

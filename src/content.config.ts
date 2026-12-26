@@ -9,6 +9,12 @@ import { ICON_NAMES } from './lib/icons';
 /** 掲載する repo の公開状態。Private でも「存在と目的」は載せる（中身は載せない） */
 const visibility = z.enum(['public', 'private', 'archived']);
 
+/**
+ * 見た人が使える物か。リポジトリの公開状態（visibility）とは別に持つ（非公開でも、公開サイトを誰でも使える作品があるため）。
+ * anyone は誰でも使える、read は誰でも読める読み物、self は自分用（見られるだけの物も含む）、study は学習用
+ */
+const audience = z.enum(['anyone', 'read', 'self', 'study']);
+
 /** 関わり方。「何を作ったか」より「何を担ったか」を示すために持つ */
 const projectStatus = z.enum(['active', 'paused', 'done', 'archived']);
 
@@ -42,6 +48,7 @@ const projects = defineCollection({
     /** 公開サイトがあれば */
     site: z.url().optional(),
     visibility,
+    audience,
     status: projectStatus,
     /** 例：2026-03 〜 */
     period: z.string().optional(),

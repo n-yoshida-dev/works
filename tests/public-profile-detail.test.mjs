@@ -39,3 +39,20 @@ describe('コードを AI が書いた作品の印（vibeCoding）', () => {
     expect(/^vibeCoding: true$/m.test(skillMatrix.frontmatter)).toBe(true);
   });
 });
+
+describe('使える物かの札（audience）', () => {
+  it('「誰でも使える」作品は、公開サイトか公開リポジトリを持つ', async () => {
+    const dir = path.join(root, 'projects');
+    const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+    const anyone = [];
+    for (const f of files) {
+      const { frontmatter } = await readEntry(path.join(dir, f));
+      if (!/^audience: (anyone|read)$/m.test(frontmatter)) continue;
+      anyone.push(f);
+      expect(frontmatter, `${f} に、開ける行き先が無い`).toMatch(
+        /^(site: \S|visibility: public$)/m,
+      );
+    }
+    expect(anyone.length).toBeGreaterThan(0);
+  });
+});

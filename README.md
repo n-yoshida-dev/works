@@ -111,6 +111,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
   `vibeCoding: true` はコードを AI が書いた作品に付ける（詳細ページ・Markdown 版・llms.txt に、自分と AI の分担が 1 行で出る）。
   `roles`（`decided` 自分で決めたこと・`ai` AI に任せたこと・`checked` 自分で確かめたこと）は、作品ごとの分担。書くと、詳細ページと Markdown 版で 1 行の代わりに出る。
   その作品の判断の記録で確かめられることだけを書き、確かめられない作品には書かない。機械の検査は `checked` に入れない。
+  `audience` は見た人が使える物か。`anyone`（誰でも使える。公開サイトか公開リポジトリが要る）・`read`（誰でも読める事例集など）・`self`（自分用）・`study`（学習用）から選んで必ず書く（無いとビルドが落ちる）。
   `visibility: private` の作品は `repo` を書いても、サイトにはリポジトリへのリンクを出さない（開くと 404 になるため）
 - **仕組みを足す**：`public-profile/systems/<slug>.md` を作る。`order` で並び順
 - **トップと一覧ページの一言**：`short` に 24 字以内で書く（句点なし。破ると `npm run build` が落ちる）

@@ -10,7 +10,7 @@
 
 | コレクション | 場所 | 主な項目 | 用途 |
 |---|---|---|---|
-| `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / screen / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
+| `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ audience（anyone・read・self・study）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / screen / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
 | `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
 | `pages` | `profile.md` だけ | title / description / updated / intro / picks / links | トップの自己紹介・代表作・外部リンクと、Markdown 版の本文 |
 | `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary / projects | Writing。`projects` は記事が扱う作品の slug で、その作品の詳細ページにも出す（2026-12-25）。`platform: note` の記事は作品の詳細ページにだけ出し、記事一覧とトップ（それぞれの本数も）には入れない（2026-12-25）。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（2026-12-22） |
@@ -21,6 +21,7 @@
 - `highlights` は詳細ページの要点。どの作品・仕組みにも書く（無いとビルドが落ちる）。3 行まで。本文に書いた事実だけから作る
   判断したこと・失敗して直したことを、機能の説明より優先する（2026-12-23）
 - `screen` は実際の画面の写真。架空のデータの画面か、人のデータが出ない画面のある作品だけが持ち、詳細ページで線の絵の代わりに出す（2026-12-23。人のデータが出ない画面は 2026-12-25）
+- `audience` は見た人が使える物か（誰でも使える・誰でも読める・自分用・学習用）。リポジトリの公開状態（`visibility`）とは別に、どの作品にも書く（2026-12-26）
 - `featured: false` の作品は一覧の「そのほか・実験」にまとめ、1 行 1 件の小さい形で出す（§4）
 - `vibeCoding: true` はコードを AI が書いた作品。詳細ページ・Markdown 版・`llms.txt` に、自分と AI の分担を同じ 1 行で出す（トップと一覧ページには出さない。2026-12-23）
 - `roles` は作品ごとの分担（自分で決めたこと・AI に任せたこと・自分で確かめたこと）。判断の記録で確かめられる作品だけが持ち、詳細ページと Markdown 版では上の 1 行の代わりに出す（2026-12-23）
@@ -92,9 +93,9 @@
 - **一覧ページ（`/projects`・`/tools`・`/systems`）の 1 件は、線の絵・題名・短い一言（`short`）だけ**。枠で囲まず 2 列に並べ、件数が奇数なら先頭を 2 列分の幅にする。
   `/projects` の「そのほか・実験」だけは、線で区切った 1 行 1 件（小さい絵・題名と一言・状態・→）にして、主なプロジェクトを目立たせる。行の全体がリンク（2026-12-23）。
   ページの説明文・技術・期間・備考・リンクは置かず、詳細ページに任せる。
-  状態は、ふつう（公開・進行中）と違うときだけ絵の右上に出す。絵の形は `src/lib/figures.ts`（全件にあることをテストで確かめる）。一覧には画面の写真を使わない（理解度や金額が写り、更新のたびに古くなるため。2026-12-23）
+  絵の右上に、使える物かの札（`audience`）を全部の作品に出し、状態はふつう（進行中）と違うときだけ添える。リポジトリの公開状態は一覧に出さない（2026-12-26）。絵の形は `src/lib/figures.ts`（全件にあることをテストで確かめる）。一覧には画面の写真を使わない（理解度や金額が写り、更新のたびに古くなるため。2026-12-23）
 - **`/writing`** は見出しに本数を添え、連載ごとに「公開した月・題名」を並べる。**`/ask`** は一文とボタンを先に出し、プロンプトの全文・AI が読むもの・答えの確かめ方は畳む（2026-12-23）
-- **詳細ページ**は、どのページも同じ順に見せる：題名・`short` → 要約（`summary`）→ 開くボタン（公開サイト・GitHub）→ 期間・状態の 1 行 → 線の絵か実際の画面 → 分担（`roles` のある作品だけ）→ 要点（`highlights`）→「詳しく読む」→ この作品の記事 → 関連（2026-12-23）
+- **詳細ページ**は、どのページも同じ順に見せる：題名・`short` → 要約（`summary`）→ 開くボタン（公開サイト・GitHub）→ 使える人・期間・状態の 1 行 → 線の絵か実際の画面 → 分担（`roles` のある作品だけ）→ 要点（`highlights`）→「詳しく読む」→ この作品の記事 → 関連（2026-12-23）
   - 開いた直後に見える文字は 400 字以内。技術と本文は「詳しく読む」（`<details>`）に畳み、開く前に中身が分かるよう本文の見出しを 5 つまでリンクで添える。見出しを押すと本文が開いてその場所へ、「詳しく読む」を押すと開いた中身の頭へ動く（`src/scripts/open-detail.ts`。2026-12-26）
   - その作品を扱う記事があれば、「この作品の記事 n 本」に畳んで、公開した月と題名を古い順に並べる（2026-12-25）
   - 関連する仕組み・作品は、一覧の行と同じ形（絵・題名・一言・→）で 3 件まで見せ、残りは「ほか n 件」に畳む

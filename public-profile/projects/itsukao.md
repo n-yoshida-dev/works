@@ -4,6 +4,7 @@ short: ほしい物を買える月が分かる
 summary: ほしい物と、使えるお金・毎月の積立を入れると、どれをいつ買えるかを月の順に並べる Web アプリ。計算はブラウザの中だけで行い、入れた内容は外へ送らない。
 site: https://itsukao.yoshida-apps.workers.dev
 visibility: private
+audience: anyone
 status: active
 period: 2026-11 〜
 stack: [React, TypeScript, Vite, Cloudflare Workers]

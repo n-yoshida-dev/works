@@ -4,6 +4,7 @@ short: 家を建てる場所を町丁目で比較
 summary: 戸建てを建てる場所を、駅ではなく町丁目の単位で比べるためのアプリ。公開データを集計し、避けたい条件に当たる場所を外したうえで、重み付きの点数を地図に塗り分ける。
 repo: https://github.com/n-yoshida-dev/home-site-finder
 visibility: private
+audience: self
 status: paused
 period: 2026-08
 stack: [Go, PostGIS, GeoJSON, React, MapLibre]

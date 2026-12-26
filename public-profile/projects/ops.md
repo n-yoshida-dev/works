@@ -4,6 +4,7 @@ short: 定型の雑務を半自動で処理
 summary: 家計・タスク・買い物など、コーディング以外の定型の雑務を、Claude Code と一緒に半自動で片づけるためのリポジトリ。業務ごとに手順書を持ち、見落とし探しは機械に、最後の確認は人間に任せる。
 repo: https://github.com/n-yoshida-dev/ops
 visibility: private
+audience: self
 status: active
 period: 2026-08 〜
 stack: [Markdown, Python, Shell, Claude Code hooks]

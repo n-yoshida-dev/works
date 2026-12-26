@@ -190,7 +190,7 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
 - [x] W18【レビュー】7 つの立場のレビューで見つかった所の直し（PR 60〜64）。見た目と仕様が変わるので、マージの前に見てもらう（頼んだ日 2026-12-26）
   やってほしいこと：直す前と後の画面を見て、「OK」か、困る所を返す → 答え：OK（2026-12-26）
 - [ ] W19【作業】ドメイン n-yoshida.dev を Cloudflare で買い、Vercel へ向ける（頼んだ日 2026-12-26）
-  やってほしいこと：https://dash.cloudflare.com/?to=/:account/registrar/register で買い、DNS の画面に 2 行足して「できた」と返す
+  やってほしいこと：https://dash.cloudflare.com/?to=/:account/registrar/register で買い、DNS の画面に 1 行（A・@・216.198.79.1・DNS のみ）足して「できた」と返す
 - [ ] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
   やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る
 - [x] W14【レビュー】検索結果に出る題名の形（PR 54）と、bike-look-3d のページ・一覧に 1 件増えた並び。仕様と見た目が変わるので、マージの前に見てもらう（頼んだ日 2026-12-25）

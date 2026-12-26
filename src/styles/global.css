@@ -759,14 +759,22 @@ h1 + .lead {
 .more[open] > summary {
   margin-bottom: 1rem;
 }
-/* 畳んだ本文の見出し。中に何があるかを、開く前に分かるようにする */
+/* 畳んだ本文の見出し。中に何があるかを開く前に分かるようにし、押すとその場所を開く */
 .more-contents {
-  display: block;
-  margin-top: 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-top: 1.25rem;
   font-size: 0.875rem;
-  font-weight: 400;
   color: var(--fg-muted);
-  word-break: auto-phrase;
+}
+.more-contents + .more {
+  margin-top: 0.5rem;
+}
+/* 「詳しく読む」や見出しへ動いたとき、画面の上の端にぴったり付けない */
+.more > summary,
+.more .prose :is(h2, h3) {
+  scroll-margin-top: 1rem;
 }
 .more .tag-list {
   margin-bottom: 1.5rem;
@@ -1310,6 +1318,7 @@ h1 + .lead {
   .side-links a,
   .meta a,
   .detail-actions a,
+  .more-contents a,
   .ask-notice a,
   .ask-notice button,
   .more > summary {
@@ -1320,6 +1329,7 @@ h1 + .lead {
   .side-links a::after,
   .meta a::after,
   .detail-actions a::after,
+  .more-contents a::after,
   .ask-notice a::after,
   .ask-notice button::after,
   .more > summary::after {
@@ -1333,6 +1343,7 @@ h1 + .lead {
   }
   .side nav,
   .side-links,
+  .more-contents,
   .detail-actions {
     row-gap: 1.25rem;
   }

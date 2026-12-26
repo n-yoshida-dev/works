@@ -1,12 +1,12 @@
 ---
 // 詳細ページ（Projects / Tools / Systems）の本文。要点（highlights）を先に出し、本文は長さによらず「詳しく読む」で畳む。
 // slot="before" には、本文の前に置く細かい情報（技術タグなど）を渡す。
-// <details> は開閉を HTML だけで行う標準の要素で、JavaScript を出さずに済む。
+// <details> は開閉を HTML だけで行う標準の要素。開いた中身が見える所まで動かすのだけを、短い JavaScript（src/scripts/open-detail.ts）で足す。
 interface Props {
   /** frontmatter の highlights。3 行まで */
   highlights: string[];
-  /** 本文の見出し（render() が返すもの）。畳んだままでも中に何があるか分かるように、大きい見出しだけを添える */
-  headings: { depth: number; text: string }[];
+  /** 本文の見出し（render() が返すもの）。畳んだままでも中に何があるか分かるように、大きい見出しだけを添え、押すとその場所を開く */
+  headings: { depth: number; slug: string; text: string }[];
 }
 const { highlights, headings } = Astro.props;
 /** 添える見出しの数。長い本文で並べすぎない */
@@ -14,9 +14,7 @@ const MAX_CONTENTS = 5;
 const sections = headings
   .filter((h) => h.depth === 2)
   // 「1. 〜」の番号と、括弧の中の補足は、並べて見せるときは落とす
-  .map((h) => h.text.replace(/^\d+\.\s*/, '').replace(/（.*?）/g, ''));
-const contents =
-  sections.slice(0, MAX_CONTENTS).join(' / ') + (sections.length > MAX_CONTENTS ? ' など' : '');
+  .map((h) => ({ slug: h.slug, text: h.text.replace(/^\d+\.\s*/, '').replace(/（.*?）/g, '') }));
 ---
 
 <ul class="highlights detail-highlights">
@@ -24,13 +22,22 @@ const contents =
     <li>{h}</li>
   ))}
 </ul>
-<details class="more">
-  <summary>
-    詳しく読む
-    {contents && <span class="more-contents">{contents}</span>}
-  </summary>
+{/* 見出しのリンクは <summary> の中に置かない。中に置くと、文字を押したときに移動せず閉じてしまう */}
+{sections.length > 0 && (
+  <nav class="more-contents" aria-label="本文の見出し">
+    {sections.slice(0, MAX_CONTENTS).map((s) => (
+      <a href={`#${s.slug}`}>{s.text}</a>
+    ))}
+    {sections.length > MAX_CONTENTS && <span>など</span>}
+  </nav>
+)}
+<details class="more" data-body>
+  <summary>詳しく読む</summary>
   <slot name="before" />
   <div class="prose">
     <slot />
   </div>
 </details>
+<script>
+  import '../scripts/open-detail';
+</script>

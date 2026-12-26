@@ -21,6 +21,6 @@ Astro の静的サイトで、コンテンツは `public-profile/` の Markdown 
 - **作品・仕組み・記事を足しても、2026-12-23 に決めた見せ方を保つ**（SPEC §4）。トップの表紙より下はProjects・Tools・Systems・Writing の 4 段（件数と、小さく並べた中身。作品は 1 段 10 件・記事は 4 本まで）だけ、一覧は線の絵・題名・24 字以内の一言だけにし、説明は詳細ページの畳んだ本文に書く。
   `npm run check:look` が落ちたら中身を直し、上限や規則はゆるめない。見せ方を変えるのはユーザーが決めたときだけ
 - **frontmatter の項目を増やすときは `src/content.config.ts` と `README.md`「コンテンツの更新」を同時に直す**
-- **ライブラリを増やさない。** 素の CSS、JavaScript は Ask AI のコピーだけ。追加するなら `KNOWLEDGE.md` に理由を書く
+- **ライブラリを増やさない。** 素の CSS、JavaScript は Ask AI のコピーと、「詳しく読む」を開いたときの移動だけ。追加するなら `KNOWLEDGE.md` に理由を書く
 - `frontend/` `backend/` には分けない（サイトがリポジトリ直下）。そのため apps-workflow の `check-edited.sh` は効かない。編集後は `npm run typecheck` を、コミットの前は README の「CI と同じ検査」を自分で回す
 - git の作者メールは noreply（`git config user.email` をこのリポジトリに設定済み）。Gmail で commit しない

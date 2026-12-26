@@ -62,6 +62,14 @@ describe('詳細ページと /ask', () => {
     expect(checkPage('projects/a.html', detail('あ'.repeat(390)))).toEqual([]);
     expect(checkPage('projects/a.html', detail('あ'.repeat(391)))).toHaveLength(1);
   });
+  it('見出しのリンクが開閉のボタンの中にある・行き先が無いと指摘する', () => {
+    const inside = '<details class="more"><summary>詳しく読む<a href="#x">x</a></summary>';
+    expect(checkPage('projects/a.html', detail('短い', inside)).join()).toContain('ボタンの中に');
+    const nav = (id) =>
+      `<nav class="more-contents"><a href="#a">課題</a></nav><details class="more"><summary>詳しく読む</summary><h2 id="${id}">課題</h2>`;
+    expect(checkPage('projects/a.html', detail('短い', nav('a')))).toEqual([]);
+    expect(checkPage('projects/a.html', detail('短い', nav('b'))).join()).toContain('行き先が無い');
+  });
   it('要約・絵・要点が、見える所に無いと指摘する', () => {
     const without = (part) =>
       checkPage('tools/a.html', detail('短い', undefined, HEAD.replace(part, ''))).join();

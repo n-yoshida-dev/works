@@ -163,6 +163,13 @@ function checkDetail(file, page) {
     problems.push('本文が「詳しく読む」に畳まれていない');
   // 本文が短いと文字数では気付けないので、開いた details そのものを止める
   if (/<details[^>]*\sopen/.test(mainOf(page))) problems.push('本文が最初から開いている');
+  // 開閉のボタンの中のリンクや見出し名は、押すと移動せずに閉じてしまう（2026-12-26）
+  if (matches(mainOf(page), /<summary[\s\S]*?<\/summary>/g).some((s) => /<a[\s>]/.test(s)))
+    problems.push('「詳しく読む」のボタンの中にリンクがある（外に置く）');
+  const ids = new Set([...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const contents = page.match(/<nav class="more-contents"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  for (const [, hash] of contents.matchAll(/href="#([^"]*)"/g))
+    if (!ids.has(hash)) problems.push(`本文の見出しのリンク #${hash} の行き先が無い`);
   const n = lengthOf(textOf(visibleOf(page)));
   if (n > MAX_DETAIL)
     problems.push(

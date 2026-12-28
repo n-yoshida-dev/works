@@ -8,8 +8,9 @@ describe('前の URL からの転送（vercel.json）', () => {
   it('前のホストだけを、同じパスの新しい URL へ恒久に送る', () => {
     expect(byHost).toHaveLength(1);
     const [rule] = byHost;
-    expect(rule.source).toBe('/:path*');
-    expect(rule.destination).toBe('https://n-yoshida.dev/:path*');
+    // 「/:path*」はトップ（/）に当たらず、トップだけ転送されなかったので「/(.*)」で書く
+    expect(rule.source).toBe('/(.*)');
+    expect(rule.destination).toBe('https://n-yoshida.dev/$1');
     expect(rule.permanent).toBe(true);
   });
 

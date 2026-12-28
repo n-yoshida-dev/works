@@ -4,9 +4,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "n-yoshida-works\\.vercel\\.app" }],
-      "destination": "https://n-yoshida.dev/:path*",
+      "destination": "https://n-yoshida.dev/$1",
       "permanent": true
     },
     {

@@ -1,0 +1,10 @@
+# Cloudflare Workers での応答の設定
+# 日本語の Markdown が文字化けしないように、文字コードを添える
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+# 中身が変わると名前も変わるファイルは、長く覚えてもらう
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+# 確かめるための URL は、検索に載せない
+https://works.yoshida-apps.workers.dev/*
+  X-Robots-Tag: noindex

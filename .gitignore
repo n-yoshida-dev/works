@@ -36,3 +36,6 @@ coverage/
 # Astro
 .astro/
 .vercel/
+
+# Cloudflare（wrangler の手元の作業用）
+.wrangler/

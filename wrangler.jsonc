@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers に、ビルドした dist/ だけを置く設定。サーバーで動くプログラム（main）は無い
+  "$schema": "https://developers.cloudflare.com/schemas/wrangler-config.json",
+  // Cloudflare の画面で付ける名前と同じにする（違うとビルドが止まる）
+  "name": "works",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    // /projects/orgflow のような、拡張子と末尾のスラッシュが無い URL にそろえる
+    "html_handling": "drop-trailing-slash",
+  },
+  // n-yoshida.dev の行き先を切り替える前に、workers.dev の URL で中身を確かめる
+  "workers_dev": true,
+  // main に入る前の版を、だれでも開ける URL で出さない
+  "preview_urls": false,
+}

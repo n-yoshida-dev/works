@@ -204,8 +204,8 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
   やってほしいこと：今と見本を並べた画像を見て、「OK」か、直したい所を返す → 答え：OK（2026-12-29）
 - [ ] W24【作業】GitHub で babyfood-check のリポジトリを削除する（頼んだ日 2026-12-29）
   やってほしいこと：https://github.com/n-yoshida-dev/babyfood-check/settings のいちばん下の「Delete this repository」から削除して「消した」と返す
-- [ ] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
-  やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る
+- [x] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
+  やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る → 答え：Claude に任せる。ブラウザで n-yoshida.dev 全体を登録し、サイトマップも送った（2026-12-29）
 - [x] W14【レビュー】検索結果に出る題名の形（PR 54）と、bike-look-3d のページ・一覧に 1 件増えた並び。仕様と見た目が変わるので、マージの前に見てもらう（頼んだ日 2026-12-25）
   やってほしいこと：画面の画像を見て、「OK」か、直したい所を返す → 答え：3 本とも公開してよい（2026-12-25）
 - [x] W15【レビュー】作品のページに出す「この作品の記事」の見せ方（頼んだ日 2026-12-25）

@@ -161,7 +161,9 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
   結果：主なプロジェクトに入れ、見本データの実際の画面と「公開サイトを開く」のボタンを置いた
 - [x] Projects をアプリだけにし、仕組みを Systems へ移す。代表作を入れ替え、babyfood-check を外す（2026-12-29。`logs/decisions.md`）
   完了条件：Projects に仕組みが無く、OrgFlow が「学習用」の区分にあり、代表作 3 件にワークフローが無い。移した 3 件と外した 1 件の前の URL が、本番で新しい行き先へ転送される
-  結果：表示はビルドしたページで確かめた。本番の転送は、マージのあとに確かめる
+  結果：表示と、前の URL からの転送を本番で確かめた（2026-12-29）
+- [x] Projects の「学習用」の行から、見出しと同じ言葉の札を外す（2026-12-29。`logs/decisions.md`）
+  完了条件：`/projects` の OrgFlow の行に「学習用」の札が無く、「一時停止」は残る。ほかの作品の札は変わらない
 
 ## 確認待ち（本人）
 
@@ -202,8 +204,8 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
   やってほしいこと：https://github.com/n-yoshida-dev/works の「About」の歯車を押し、「Website」を https://n-yoshida.dev にする → 答え：Claude がブラウザで直した（2026-12-28）
 - [x] W23【レビュー】アプリと仕組みを分けた並びと、代表作の入れ替え。見た目と仕様が変わるので、マージの前に見てもらう（頼んだ日 2026-12-29）
   やってほしいこと：今と見本を並べた画像を見て、「OK」か、直したい所を返す → 答え：OK（2026-12-29）
-- [ ] W24【作業】GitHub で babyfood-check のリポジトリを削除する（頼んだ日 2026-12-29）
-  やってほしいこと：https://github.com/n-yoshida-dev/babyfood-check/settings のいちばん下の「Delete this repository」から削除して「消した」と返す
+- [x] W24【作業】GitHub で babyfood-check のリポジトリを削除する（頼んだ日 2026-12-29）
+  やってほしいこと：https://github.com/n-yoshida-dev/babyfood-check/settings のいちばん下の「Delete this repository」から削除して「消した」と返す → 答え：削除した（2026-12-29）
 - [x] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
   やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る → 答え：Claude に任せる。ブラウザで n-yoshida.dev 全体を登録し、サイトマップも送った（2026-12-29）
 - [x] W14【レビュー】検索結果に出る題名の形（PR 54）と、bike-look-3d のページ・一覧に 1 件増えた並び。仕様と見た目が変わるので、マージの前に見てもらう（頼んだ日 2026-12-25）

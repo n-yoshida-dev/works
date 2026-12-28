@@ -15,7 +15,7 @@
 ## 進捗
 
 ```
-進捗（TODO.md より自動集計・2026-12-26） / Progress from TODO.md
+進捗（TODO.md より自動集計・2026-12-28） / Progress from TODO.md
 
                      完了率  残り/全体  フェーズ   (done %, open/total, phase)
 ████████████████████  100%     0 / 1     フェーズ1：初期化
@@ -23,7 +23,7 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 11    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：2 件（回答済み 16 件） / Waiting: 2 open, 16 answered
+回答待ち：1 件（回答済み 17 件） / Waiting: 1 open, 17 answered
 保留（合計に含めない）：3 件（済み 0 件） / On hold (not in total): 3 open, 0 done
 公開後（合計に含めない）：1 件（済み 36 件） / After release (not in total): 1 open, 36 done
 

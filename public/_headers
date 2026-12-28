@@ -1,7 +1,9 @@
 # Cloudflare Workers での応答の設定
-# 日本語の Markdown が文字化けしないように、文字コードを添える
+# 日本語の Markdown と llms.txt が文字化けしないように、文字コードを添える
 /*.md
   Content-Type: text/markdown; charset=utf-8
+/*.txt
+  Content-Type: text/plain; charset=utf-8
 # 中身が変わると名前も変わるファイルは、長く覚えてもらう
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

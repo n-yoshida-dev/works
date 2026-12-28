@@ -85,7 +85,7 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
   結果：本人の見立ては、経費申請のアプリは OrgFlow（申請・承認のワークフロー API）のことで、過去に何度も Gemini で Ask AI を試した記憶が残っていたというもの。本人が案 A を選び、3 つの AI 共通の答え方の指示に「前の会話の記憶を使わない・作品は出典にある名前で挙げる」を足した（`logs/decisions.md` 2026-11-13）
 - [x] 前身の TODO の保留 7 件（文面の細かいレビュー・自動取得・独自ドメイン・analytics・RAG）を、ここでやるか仕分ける（待ち：W8）
   結果：本人が案に「OK」。やめる 4 件（スキルの自動生成・GitHub と Qiita の自動取得・自前の AI チャット）、保留 3 件（H2〜H4）（`logs/decisions.md` 2026-11-15）
-- [ ] Qiita のプロフィールに本番の URL を載せるか（本人の画面の操作。計画文書の T15 で「載せるなら新 URL」とされた分）
+- [ ] Qiita のプロフィールのサイトの URL を https://n-yoshida.dev に替える（本人の画面の操作。2026-12-28 に API で見ると、前の URL https://n-yoshida-works.vercel.app が載っている。元は「本番の URL を載せるか」）
 - [x] 2026-12-20 の GitHub の片付け（習作 3 件と ai-study-coach の削除、claude-plugins・app-template の非公開化）に合わせて載せ方を直す（ops の片付け案の「works は 7 か所」。本人が案に OK）
   完了条件：本番で、life-plan-simulator が公開中の required-income のカードになり、ai-use-cases が載り、過去の練習の欄が無く、休止中の 2 件が一覧の下にあり、OrgFlow が休止中で ADR 40 本、claude-plugins・app-template が Private
   結果：過去の練習の欄と life-plan-simulator の古い URL は、`vercel.json` で新しい行き先へ転送する。公開したら足す 2 件は、公開後の 2026-12-25 に足した

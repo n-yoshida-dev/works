@@ -1,0 +1,5 @@
+# Cloudflare Workers での転送。前に公開していたページの URL を、今のページへ送る
+/projects/life-plan-simulator /projects/required-income 308
+/projects/life-plan-simulator.md /projects/required-income.md 308
+/projects/archived /projects 308
+/projects/archived.md /projects 308

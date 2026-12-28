@@ -34,7 +34,10 @@ works/
 ```
 
 技術：[Astro](https://astro.build)（静的出力）+ TypeScript + 素の CSS。ライブラリは最小限にし、JavaScript は Ask AI のプロンプトのコピーだけ。
-ホスティングは Vercel（`vercel.json` は、URL の末尾スラッシュを揃える設定と、古い URL からの転送）。
+ホスティングは Vercel から Cloudflare Workers へ移す途中（2026-12-28）。どちらも main へのマージで自動でデプロイされる。
+
+- Cloudflare Workers：`wrangler.jsonc`（`dist/` だけを置く設定）、`public/_redirects`（前のページの URL からの転送）、`public/_headers`（文字コードとキャッシュ）
+- Vercel：`vercel.json`。移したあとも、前の URL（`n-yoshida-works.vercel.app`）からの転送のために残す
 
 ## ページ
 

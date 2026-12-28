@@ -18,6 +18,13 @@
 リンクは `<nav>` に分けて `<details>` の外に置いた。`<details>` は開いても画面が動かないので、開いた中身の頭へ動かす所だけ短い JavaScript（`src/scripts/open-detail.ts`）を足した。ライブラリは使っていない。
 閉じた `<details>` の中へのリンクを自動で開くかはブラウザによるので、こちらも JavaScript で開いてから動かす。
 
+### 2026-12-28：Cloudflare Workers には静的なファイルだけを置き、Vercel との差は設定ファイルで埋めた（Claude が選んだ）
+
+Workers は `vercel.json` を読まないので、転送は `public/_redirects`、文字コードとキャッシュは `public/_headers` に書いた。手元の `wrangler dev` で、全 25 ページ・転送・`.md` の文字コードが Vercel と同じになるのを見た。
+違いは 2 つ残る。`/projects/` や `/projects.html` を正しい URL へ送る番号が 308 でなく 307 になる。無い URL を開いたときは、本文の無い 404 になる。
+公開 URL は、Vercel が渡す環境変数をやめて `astro.config.mjs` に書いた。置き場所を切り替える間、どちらでビルドしても同じ URL を指すようにするため。
+`wrangler` は依存に足さず、Cloudflare の側で `npx wrangler deploy` を動かす。
+
 ### 2026-12-26：独自ドメインは、DNS が向いてから Vercel に足し、転送は最後に入れる（Claude が選んだ）
 
 Vercel は、プロジェクトに独自ドメインを足すと、次のデプロイから `VERCEL_PROJECT_PRODUCTION_URL` でそのドメインを渡す（いちばん短い独自ドメイン。無ければ `vercel.app`）。

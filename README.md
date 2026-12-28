@@ -1,7 +1,7 @@
 # works
 
 [Yoshida](https://github.com/n-yoshida-dev) の制作活動ハブ。
-自作アプリ（Projects）、開発に入れて使う部品（Tools）、AI・GitHub・自作ツールを組み合わせた開発・学習・知識管理の仕組み（Systems）、技術記事（Writing）を紹介する静的サイト。
+自作アプリ（Projects）、開発に入れて使う部品（Tools）、AI・GitHub・自作ツールを組み合わせて開発・学習・雑務を回す仕組み（Systems）、技術記事（Writing）を紹介する静的サイト。
 AI がこのサイトを調べるための入口（`/llms.txt`、各ページの Markdown 版、Ask AI ページ）も持つ。
 
 公開 URL：https://n-yoshida.dev
@@ -13,8 +13,8 @@ works/
 ├── public-profile/          ← 公開してよい情報だけの正本（手動管理の Markdown / JSON）
 │   ├── profile.md           ← トップの外部リンクと、Markdown 版に出す自己紹介の本文
 │   ├── articles.json        ← Writing（技術記事へのリンク）
-│   ├── projects/*.md        ← Projects と Tools（kind で分ける）。1 ファイル 1 リポジトリ
-│   └── systems/*.md         ← Systems。1 ファイル 1 仕組み
+│   ├── projects/*.md        ← Projects・Tools と、Systems の一部（kind で分ける）。1 ファイル 1 リポジトリ
+│   └── systems/*.md         ← Systems のうち読み物。1 ファイル 1 仕組み
 ├── src/
 │   ├── content.config.ts    ← public-profile の frontmatter の型（ここに合わないとビルドが失敗する）
 │   ├── lib/                 ← データ取得・Markdown 変換・Ask AI のプロンプト
@@ -110,12 +110,14 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 
 - **プロジェクトを足す**：`public-profile/projects/<slug>.md` を作る。frontmatter の項目は `src/content.config.ts` を参照。
   `kind: tool` にすると Projects ではなく Tools に出る（プラグイン・テンプレートなど、開発に入れて使う部品。省略すると `app`）。
+  `kind: system` にすると Systems に出る（アプリの形をしていない、作業を回す仕組みと事例集）。URL も `/systems/<slug>` になる。
   `featured: true` で主要プロジェクト（トップの Projects の段で先に並ぶ）、`false` で 「そのほか・実験」（Tools では使わない）。本文が空なら詳細ページは作られない（一覧だけに出る）。
   `vibeCoding: true` はコードを AI が書いた作品に付ける（詳細ページ・Markdown 版・llms.txt に、自分と AI の分担が 1 行で出る）。
   `roles`（`decided` 自分で決めたこと・`ai` AI に任せたこと・`checked` 自分で確かめたこと）は、作品ごとの分担。書くと、詳細ページと Markdown 版で 1 行の代わりに出る。
   その作品の判断の記録で確かめられることだけを書き、確かめられない作品には書かない。機械の検査は `checked` に入れない。
-  `audience` は見た人が使える物か。`anyone`（誰でも使える。公開サイトか公開リポジトリが要る）・`read`（誰でも読める事例集など）・`self`（自分用）・`study`（学習用）から選んで必ず書く（無いとビルドが落ちる）。
+  `audience` は見た人が使える物か。`anyone`（誰でも使える。公開サイトか公開リポジトリが要る）・`read`（誰でも読める事例集など）・`self`（自分用）・`study`（学習用。Projects の一覧で「学習用」の区分に出る）から選んで必ず書く（無いとビルドが落ちる）。
   `visibility: private` の作品は `repo` を書いても、サイトにはリポジトリへのリンクを出さない（開くと 404 になるため）
+- **載せている作品の `kind` を変える・外す**：URL が変わるので、前の URL からの転送を `public/_redirects` と `vercel.json` の両方に足す（食い違うと `npm run test` が落ちる）
 - **仕組みを足す**：`public-profile/systems/<slug>.md` を作る。`order` で並び順
 - **トップと一覧ページの一言**：`short` に 24 字以内で書く（句点なし。破ると `npm run build` が落ちる）
 - **トップと一覧ページの絵**：`src/lib/figures.ts` に、slug を名前にした線の絵を足す（作品か仕組みを足すときだけ。無いと `npm run test` が落ちる）

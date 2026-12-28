@@ -10,8 +10,8 @@
 
 | コレクション | 場所 | 主な項目 | 用途 |
 |---|---|---|---|
-| `projects` | `projects/*.md` | title / kind（app・tool）/ short / summary / repo / site / visibility（public・private・archived）/ audience（anyone・read・self・study）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / screen / evidence / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools に出す。1 ファイル 1 リポジトリ |
-| `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物 |
+| `projects` | `projects/*.md` | title / kind（app・tool・system）/ short / summary / repo / site / visibility（public・private・archived）/ audience（anyone・read・self・study）/ status（active・paused・done・archived）/ period / stack / featured / vibeCoding / screen / evidence / roles / order / systems / highlights | `kind: app`（省略時）は Projects、`kind: tool` は Tools、`kind: system` は Systems に出す。1 ファイル 1 リポジトリ |
+| `systems` | `systems/*.md` | title / short / summary / order / components / highlights | Systems。開発・学習・読書の仕組みの読み物。`kind: system` の作品と `order` の順に混ぜて並べる |
 | `pages` | `profile.md` だけ | title / description / updated / intro / picks / links | トップの自己紹介・代表作・外部リンクと、Markdown 版の本文 |
 | `articles` | `articles.json` | id / title / url / platform / publishedAt / tags / series / summary / projects | Writing。`projects` は記事が扱う作品の slug で、その作品の詳細ページにも出す（2026-12-25）。`platform: note` の記事は作品の詳細ページにだけ出し、記事一覧とトップ（それぞれの本数も）には入れない（2026-12-25）。連載（series）ごとにまとめ、連載の中は古い順。連載どうしは最初の記事が古い順（2026-12-22） |
 
@@ -22,6 +22,8 @@
   判断したこと・失敗して直したことを、機能の説明より優先する（2026-12-23）
 - `screen` は実際の画面の写真か、架空のデータで作った見本（見本は `note` に見本だと書く。2026-12-26）。写真は架空のデータの画面か、人のデータが出ない画面のある作品だけに使う。詳細ページで線の絵の代わりに出す（2026-12-23。人のデータが出ない画面は 2026-12-25）
 - `audience` は見た人が使える物か（誰でも使える・誰でも読める・自分用・学習用）。リポジトリの公開状態（`visibility`）とは別に、どの作品にも書く（2026-12-26）
+- `kind: system` は、アプリの形をしていない、作業を回す仕組みと、その事例集（2026-12-29）
+- `audience: study` の作品は、Projects の一覧で「学習用」の区分に分ける（`featured` より優先。2026-12-29）
 - `featured: false` の作品は一覧の「そのほか・実験」にまとめ、1 行 1 件の小さい形で出す（§4）
 - `vibeCoding: true` はコードを AI が書いた作品。詳細ページ・Markdown 版・`llms.txt` に、自分と AI の分担を同じ 1 行で出す（トップと一覧ページには出さない。2026-12-23）
 - `evidence` は要点を確かめられる記録（判断・コード・テスト）へのリンク。3 つまでで、無くてよい（2026-12-26）
@@ -39,7 +41,7 @@
 | `/` | トップ。表紙・件数と中身を並べた 4 段（§4） | `/profile.md` |
 | `/projects`・`/projects/<slug>` | Projects の一覧（`kind: app`）と詳細 | `/projects/<slug>.md` |
 | `/tools`・`/tools/<slug>` | Tools の一覧（`kind: tool`）と詳細 | `/tools/<slug>.md` |
-| `/systems`・`/systems/<slug>` | Systems の一覧と詳細 | `/systems/<slug>.md` |
+| `/systems`・`/systems/<slug>` | Systems の一覧と詳細（読み物の仕組みと、`kind: system` の作品） | `/systems/<slug>.md` |
 | `/writing` | 技術記事の一覧（連載ごと） | `/writing.md` |
 | `/ask` | Ask AI（プロンプトの全文・コピー・各 AI へのリンク。§3） | — |
 | `/llms.txt` | AI 向けの索引（llmstxt.org の形：H1・引用の要約・H2 ごとのリンク一覧。節は Projects・Tools・Systems・Writing ほか） | — |
@@ -86,7 +88,7 @@
 - **表紙のすぐ下に、自己紹介（3 行・100 字以内）と代表作 3 件**を置く（`profile.md` の `intro` と `picks`）。自己紹介は何を作る人かだけを書く。代表作は絵・題名・`short`。PC は左右に、64rem 未満は縦に並べる（2026-12-23）
 - **その下は、1 節を 1 段にし、左に件数、右にその中身を小さく並べる**。作った物の数と種類が一目で分かるようにするため（1 件を大きく見せると、それだけしか作っていないように見える）。
   - 左は大きな件数・名前・→・「これは何か」の 1 行（`SECTIONS` の `lead`。24 字以内）。左の全体が一覧ページへのリンク
-  - 右は Projects・Tools・Systems なら絵・題名・`short` を 1 段 10 件まで（Projects は主な作品が先）。1 件の全体が詳細ページへのリンク。Writing は最新の記事の題名を 4 本まで
+  - 右は Projects・Tools・Systems なら絵・題名・`short` を 1 段 10 件まで（Projects は主なアプリ・学習用・そのほかの順）。1 件の全体が詳細ページへのリンク。Writing は最新の記事の題名を 4 本まで
   - 並べきれない段には、下に「すべて見る（12 件）」のリンクを置く（2026-12-26）
   - 5 列。64rem 未満は 3 列。40rem 以下は件数の下に中身を 2 列で置き、`short` も出す（2026-12-23）。左の目次は出さない（表紙の目次と各段の左が同じ役目をするため）
 - **4 段の下**に外部リンク（`profile.md` の `links`）と最終確認日。
@@ -94,9 +96,9 @@
 - **画面の幅で段階的に構成を変える**：100rem（1600px）以上はトップだけ本文を広げる。64rem 未満は上部の目次、40rem 以下はトップの段の左右を縦に積む（一覧ページの絵のタイルは 2 列のまま）。
   トップ以外のページは本文の幅を広げない（長い文が読みにくくなるため）
 - **一覧ページ（`/projects`・`/tools`・`/systems`）の 1 件は、線の絵・題名・短い一言（`short`）だけ**。枠で囲まず 2 列に並べ、件数が奇数なら先頭を 2 列分の幅にする。
-  `/projects` の「そのほか・実験」だけは、線で区切った 1 行 1 件（小さい絵・題名と一言・状態・→）にして、主なプロジェクトを目立たせる。行の全体がリンク（2026-12-23）。
+  `/projects` は「主なアプリ」「学習用」「そのほか・実験」の順に分ける（2026-12-29）。「学習用」と「そのほか・実験」は、線で区切った 1 行 1 件（小さい絵・題名と一言・状態・→）にして、主なアプリを目立たせる。行の全体がリンク（2026-12-23）。
   題名の下に「これは何か」の 1 行（`SECTIONS` の `lead`）を出す（2026-12-26）。ほかの説明文・技術・期間・備考・リンクは置かず、詳細ページに任せる。
-  絵の右上に、使える物かの札（`audience`）を全部の作品に出し、状態はふつう（進行中）と違うときだけ添える。リポジトリの公開状態は一覧に出さない（2026-12-26）。絵の形は `src/lib/figures.ts`（全件にあることをテストで確かめる）。一覧には画面の写真を使わない（理解度や金額が写り、更新のたびに古くなるため。2026-12-23）
+  `/projects` と `/tools` では、絵の右上に、使える物かの札（`audience`）を全部の作品に出し（`/systems` は札を持たない読み物が混ざるので出さず、詳細ページで見せる。2026-12-29）、状態はふつう（進行中）と違うときだけ添える。リポジトリの公開状態は一覧に出さない（2026-12-26）。絵の形は `src/lib/figures.ts`（全件にあることをテストで確かめる）。一覧には画面の写真を使わない（理解度や金額が写り、更新のたびに古くなるため。2026-12-23）
 - **`/writing`** は見出しに本数を添え、題名の下に 1 行の説明を出し（2026-12-26）、連載ごとに「公開した月・題名」を並べる。**`/ask`** は一文とボタンを先に出し、プロンプトの全文・AI が読むもの・答えの確かめ方は畳む（2026-12-23）
 - **詳細ページ**は、どのページも同じ順に見せる：題名・`short` → 要約（`summary`）→ 開くボタン（公開サイト・GitHub）→ 使える人・期間・状態の 1 行 → 線の絵か、画面の写真・見本 → 分担（`roles` のある作品だけ）→ 要点（`highlights`）→ 要点を確かめられる記録（`evidence` のある作品だけ。2026-12-26）→「詳しく読む」→ この作品の記事 → 関連（2026-12-23）
   - 開いた直後に見える文字は 400 字以内。技術と本文は「詳しく読む」（`<details>`）に畳み、開く前に中身が分かるよう本文の見出しを 5 つまでリンクで添える。見出しを押すと本文が開いてその場所へ、「詳しく読む」を押すと開いた中身の頭へ動く（`src/scripts/open-detail.ts`。2026-12-26）

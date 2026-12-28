@@ -17,7 +17,7 @@ links:
     note: Spring Boot・認証・API 設計と、AI と進める開発の学習記録（連載）
     icon: pen
   - label: Reading Log
-    url: https://n-yoshida-dev.github.io/reading-log/
+    url: https://reading-log.n-yoshida.dev/
     note: 読書記録の公開サイト（GitHub Pages）
     icon: book
 ---

@@ -27,6 +27,15 @@ Claude が実装中に選んだ技術的な選択とハマりどころは `KNOWL
 
 ---
 
+## 2026-12-28 公開中のアプリの URL を n-yoshida.dev の下にそろえる
+
+**論点**: works から開ける公開アプリの URL を、独自ドメインに合わせて変えるか
+**結論**: 変える。今の名前をそのまま頭に付ける（itsukao・bike-look-3d・skill-matrix・reading-log・required-income・photo-prompt-builder の 6 本）。置き場所（Cloudflare Workers・GitHub Pages）は変えない
+**理由**: 本人が名前の案に同意した。住所を自分のドメインにそろえると、あとで置き場所を変えても URL が変わらない（あとの一文は Claude の説明）
+**却下した代替案**: なし
+**確信度**: 高
+**見直す条件**: アプリ専用のドメインを取るとき
+
 ## 2026-12-28 置き場所を Vercel から Cloudflare Workers へ移す
 
 **論点**: 独自ドメインにつないだあと、置き場所も Cloudflare Workers に移すか

@@ -3,7 +3,7 @@ title: required-income
 short: 必要な年収を年ごとに計算
 summary: 家・車・子の大学・老後など、家族のやりたいことを入れると、全部かなえるのに必要な世帯年収を年ごとに計算するアプリ。計算はブラウザの中だけで行い、入れた数字は外へ送らない。
 repo: https://github.com/n-yoshida-dev/required-income
-site: https://n-yoshida-dev.github.io/required-income/
+site: https://required-income.n-yoshida.dev/
 visibility: public
 audience: anyone
 status: active

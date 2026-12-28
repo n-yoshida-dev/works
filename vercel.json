@@ -5,7 +5,12 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "n-yoshida-works\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "n-yoshida-works\\.vercel\\.app"
+        }
+      ],
       "destination": "https://n-yoshida.dev/$1",
       "permanent": true
     },
@@ -19,7 +24,55 @@
       "destination": "/projects/required-income.md",
       "permanent": true
     },
-    { "source": "/projects/archived", "destination": "/projects", "permanent": true },
-    { "source": "/projects/archived.md", "destination": "/projects", "permanent": true }
+    {
+      "source": "/projects/archived",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/archived.md",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/mail-triage",
+      "destination": "/systems/mail-triage",
+      "permanent": true
+    },
+    {
+      "source": "/projects/mail-triage.md",
+      "destination": "/systems/mail-triage.md",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ops",
+      "destination": "/systems/ops",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ops.md",
+      "destination": "/systems/ops.md",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ai-use-cases",
+      "destination": "/systems/ai-use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ai-use-cases.md",
+      "destination": "/systems/ai-use-cases.md",
+      "permanent": true
+    },
+    {
+      "source": "/projects/babyfood-check",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/babyfood-check.md",
+      "destination": "/projects",
+      "permanent": true
+    }
   ]
 }

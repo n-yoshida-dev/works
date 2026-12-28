@@ -5,7 +5,8 @@ import {
   getFeaturedProjects,
   getOtherProjects,
   getTools,
-  getSystems,
+  getStudyProjects,
+  getSystemItems,
   getPage,
   getArticles,
   listedArticles,
@@ -22,14 +23,19 @@ export const GET: APIRoute = async ({ site }) => {
   const articles = await getArticles();
   const entries = [
     ...(await getFeaturedProjects()),
+    ...(await getStudyProjects()),
     ...(await getOtherProjects()),
     ...(await getTools()),
   ];
   for (const p of entries) {
     parts.push('---', '', projectToMarkdown(p, site, articles));
   }
-  for (const s of await getSystems()) {
-    parts.push('---', '', systemToMarkdown(s));
+  for (const x of await getSystemItems()) {
+    parts.push(
+      '---',
+      '',
+      x.type === 'project' ? projectToMarkdown(x.entry, site, articles) : systemToMarkdown(x.entry),
+    );
   }
   parts.push('---', '', articlesToMarkdown(listedArticles(articles)));
 

@@ -19,10 +19,10 @@ const audience = z.enum(['anyone', 'read', 'self', 'study']);
 const projectStatus = z.enum(['active', 'paused', 'done', 'archived']);
 
 /**
- * 作品の種類。app は使うもの（Projects に出す）、tool は開発に入れて使う部品（Tools に出す。プラグイン・テンプレートなど）。
+ * 作品の種類。app は使うもの（Projects に出す）、tool は開発に入れて使う部品（Tools に出す。プラグイン・テンプレートなど）、system はアプリの形をしていない、作業を回す仕組み（Systems に出す）。
  * 型を分けずに 1 つのコレクションで持ち、一覧と URL だけを分ける（logs/decisions.md 2026-10-20「Systems を独立した節として残す」）
  */
-const projectKind = z.enum(['app', 'tool']);
+const projectKind = z.enum(['app', 'tool', 'system']);
 
 /** 詳細ページの絵の下に出す要点。1 行 1 項目で 3 つまで。本文に書いてある事実だけから作る。本文は畳むので、どの作品・仕組みにも書く */
 const detailHighlights = z.array(z.string()).min(1).max(3);

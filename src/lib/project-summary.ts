@@ -28,9 +28,10 @@ export function publicRepoUrl(d: { visibility: string; repo?: string }): string 
   return d.visibility === 'private' ? undefined : d.repo;
 }
 
-/** 作品の詳細ページのパス（拡張子なし）。tool は /tools、app は /projects の下に置く */
-export function projectPath(id: string, d: { kind: 'app' | 'tool' }): string {
-  return `/${d.kind === 'tool' ? 'tools' : 'projects'}/${id}`;
+/** 作品の詳細ページのパス（拡張子なし）。tool は /tools、system は /systems、app は /projects の下に置く */
+export function projectPath(id: string, d: { kind: 'app' | 'tool' | 'system' }): string {
+  const dir = { app: 'projects', tool: 'tools', system: 'systems' }[d.kind];
+  return `/${dir}/${id}`;
 }
 
 /** llms.txt の作品の行に出す要約。コードを AI が書いた作品には分担の 1 行を、公開サイトのある作品にはその URL を続ける */

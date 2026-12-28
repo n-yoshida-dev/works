@@ -1,63 +1,21 @@
 ---
-// Systems 詳細。開いた直後に見えるのは一言・要約・絵・要点だけにし、本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
-import { render, getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Figure from '../../components/Figure.astro';
-import FoldedBody from '../../components/FoldedBody.astro';
-import RelatedRows from '../../components/RelatedRows.astro';
-import { hasDetail, projectPath } from '../../lib/content';
+// Systems 詳細。読み物の仕組み（systems/*.md）と、リポジトリを持つ仕組み（projects/*.md の kind: system）を同じ /systems の下に置く。
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import SystemDetail from '../../components/SystemDetail.astro';
+import { getSystemItems, hasDetail } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const systems = await getCollection('systems');
-  return systems.map((system) => ({ params: { slug: system.id }, props: { system } }));
+  const items = await getSystemItems();
+  return items
+    .filter((x) => x.type === 'system' || hasDetail(x.entry))
+    .map((item) => ({ params: { slug: item.entry.id }, props: { item } }));
 }
 
-const { system } = Astro.props;
-const d = system.data;
-const { Content, headings } = await render(system);
-const related = await getCollection('projects', (p) => p.data.systems.includes(system.id));
+const { item } = Astro.props;
 ---
 
-<Base
-  title={d.title}
-  titleLead={d.short}
-  description={d.summary}
-  markdownHref={`/systems/${system.id}.md`}
-  crumbs={[
-    { name: 'Systems', path: '/systems' },
-    { name: d.title, path: `/systems/${system.id}` },
-  ]}
->
-  <p class="meta">
-    <a href="/systems">Systems</a> /
-  </p>
-  <h1>{d.title}</h1>
-  <p class="lead">{d.short}</p>
-  <p class="detail-summary">{d.summary}</p>
-  <div class="detail-fig">
-    <Figure id={system.id} />
-  </div>
-
-  <FoldedBody highlights={d.highlights} headings={headings}>
-    {d.components.length > 0 && (
-      <ul slot="before" class="tag-list" aria-label="構成要素">
-        {d.components.map((c) => (
-          <li>{c}</li>
-        ))}
-      </ul>
-    )}
-    <Content />
-  </FoldedBody>
-
-  <RelatedRows
-    heading="関連するプロジェクト・ツール"
-    items={related
-      .sort((a, b) => a.data.order - b.data.order)
-      .map((p) => ({
-        id: p.id,
-        title: p.data.title,
-        short: p.data.short,
-        href: hasDetail(p) ? projectPath(p.id, p.data) : undefined,
-      }))}
-  />
-</Base>
+{item.type === 'project' ? (
+  <ProjectDetail project={item.entry} />
+) : (
+  <SystemDetail system={item.entry} />
+)}

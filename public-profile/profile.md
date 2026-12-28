@@ -6,7 +6,7 @@ intro:
   - 生活や学習で使うアプリと仕組みを、AI と一緒に作っています。
   - 何を作るかと、AI にどこまで任せるかは自分で決めます。
   - 判断したことと失敗したことを、作品のページに書いています。
-picks: [mail-triage, skill-matrix, ai-assisted-development]
+picks: [itsukao, skill-matrix, mail-triage]
 links:
   - label: GitHub
     url: https://github.com/n-yoshida-dev
@@ -24,9 +24,9 @@ links:
 
 ## 作っているもの
 
-- **自分のためのアプリ**：学習の理解度を可視化する skill-matrix、読書記録 Reading Log、家計・タスク・メールの半自動化。何を作るかと仕様は自分で決め、コードが要る部分は AI（Claude Code）が書いています。一覧は [Projects](/projects)
+- **自分のためのアプリ**：ほしい物を買える月が分かる いつかお、学習の理解度を可視化する skill-matrix、読書記録 Reading Log など。何を作るかと仕様は自分で決め、コードが要る部分は AI（Claude Code）が書いています。一覧は [Projects](/projects)
 - **開発の道具**：秘密情報のコミットを止めるフック、PR の作成からマージまでの手順を書いたスキル、マージ前に検品するレビュー役を Claude Code のプラグインにまとめ、どのアプリにも同じものを入れています。新しいアプリを始めるときのテンプレートもあります。一覧は [Tools](/tools)
-- **仕組み**：アプリと道具の組み合わせ方。AI 間で共有する個人コンテキストのリポジトリや、学習・読書の仕組みがあります。[Systems](/systems) にあります
+- **仕組み**：アプリの形をしていない、毎日の作業を回す仕組み。メールの仕分け、家計やタスクなどの雑務の半自動化、AI 間で共有する個人コンテキスト、学習・読書の進め方があります。[Systems](/systems) にあります
 
 ## 書いているもの
 

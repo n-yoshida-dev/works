@@ -6,7 +6,8 @@ import {
   getFeaturedProjects,
   getOtherProjects,
   getTools,
-  getSystems,
+  getStudyProjects,
+  getSystemItems,
   getPage,
   getListedArticles,
   hasDetail,
@@ -27,9 +28,10 @@ export const GET: APIRoute = async ({ site }) => {
       : `- ${p.data.title}: ${summaryOf(p)}`;
   const profile = await getPage('profile');
   const featured = await getFeaturedProjects();
+  const study = await getStudyProjects();
   const others = await getOtherProjects();
   const tools = await getTools();
-  const systems = await getSystems();
+  const systems = await getSystemItems();
   const articles = await getListedArticles();
 
   const lines: string[] = [
@@ -39,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     `This site shows what ${SITE.owner} (GitHub: ${SITE.github}) makes:`,
     'personal apps (Projects), tools for AI-assisted development (Tools),',
-    'the systems that combine them (Systems), and technical articles (Writing).',
+    'the systems that run daily work (Systems), and technical articles (Writing).',
     'Links below to pages of this site point to Markdown versions (`.md`); each project, tool, and',
     'system page also has an HTML version at the same path without `.md`.',
     'Primary sources are the GitHub repositories and the articles linked below.',
@@ -54,6 +56,10 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     ...featured.map(entryLine),
     '',
+    '## Projects for learning',
+    '',
+    ...study.map(entryLine),
+    '',
     '## Other projects',
     '',
     ...others.map(entryLine),
@@ -64,7 +70,11 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Systems',
     '',
-    ...systems.map((s) => `- [${s.data.title}](${url(`/systems/${s.id}.md`)}): ${s.data.summary}`),
+    ...systems.map((x) =>
+      x.type === 'project'
+        ? entryLine(x.entry)
+        : `- [${x.entry.data.title}](${url(`/systems/${x.entry.id}.md`)}): ${x.entry.data.summary}`,
+    ),
     '',
     '## Writing',
     '',

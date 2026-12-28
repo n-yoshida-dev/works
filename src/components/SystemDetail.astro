@@ -1,0 +1,61 @@
+---
+// 読み物の仕組み 1 件の詳細ページの中身。開いた直後に見えるのは一言・要約・絵・要点だけにし、本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
+import { render, getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Figure from './Figure.astro';
+import FoldedBody from './FoldedBody.astro';
+import RelatedRows from './RelatedRows.astro';
+import { hasDetail, projectPath, type System } from '../lib/content';
+
+interface Props {
+  system: System;
+}
+const { system } = Astro.props;
+const d = system.data;
+const { Content, headings } = await render(system);
+const related = await getCollection('projects', (p) => p.data.systems.includes(system.id));
+---
+
+<Base
+  title={d.title}
+  titleLead={d.short}
+  description={d.summary}
+  markdownHref={`/systems/${system.id}.md`}
+  crumbs={[
+    { name: 'Systems', path: '/systems' },
+    { name: d.title, path: `/systems/${system.id}` },
+  ]}
+>
+  <p class="meta">
+    <a href="/systems">Systems</a> /
+  </p>
+  <h1>{d.title}</h1>
+  <p class="lead">{d.short}</p>
+  <p class="detail-summary">{d.summary}</p>
+  <div class="detail-fig">
+    <Figure id={system.id} />
+  </div>
+
+  <FoldedBody highlights={d.highlights} headings={headings}>
+    {d.components.length > 0 && (
+      <ul slot="before" class="tag-list" aria-label="構成要素">
+        {d.components.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+    )}
+    <Content />
+  </FoldedBody>
+
+  <RelatedRows
+    heading="関連するプロジェクト・ツール"
+    items={related
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((p) => ({
+        id: p.id,
+        title: p.data.title,
+        short: p.data.short,
+        href: hasDetail(p) ? projectPath(p.id, p.data) : undefined,
+      }))}
+  />
+</Base>

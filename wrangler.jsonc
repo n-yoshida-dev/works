@@ -9,8 +9,10 @@
     // /projects/orgflow のような、拡張子と末尾のスラッシュが無い URL にそろえる
     "html_handling": "drop-trailing-slash",
   },
-  // n-yoshida.dev の行き先を切り替える前に、workers.dev の URL で中身を確かめる
-  "workers_dev": true,
+  // 本番の URL。デプロイのときに DNS の行き先と証明書も Cloudflare が用意する
+  "routes": [{ "pattern": "n-yoshida.dev", "custom_domain": true }],
+  // 同じ中身を 2 つの URL で出さない
+  "workers_dev": false,
   // main に入る前の版を、だれでも開ける URL で出さない
   "preview_urls": false,
 }

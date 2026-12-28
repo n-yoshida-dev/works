@@ -23,7 +23,7 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 11    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：2 件（回答済み 19 件） / Waiting: 2 open, 19 answered
+回答待ち：1 件（回答済み 20 件） / Waiting: 1 open, 20 answered
 保留（合計に含めない）：3 件（済み 0 件） / On hold (not in total): 3 open, 0 done
 公開後（合計に含めない）：1 件（済み 36 件） / After release (not in total): 1 open, 36 done
 
@@ -42,7 +42,7 @@
 - リポジトリは Public（2026-10-25 に本人が切り替え）
 - 本番は https://n-yoshida.dev （2026-12-26 に本人が決めた。`logs/decisions.md`）。ドメインの管理は Cloudflare、置き場所は Cloudflare Workers（名前は `works`。`logs/decisions.md` 2026-12-28）。main へのマージで自動でデプロイされる。前の `n-yoshida-works.vercel.app` は同じパスへ転送する（`vercel.json`）。Vercel のプロジェクト `works` は、この転送のために消さずに残す
 - `llms.txt` のリンク・canonical・OGP・サイトマップは、`astro.config.mjs` に書いた本番の URL を指す
-- GitHub の homepage 欄は前の URL のまま（`TODO.md` の W22。転送で開ける）。ops の成果物公開の工程 8 と成果物台帳（A-14）は本番の URL を指す（T15）。プラグインや記事を公開したら、ops の工程 8 からこのリポジトリに PR が来る
+- GitHub の homepage 欄・ops の成果物公開の工程 8 と成果物台帳（A-14）は本番の URL を指す（T15）。プラグインや記事を公開したら、ops の工程 8 からこのリポジトリに PR が来る
 - 前身のサイトの文書（`../portfolio`。非公開の保存用）は読んでよいが写さない。ふだんは読まなくてよい
 - 進め方：ユーザーの判断が要らない作業は、PR ごとに止まらず続けて進める（2026-10-23 本人が、判断の要らない作業は自動で進めてよいとした）
 - トップの表紙のすぐ下は自己紹介と代表作 3 件。その下は Projects・Tools・Systems・Writing の 4 段（件数と、小さく並べた中身）だけで、全部は一覧ページに置く（2026-12-23。`logs/decisions.md`）。一覧ページは線の絵・題名・一言だけで、枠なしの 2 列。Projects の「そのほか・実験」だけは 1 行 1 件（2026-12-23）

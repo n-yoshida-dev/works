@@ -3,7 +3,7 @@ title: bike-look-3d
 short: 自転車のカゴを 3D で見比べる
 summary: 自転車に実在のカゴやバッグを付け替えて、付けた姿を 3D で見比べる Web アプリ。車体もカゴも同じ実寸の縮尺で作り、好きな角度から大きさのつり合いを確かめられる。
 repo: https://github.com/n-yoshida-dev/bike-look-3d
-site: https://bike-look-3d.yoshida-apps.workers.dev/
+site: https://bike-look-3d.n-yoshida.dev/
 visibility: private
 audience: anyone
 status: active

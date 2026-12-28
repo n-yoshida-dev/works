@@ -3,7 +3,7 @@ title: Reading Log
 short: 次に読む 1 冊を毎週提案
 summary: 読みたい本と読書の記録をまとめ、次に読む 1 冊を AI が毎週提案する読書管理の仕組み。本の追加は ChatGPT に頼み、読書状況は Web ページで見る。記録の正本は GitHub に置く。
 repo: https://github.com/n-yoshida-dev/reading-log
-site: https://n-yoshida-dev.github.io/reading-log/
+site: https://reading-log.n-yoshida.dev/
 visibility: public
 audience: self
 status: active

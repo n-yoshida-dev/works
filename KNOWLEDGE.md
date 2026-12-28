@@ -24,7 +24,7 @@ Workers は `vercel.json` を読まないので、転送は `public/_redirects`�
 違いは 2 つ残る。`/projects/` や `/projects.html` を正しい URL へ送る番号が 308 でなく 307 になる。無い URL を開いたときは、本文の無い 404 になる。
 公開 URL は、Vercel が渡す環境変数をやめて `astro.config.mjs` に書いた。置き場所を切り替える間、どちらでビルドしても同じ URL を指すようにするため。
 `wrangler` は依存に足さず、Cloudflare の側で `npx wrangler deploy` を動かす。
-独自ドメインに普通の DNS の行（Vercel 向けの A など）が残っていると、`wrangler deploy` は上書きできずに止まる（[wrangler の開発者の説明](https://github.com/cloudflare/workers-sdk/issues/9878)）。先にその行を消してから、カスタム ドメインを足す。
+独自ドメインに普通の DNS の行（Vercel 向けの A など）が残っていると、`wrangler deploy` は上書きできずに止まる（[wrangler の開発者の説明](https://github.com/cloudflare/workers-sdk/issues/9878)）。先にその行を消せば、`wrangler.jsonc` の `routes` を読んだデプロイが、DNS の行と証明書を作って付ける（画面での操作は要らない。2026-12-28 に、デプロイの完了とほぼ同時に開けた）。
 
 ### 2026-12-26：独自ドメインは、DNS が向いてから Vercel に足し、転送は最後に入れる（Claude が選んだ）
 

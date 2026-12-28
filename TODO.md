@@ -197,8 +197,8 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
   やってほしいこと：Cloudflare の DNS の画面で A の行（216.198.79.1）を消し、続けて Workers の `works` の「設定」→「ドメインとルート」でカスタム ドメイン n-yoshida.dev を足して「できた」と返す → 答え：A の行を消した。ドメインは PR 69 のマージ後のデプロイで自動で付いた（2026-12-28）
 - [x] W22【作業】GitHub の works の「Website」欄を新しい URL にする（頼んだ日 2026-12-28）
   やってほしいこと：https://github.com/n-yoshida-dev/works の「About」の歯車を押し、「Website」を https://n-yoshida.dev にする → 答え：Claude がブラウザで直した（2026-12-28）
-- [ ] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
-  やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る
+- [x] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
+  やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る → 答え：Claude に任せる。ブラウザで n-yoshida.dev 全体を登録し、サイトマップも送った（2026-12-29）
 - [x] W14【レビュー】検索結果に出る題名の形（PR 54）と、bike-look-3d のページ・一覧に 1 件増えた並び。仕様と見た目が変わるので、マージの前に見てもらう（頼んだ日 2026-12-25）
   やってほしいこと：画面の画像を見て、「OK」か、直したい所を返す → 答え：3 本とも公開してよい（2026-12-25）
 - [x] W15【レビュー】作品のページに出す「この作品の記事」の見せ方（頼んだ日 2026-12-25）

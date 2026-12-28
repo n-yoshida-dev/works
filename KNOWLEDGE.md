@@ -18,6 +18,11 @@
 リンクは `<nav>` に分けて `<details>` の外に置いた。`<details>` は開いても画面が動かないので、開いた中身の頭へ動かす所だけ短い JavaScript（`src/scripts/open-detail.ts`）を足した。ライブラリは使っていない。
 閉じた `<details>` の中へのリンクを自動で開くかはブラウザによるので、こちらも JavaScript で開いてから動かす。
 
+### 2026-12-29：Google の Search Console には、ドメインの全体を DNS の TXT で登録した（Claude が選んだ）
+
+「URL プレフィックス」でなく「ドメイン」で登録したので、`itsukao.n-yoshida.dev` などのアプリの分も同じ画面で見られる。HTML のタグは要らない。
+持ち主の確認は、Cloudflare の DNS にある `google-site-verification=` の TXT の行が持っている。消すと登録が外れる。Google に Cloudflare の権限を渡す方法もあるが、使わなかった。
+
 ### 2026-12-28：Cloudflare Workers には静的なファイルだけを置き、Vercel との差は設定ファイルで埋めた（Claude が選んだ）
 
 Workers は `vercel.json` を読まないので、転送は `public/_redirects`、文字コードとキャッシュは `public/_headers` に書いた。手元の `wrangler dev` で、全 25 ページ・転送・`.md` の文字コードが Vercel と同じになるのを見た。

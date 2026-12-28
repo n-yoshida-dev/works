@@ -23,9 +23,9 @@
 ████████████████████  100%     0 / 4     フェーズ3：公開
 ████████████████████  100%     0 / 11    合計 / Total
 公開まで残り 0 件（上から「フェーズ3：公開」の節まで） / 0 open until release
-回答待ち：1 件（回答済み 22 件） / Waiting: 1 open, 22 answered
+回答待ち：0 件（回答済み 23 件） / Waiting: 0 open, 23 answered
 保留（合計に含めない）：3 件（済み 0 件） / On hold (not in total): 3 open, 0 done
-公開後（合計に含めない）：1 件（済み 37 件） / After release (not in total): 1 open, 37 done
+公開後（合計に含めない）：1 件（済み 38 件） / After release (not in total): 1 open, 38 done
 
 前回の区切り（2026-12-29）から：完了 +0 件、タスクの数 +0 件 / Since last checkpoint (2026-12-29): done +0, tasks +0
 ```

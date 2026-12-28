@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 /**
  * サイトの公開 URL。llms.txt や OGP の絶対 URL に使う。
  * 優先順位：SITE_URL（手動指定）→ Vercel が本番ビルド時に渡す URL → ローカル既定値。
- * 独自ドメインを取ったら Vercel の環境変数 SITE_URL を設定するだけでよい（コードは触らない）。
+ * Vercel が渡すのは、プロジェクトに足した独自ドメイン（n-yoshida.dev）。SITE_URL の設定は要らない。
  */
 const site =
   process.env.SITE_URL ??

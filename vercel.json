@@ -4,6 +4,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "n-yoshida-works\\.vercel\\.app" }],
+      "destination": "https://n-yoshida.dev/:path*",
+      "permanent": true
+    },
+    {
       "source": "/projects/life-plan-simulator",
       "destination": "/projects/required-income",
       "permanent": true

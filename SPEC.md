@@ -47,13 +47,13 @@
 | `/sitemap-index.xml`・`/robots.txt`・`/og.png`・`/favicon.svg` | 補助 | — |
 
 - ページはこれだけ。仕事の内容や技術の到達度を扱うページは持たない（`PLAN.md`「やらないこと」）
-- URL は拡張子・末尾のスラッシュなし（`trailingSlash: 'never'`、`build.format: 'file'`、Vercel の `cleanUrls`、Workers の `html_handling`）
+- URL は拡張子・末尾のスラッシュなし（`trailingSlash: 'never'`、`build.format: 'file'`、Workers の `html_handling`）
 - Markdown 版のある HTML ページ（トップ・各詳細・`/writing`）は、`<link rel="alternate" type="text/markdown">` とフッターのリンクで Markdown 版を指す
 - **検索結果に出る題名（`<title>` と OGP の題名）**は「名前：一言 — works」（例：OrgFlow：申請・承認の業務 API — works）。一言は詳細ページなら `short`、一覧ページなら `SECTIONS` の `lead` を使い、別に書かない。
   トップは `src/site.ts` の `homeTitle`、`/ask` は題名だけ。画面の見出しには出さない（2026-12-25）
 - 検索エンジン向けの構造化データ（JSON-LD）は、トップにサイトの名前（WebSite）、詳細ページにパンくず（BreadcrumbList）だけを置く。`robots.txt` はビルドのときに作り、サイトマップの絶対 URL を書く（`src/lib/seo.ts`。2026-12-25）
 - 絶対 URL は `Astro.site`（`astro.config.mjs` に書いた本番の URL。環境変数 `SITE_URL` があればそちら）から組み立てる
-- 本番の URL は `https://n-yoshida.dev`。前の `n-yoshida-works.vercel.app` に来た人は、同じパスの新しい URL へ恒久の転送（308）で送る（`vercel.json`。2026-12-26）
+- 本番の URL は `https://n-yoshida.dev`。前の `n-yoshida-works.vercel.app` に来た人は、同じパスの新しい URL へ恒久の転送（308）で送る（`vercel.json`。2026-12-26）。置き場所は Cloudflare Workers で、Vercel はこの転送のためだけに残す（2026-12-28）
 - サイトの名前は「works」、持ち主は「Yoshida」（`src/site.ts` の `SITE`）。タブの題名の末尾（トップでは先頭）と OGP の site_name は名前、フッターの著作権表示と Ask AI の依頼文は持ち主
 
 ## 3. Ask AI

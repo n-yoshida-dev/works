@@ -33,4 +33,4 @@ Yoshida の制作活動ハブ。一般公開してよい「作ったもの」だ
 
 - Astro（静的出力）+ TypeScript + 素の CSS（`logs/decisions.md` 2026-09-25）。コードと見た目は前身のサイトから引き継ぎ、見た目の決まりは `DESIGN.md` にある
 - サイトがリポジトリ直下（`frontend/` `backend/` に分けない）。apps の既定から外れる点
-- ホスティングは Vercel（新しいプロジェクト `n-yoshida-works`）
+- ホスティングは Cloudflare Workers（`logs/decisions.md` 2026-12-28。はじめは Vercel）

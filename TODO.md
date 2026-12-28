@@ -191,8 +191,10 @@ SessionStart フックが `##` 見出しごとに `- [x]` / `- [ ]` を数えて
   やってほしいこと：直す前と後の画面を見て、「OK」か、困る所を返す → 答え：OK（2026-12-26）
 - [x] W19【作業】ドメイン n-yoshida.dev を Cloudflare で買い、Vercel へ向ける（頼んだ日 2026-12-26）
   やってほしいこと：https://dash.cloudflare.com/?to=/:account/registrar/register で買い、DNS の画面に 1 行（A・@・216.198.79.1・DNS のみ）足して「できた」と返す → 答え：買って、DNS に足した（2026-12-28）
-- [ ] W20【作業】Cloudflare に works のリポジトリをつなぐ（頼んだ日 2026-12-28）
-  やってほしいこと：https://dash.cloudflare.com/?to=/:account/workers-and-pages/create で GitHub の `works` を選び、名前 `works`・ビルド コマンド `npm run build`・デプロイ コマンド `npx wrangler deploy` でデプロイして「できた」と返す
+- [x] W20【作業】Cloudflare に works のリポジトリをつなぐ（頼んだ日 2026-12-28）
+  やってほしいこと：https://dash.cloudflare.com/?to=/:account/workers-and-pages/create で GitHub の `works` を選び、名前 `works`・ビルド コマンド `npm run build`・デプロイ コマンド `npx wrangler deploy` でデプロイして「できた」と返す → 答え：つないでデプロイした（2026-12-28）
+- [ ] W21【作業】n-yoshida.dev の行き先を Vercel から Cloudflare Workers に変える（頼んだ日 2026-12-28。PR 69 はこれが済んでからマージする）
+  やってほしいこと：Cloudflare の DNS の画面で A の行（216.198.79.1）を消し、続けて Workers の `works` の「設定」→「ドメインとルート」でカスタム ドメイン n-yoshida.dev を足して「できた」と返す
 - [ ] W13【作業】Google の検索にサイトを登録する（頼んだ日 2026-12-25）
   やってほしいこと：https://search.google.com/search-console/welcome を開き、「URL プレフィックス」に https://n-yoshida.dev を入れ、「HTML タグ」に出る 1 行を会話に貼る
 - [x] W14【レビュー】検索結果に出る題名の形（PR 54）と、bike-look-3d のページ・一覧に 1 件増えた並び。仕様と見た目が変わるので、マージの前に見てもらう（頼んだ日 2026-12-25）

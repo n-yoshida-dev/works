@@ -34,10 +34,10 @@ works/
 ```
 
 技術：[Astro](https://astro.build)（静的出力）+ TypeScript + 素の CSS。ライブラリは最小限にし、JavaScript は Ask AI のプロンプトのコピーだけ。
-ホスティングは Vercel から Cloudflare Workers へ移す途中（2026-12-28）。どちらも main へのマージで自動でデプロイされる。
+ホスティングは Cloudflare Workers（2026-12-28 に Vercel から移した）。main へのマージで自動でデプロイされる。
 
-- Cloudflare Workers：`wrangler.jsonc`（`dist/` だけを置く設定）、`public/_redirects`（前のページの URL からの転送）、`public/_headers`（文字コードとキャッシュ）
-- Vercel：`vercel.json`。移したあとも、前の URL（`n-yoshida-works.vercel.app`）からの転送のために残す
+- Cloudflare Workers：`wrangler.jsonc`（`dist/` だけを置く設定と、本番の URL）、`public/_redirects`（前のページの URL からの転送）、`public/_headers`（文字コードとキャッシュ）
+- Vercel：`vercel.json`。前の URL（`n-yoshida-works.vercel.app`）からの転送のためだけに残す。プロジェクトを消すと転送が切れる
 
 ## ページ
 
@@ -146,7 +146,7 @@ OGP 画像を作り直すとき：`node scripts/generate-og.mjs`（文言は同�
 - **サイト全体を見直したら、`profile.md` の `updated`（最終確認日）を今日にする**
 - **言い換えで事実を変えない。** 外部の AI の案でも、事実が増える・意味が変わる言い換えは入れない。本文同士の食い違いに気づいたら、どちらかに寄せる前に事実を確かめる
 
-反映は `npm run build` が通れば完了。`main` へマージすると Vercel が自動でデプロイする。
+反映は `npm run build` が通れば完了。`main` へマージすると Cloudflare Workers が自動でデプロイする。
 
 ## 公開してよい情報の線引き
 

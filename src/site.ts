@@ -58,7 +58,7 @@ export interface Section {
 
 /**
  * 目次の 6 項目。この順に並べる（SPEC.md）。
- * Projects は使うもの、Tools は入れるもの、Systems は読むもの（logs/decisions.md 2026-10-20）
+ * Projects は使うもの、Tools は入れるもの、Systems は回しているもの（logs/decisions.md 2026-10-20）
  */
 export const SECTIONS: readonly Section[] = [
   { id: 'about', label: 'About', hint: '自己紹介' },
@@ -67,7 +67,7 @@ export const SECTIONS: readonly Section[] = [
     label: 'Projects',
     hint: '作ったもの',
     more: { href: '/projects' },
-    lead: '生活や学習のアプリと、AI の事例集',
+    lead: '生活や学習で使う自作アプリ',
   },
   {
     id: 'tools',
@@ -79,9 +79,9 @@ export const SECTIONS: readonly Section[] = [
   {
     id: 'systems',
     label: 'Systems',
-    hint: '進め方の仕組み',
+    hint: '作業を回す仕組み',
     more: { href: '/systems' },
-    lead: '開発・学習・読書の進め方',
+    lead: '開発・学習・雑務を回す仕組み',
   },
   {
     id: 'writing',

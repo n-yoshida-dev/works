@@ -11,7 +11,8 @@ import {
   getFeaturedProjects,
   getOtherProjects,
   getTools,
-  getSystems,
+  getStudyProjects,
+  getSystemItems,
   getListedArticles,
   projectHref,
   type Project,
@@ -23,10 +24,14 @@ const MAX_ITEMS = 10;
 const MAX_ARTICLES = 4;
 
 const profile = await getPage('profile');
-// 主なプロジェクトを先に、そのほか・実験を後に並べる
-const projects = [...(await getFeaturedProjects()), ...(await getOtherProjects())];
+// 主なアプリ、学習用、そのほか・実験の順に並べる
+const projects = [
+  ...(await getFeaturedProjects()),
+  ...(await getStudyProjects()),
+  ...(await getOtherProjects()),
+];
 const tools = await getTools();
-const systems = await getSystems();
+const systems = await getSystemItems();
 const articles = await getListedArticles();
 
 /** 表紙の目次と各段に出す件数（節の id → 件数と単位）。PC の目次では 1 件 1 マスの小さな図も並べる */
@@ -52,12 +57,16 @@ const itemsOf: Partial<
 > = {
   projects: projects.map(projectItem),
   tools: tools.map(projectItem),
-  systems: systems.map((s) => ({
-    id: s.id,
-    title: s.data.title,
-    short: s.data.short,
-    href: `/systems/${s.id}`,
-  })),
+  systems: systems.map((x) =>
+    x.type === 'project'
+      ? projectItem(x.entry)
+      : {
+          id: x.entry.id,
+          title: x.entry.data.title,
+          short: x.entry.data.short,
+          href: `/systems/${x.entry.id}`,
+        },
+  ),
 };
 /** 自己紹介の横に出す代表作（profile.md の picks の順） */
 const allItems = Object.values(itemsOf).flatMap((items) => items ?? []);

@@ -1,5 +1,5 @@
 ---
-// 作品 1 件の詳細ページの中身。Projects（/projects/<slug>）と Tools（/tools/<slug>）で同じ形にするための部品。
+// 作品 1 件の詳細ページの中身。Projects・Tools と、Systems のうちリポジトリを持つ物で同じ形にするための部品。
 // 上から「何か（一言と要約）→ 開く → 絵 → 要点」の順に見せ、作品ごとの分担があれば絵の下に置く。本文は FoldedBody が畳む（全文は Markdown 版が持つ）。
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -25,8 +25,11 @@ const { project } = Astro.props;
 const d = project.data;
 const path = projectPath(project.id, d);
 /** 題名の上のパンくず。種類ごとの一覧へ戻る */
-const parent =
-  d.kind === 'tool' ? { href: '/tools', label: 'Tools' } : { href: '/projects', label: 'Projects' };
+const parent = {
+  app: { href: '/projects', label: 'Projects' },
+  tool: { href: '/tools', label: 'Tools' },
+  system: { href: '/systems', label: 'Systems' },
+}[d.kind];
 const repo = publicRepoUrl(d);
 /** 使える人・期間・状態・分担の 1 行（作品ごとの分担があれば、下の表に任せる）。リポジトリのリンクが無い理由（非公開）もここで分かるようにする */
 const facts = [

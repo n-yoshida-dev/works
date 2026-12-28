@@ -10,7 +10,8 @@ import {
 } from '../src/lib/project-summary.ts';
 
 describe('作品の詳細ページのパス', () => {
-  it('tool は /tools、app は /projects の下に置く', () => {
+  it('tool は /tools、system は /systems、app は /projects の下に置く', () => {
+    expect(projectPath('mail-triage', { kind: 'system' })).toBe('/systems/mail-triage');
     expect(projectPath('claude-plugins', { kind: 'tool' })).toBe('/tools/claude-plugins');
     expect(projectPath('orgflow', { kind: 'app' })).toBe('/projects/orgflow');
   });

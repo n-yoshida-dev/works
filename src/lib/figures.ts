@@ -96,12 +96,6 @@ export const FIGURES: Readonly<Record<string, readonly FigurePart[]>> = {
     line(box(16, 44, 9, 9)),
     line('M34 16.5h46M34 32.5h34M34 48.5h42'),
   ],
-  /** 器とチェック */
-  'babyfood-check': [
-    line('M18 32h60a30 22 0 0 1-60 0z'),
-    line('M38 54h20'),
-    line('M40 17l6 6 11-13'),
-  ],
   /** 区画の 1 つに印 */
   'home-site-finder': [
     line(box(12, 10, 72, 44)),

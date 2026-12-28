@@ -1,6 +1,6 @@
 ---
 title: OrgFlow
-short: 申請・承認の業務 API
+short: 学習用の申請・承認 API
 summary: 会社の申請・承認を扱う API（Java / Spring Boot）。複数の会社で共有してもデータが混ざらない仕組みと、権限・承認の流れを、AI に相談しながら自力で設計・実装している。
 repo: https://github.com/n-yoshida-dev/orgflow
 visibility: public

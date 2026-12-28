@@ -1,11 +1,12 @@
 ---
-// Projects 一覧。主要プロジェクトは絵のタイル、その他・実験は 1 行 1 件にして、見てほしい順を形で示す。
+// Projects 一覧。主なアプリは絵のタイル、学習用とその他・実験は 1 行 1 件にして、見てほしい順を形で示す。
 import Base from '../../layouts/Base.astro';
 import IndexItem from '../../components/IndexItem.astro';
-import { getFeaturedProjects, getOtherProjects } from '../../lib/content';
+import { getFeaturedProjects, getOtherProjects, getStudyProjects } from '../../lib/content';
 import { sectionLead } from '../../site';
 
 const featured = await getFeaturedProjects();
+const study = await getStudyProjects();
 const others = await getOtherProjects();
 ---
 
@@ -16,9 +17,16 @@ const others = await getOtherProjects();
 >
   <h1>Projects</h1>
   <p class="lead">{sectionLead('projects')}</p>
-  <h2>主なプロジェクト</h2>
+  <h2>主なアプリ</h2>
   <ul class="index-grid">
     {featured.map((p) => (
+      <IndexItem project={p} />
+    ))}
+  </ul>
+
+  <h2>学習用</h2>
+  <ul class="index-rows">
+    {study.map((p) => (
       <IndexItem project={p} />
     ))}
   </ul>

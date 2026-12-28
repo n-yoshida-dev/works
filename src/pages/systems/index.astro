@@ -2,10 +2,14 @@
 // Systems 一覧。「何を作ったか」ではなく「どう組み合わせて仕組みにしているか」。
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
-import { getSystems } from '../../lib/content';
+import { getSystemItems, projectHref } from '../../lib/content';
 import { sectionLead } from '../../site';
 
-const systems = await getSystems();
+// 使える物かの札は、読み物の仕組みには無く、半分だけに付くと違いに見えるので出さない（詳細ページで見せる）
+const items = (await getSystemItems()).map((x) => ({
+  entry: x.entry,
+  href: x.type === 'project' ? projectHref(x.entry) : `/systems/${x.entry.id}`,
+}));
 ---
 
 <Base
@@ -18,14 +22,12 @@ const systems = await getSystems();
   {/* カードの題名（h3）の前に見出しの段をそろえる。見た目は変えず、読み上げにだけ渡す */}
   <h2 class="visually-hidden">仕組みの一覧</h2>
   <ul class="index-grid">
-    {systems.map((s) => (
+    {items.map(({ entry, href }) => (
       <li class="index-item">
-        <Figure id={s.id} />
+        <Figure id={entry.id} />
         <div class="index-text">
-          <h3>
-            <a href={`/systems/${s.id}`}>{s.data.title}</a>
-          </h3>
-          <p>{s.data.short}</p>
+          <h3>{href ? <a href={href}>{entry.data.title}</a> : entry.data.title}</h3>
+          <p>{entry.data.short}</p>
         </div>
       </li>
     ))}

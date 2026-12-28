@@ -1,5 +1,6 @@
 ---
 title: メールの仕分け
+kind: system
 short: 要るメールだけをタスクにする
 summary: 毎日届くメールを AI が読み、対応が必要なメールだけをタスクに登録して知らせる仕組み。明らかに不要な物は、先に Gmail のフィルタで外す。
 visibility: private
@@ -8,7 +9,7 @@ status: active
 period: 2026-08 〜
 stack: [Gmail, Todoist, Markdown]
 featured: true
-order: 2.5
+order: 0.5
 systems: [ai-assisted-development]
 screen:
   src: /screens/mail-triage.webp

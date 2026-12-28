@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { projectPath } from '../src/lib/project-summary.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public-profile');
 
@@ -43,7 +44,7 @@ describe('public-profile の参照整合', () => {
   });
 
   // 本文のサイト内リンク（`](/...)`）が、ビルドで作られるページを指しているか。
-  // kind: tool の作品は /tools、それ以外は /projects の下にあり、詳細ページは本文のある作品だけ（src/lib/content.ts の hasDetail）
+  // kind: tool の作品は /tools、kind: system は /systems、それ以外は /projects の下にあり、詳細ページは本文のある作品だけ（src/lib/content.ts の hasDetail）
   it('本文のサイト内リンクは、ビルドで作られるページを指す', async () => {
     const pages = new Set(['/', '/projects', '/tools', '/systems', '/writing', '/ask']);
     const files = ['profile.md'];
@@ -55,7 +56,7 @@ describe('public-profile の参照整合', () => {
         const id = f.replace(/\.md$/, '');
         if (dir === 'systems') pages.add(`/systems/${id}`);
         else if (body)
-          pages.add(`/${/^kind:\s*tool\s*$/m.test(text) ? 'tools' : 'projects'}/${id}`);
+          pages.add(projectPath(id, { kind: text.match(/^kind:\s*(\w+)\s*$/m)?.[1] ?? 'app' }));
       }
     }
     for (const f of files) {
@@ -67,6 +68,14 @@ describe('public-profile の参照整合', () => {
         expect(pages.has(target), `${f} のリンク ${href} の行き先がビルドで作られない`).toBe(true);
       }
     }
+  });
+
+  // kind: system の作品と systems/*.md は同じ /systems の下に出るので、名前が重なると片方のページが消える
+  it('projects と systems の slug は重ならない', async () => {
+    const [projects, systems] = await Promise.all(
+      ['projects', 'systems'].map((d) => readdir(path.join(root, d))),
+    );
+    expect(projects.filter((f) => systems.includes(f))).toEqual([]);
   });
 
   it('articles.json の projects は、実在する作品を指す', async () => {

@@ -1,5 +1,6 @@
 ---
 title: ai-use-cases
+kind: system
 short: AI に任せた作業の事例集
 summary: メールの仕分けや記事の執筆など、毎日の作業を ChatGPT と Claude に任せた事例を集めたカタログ。事例ごとに、仕組みの図・AI と人間の役割分担・確認できた成果を紹介する。
 repo: https://github.com/n-yoshida-dev/ai-use-cases
@@ -10,7 +11,7 @@ period: 2026-10 〜
 stack: [Markdown, HTML, Python, GitHub]
 featured: true
 vibeCoding: true
-order: 5
+order: 9
 systems: [ai-assisted-development]
 highlights:
   - 成果は「確認できたこと」と「まだ確かめていないこと」を分けて書く

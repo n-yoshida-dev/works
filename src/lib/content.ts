@@ -20,20 +20,51 @@ async function getApps(filter: (p: Project) => boolean): Promise<Project[]> {
   return all.sort(byOrder);
 }
 
-/** 主要プロジェクト（featured: true）。order 順 */
-export async function getFeaturedProjects(): Promise<Project[]> {
-  return getApps((p) => p.data.featured);
+/** 学習用の作品（audience: study）。作って使うアプリとは目的が違うので、一覧では別の区分にする */
+export async function getStudyProjects(): Promise<Project[]> {
+  return getApps((p) => p.data.audience === 'study');
 }
 
-/** その他・実験（featured: false）。order 順 */
+/** 主要プロジェクト（featured: true。学習用を除く）。order 順 */
+export async function getFeaturedProjects(): Promise<Project[]> {
+  return getApps((p) => p.data.featured && p.data.audience !== 'study');
+}
+
+/** その他・実験（featured: false。学習用を除く）。order 順 */
 export async function getOtherProjects(): Promise<Project[]> {
-  return getApps((p) => !p.data.featured);
+  return getApps((p) => !p.data.featured && p.data.audience !== 'study');
 }
 
 /** Tools（kind: tool）。featured の区別はせず、order 順 */
 export async function getTools(): Promise<Project[]> {
   const all = await getCollection('projects', (p) => p.data.kind === 'tool');
   return all.sort(byOrder);
+}
+
+/** リポジトリを持つ仕組み（kind: system）。Systems に、読み物の仕組み（getSystems）と並べて出す。order 順 */
+export async function getSystemProjects(): Promise<Project[]> {
+  const all = await getCollection('projects', (p) => p.data.kind === 'system');
+  return all.sort(byOrder);
+}
+
+/** Systems に出す 1 件。作品と同じ型の物（リポジトリを持つ仕組み）と、読み物の仕組みの 2 種類がある */
+export type SystemItem =
+  | { type: 'project'; entry: Project; order: number }
+  | { type: 'system'; entry: System; order: number };
+
+/** Systems に出す全部を、order の順に混ぜて並べる（一覧・トップ・llms.txt で同じ順にするため） */
+export async function getSystemItems(): Promise<SystemItem[]> {
+  const projects = (await getSystemProjects()).map((entry): SystemItem => ({
+    type: 'project',
+    entry,
+    order: entry.data.order,
+  }));
+  const systems = (await getSystems()).map((entry): SystemItem => ({
+    type: 'system',
+    entry,
+    order: entry.data.order,
+  }));
+  return [...projects, ...systems].sort((a, b) => a.order - b.order);
 }
 
 /** 詳細ページを作るか。本文が空でないエントリだけ作る（HTML 版と Markdown 版で同じ条件にする） */

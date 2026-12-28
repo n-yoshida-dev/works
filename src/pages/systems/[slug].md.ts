@@ -1,12 +1,25 @@
-// /systems/<slug>.md — Systems 詳細の Markdown 版
+// /systems/<slug>.md — Systems 詳細の Markdown 版。HTML 版と同じ条件でだけ作る
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
-import { systemToMarkdown, markdownResponse, type System } from '../../lib/content';
+import {
+  getArticles,
+  getSystemItems,
+  hasDetail,
+  markdownResponse,
+  projectToMarkdown,
+  systemToMarkdown,
+  type SystemItem,
+} from '../../lib/content';
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const systems = await getCollection('systems');
-  return systems.map((system) => ({ params: { slug: system.id }, props: { system } }));
+  const items = await getSystemItems();
+  return items
+    .filter((x) => x.type === 'system' || hasDetail(x.entry))
+    .map((item) => ({ params: { slug: item.entry.id }, props: { item } }));
 };
 
-export const GET: APIRoute<{ system: System }> = ({ props }) =>
-  markdownResponse(systemToMarkdown(props.system));
+export const GET: APIRoute<{ item: SystemItem }> = async ({ props: { item }, site }) =>
+  markdownResponse(
+    item.type === 'project'
+      ? projectToMarkdown(item.entry, site, await getArticles())
+      : systemToMarkdown(item.entry),
+  );

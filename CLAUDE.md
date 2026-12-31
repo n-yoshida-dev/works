@@ -1,26 +1,13 @@
-# works
+@AGENTS.md
 
-Yoshida の制作活動ハブ（公開サイト）。自作アプリ・開発支援ツール・開発と学習の仕組み・技術記事を紹介する。
-Astro の静的サイトで、コンテンツは `public-profile/` の Markdown / JSON。構成と運用は `README.md`。
+<!-- 決まりの正本は AGENTS.md（どの会社の AI も読む）。この下は Claude Code だけの決まり。無ければ何も書かない -->
 
-共通の決まり（始めに読む物・文書の役割・進め方・Git・個人情報）は `../CLAUDE.md`。自動で読まれる。ここには、このアプリだけの決まりを書く。
+## Claude Code だけの決まり
 
-## 守ること
-
-- **このサイトはキャリアの情報を載せない。** これまでの仕事の内容・技術の到達度の評価・取得した認定は、別の非公開の置き場で扱う。
-  ここからそこへのリンク・案内文は書かない（リンクは向こうからここへの一方向）。置き場の名前もこのリポジトリに書かない
-- **このリポジトリは公開する前提。** `public-profile/` にも開発ドキュメント（TODO・HANDOFF・decisions・指示書）にも、「一般公開して問題ない情報」以外を書かない。
-  線引きは `README.md`「公開してよい情報の線引き」。`npm run lint`（禁止語スキャン）がヒットしたら**書き直す**。許可リストは作らない
-- **ユーザーの発言の原文を文書に写さない。** 要旨にとどめる（`../CLAUDE.md`「個人情報の取り扱い」）。原文を残したいときは ops に置き、ここには「ops に記録」とだけ書く
-- **非公開リポジトリ（personal-ai-context / study / ops / writing ほか）の中身をコピーしない。** 参照するのは「存在と目的」まで。
-  固有名詞（会社名・製品名・案件名・家族・地名）はスキャンで拾えないので目視で確認する
-- **旧サイトの仕様と判断は `SPEC.md` と `logs/decisions.md` の要約を見る。旧サイトの文書は写さない**
-- **コンテンツの正本は `public-profile/`。** ページ側（`src/pages/`）に文章を直書きしない。見出し・説明文などの定型文だけを置く
-- **`public-profile/` と節の説明の文面を書く・直したら、`README.md`「文面の書き方」の点で読み直す**（2026-12-21 の外部のレビューで受けた指摘をまとめた物）
-- **HTML は人間向けに短く、Markdown 版・llms.txt は AI 向けに詳しく。** 長い本文は `highlights`（要点 3 行）を書いて HTML では畳み、Markdown 版は全文のまま
-- **作品・仕組み・記事を足しても、2026-12-23 に決めた見せ方を保つ**（SPEC §4）。トップの表紙より下はProjects・Tools・Systems・Writing の 4 段（件数と、小さく並べた中身。作品は 1 段 10 件・記事は 4 本まで）だけ、一覧は題名の下の 1 行の説明と、線の絵・題名・24 字以内の一言・使える物かの札だけにし、説明は詳細ページの畳んだ本文に書く。
-  `npm run check:look` が落ちたら中身を直し、上限や規則はゆるめない。見せ方を変えるのはユーザーが決めたときだけ
-- **frontmatter の項目を増やすときは `src/content.config.ts` と `README.md`「コンテンツの更新」を同時に直す**
-- **ライブラリを増やさない。** 素の CSS、JavaScript は Ask AI のコピーと、「詳しく読む」を開いたときの移動だけ。追加するなら `KNOWLEDGE.md` に理由を書く
-- `frontend/` `backend/` には分けない（サイトがリポジトリ直下）。そのため apps-workflow の `check-edited.sh` は効かない。編集後は `npm run typecheck` を、コミットの前は README の「CI と同じ検査」を自分で回す
-- git の作者メールは noreply（`git config user.email` をこのリポジトリに設定済み）。Gmail で commit しない
+- PR の作成からマージまでは `apps-workflow:pr-flow`、引き継ぎは `apps-workflow:handoff`、判断の記録は `/decide` を使う
+- サイトがリポジトリの直下にあるので、apps-workflow の `check-edited.sh` は効かない。編集のあとの `npm run typecheck` と、コミットの前の検査は自分で回す
+- 新しい画面を作る・大きく作り替えるときは、先に `frontend-design` を呼ぶ。画面を変えた PR は `apps-workflow:look` の「B 毎回の点検」を通す
+- 見せ方や仕組みの方向が 2 つ以上あり、好みか設計判断が要るときは、`apps-workflow:compete`（複数の AI に案を作らせて比べる）を 1 行で提案し、OK をもらってから始める
+- 危なさが「高」の PR・ユーザーが「レビューして」と言ったときは、スキル `ask-other-ai` の「アプリのレビュー」のとおりに、ほかの会社の AI にもレビューさせる
+- Codex は `apps-workflow` の `codex-run.sh` を通して呼び、`codex exec` を直接組み立てない
+- ファイルの変更は Edit / Write で行う（シェルでの書き換えは auto モードの審査に止められることがある）
